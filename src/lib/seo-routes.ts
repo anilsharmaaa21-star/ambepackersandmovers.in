@@ -3,6 +3,7 @@
  * Feeds /sitemap.xml, /llms.txt and /llms-full.txt, so a new page only needs adding here once.
  * Per-page "last modified" dates come from src/data/lastmod.json (see scripts/update-lastmod.mjs).
  */
+import { blogHref, posts } from "@/data/blog";
 import lastmodData from "@/data/lastmod.json";
 import { locationContents } from "@/data/locations";
 import { fallbackImages, locationImages } from "@/data/locations/images";
@@ -14,7 +15,7 @@ export type SeoRoute = {
   path: string;
   title: string;
   description: string;
-  group: "company" | "service" | "hub" | "branch" | "area" | "legal";
+  group: "company" | "service" | "hub" | "branch" | "area" | "blog" | "legal";
   priority: number;
   changefreq: "weekly" | "monthly" | "yearly";
   images: string[];
@@ -63,6 +64,27 @@ export function seoRoutes(): SeoRoute[] {
       };
     });
 
+  const blog: SeoRoute[] = [
+    {
+      path: "/blog",
+      title: `${site.name} blog: moving guides and data for Delhi NCR`,
+      description: "Practical guides for shifting house in Delhi, Gurugram and Greater Noida, backed by our own data.",
+      group: "blog",
+      priority: 0.6,
+      changefreq: "weekly",
+      images: [],
+    },
+    ...posts.map<SeoRoute>((p) => ({
+      path: blogHref(p.slug),
+      title: p.title,
+      description: p.metaDescription,
+      group: "blog",
+      priority: 0.7,
+      changefreq: "monthly",
+      images: [p.hero.src, ...p.blocks.flatMap((b) => (b.type === "figure" ? [b.img.src] : []))],
+    })),
+  ];
+
   return [
     {
       path: "/",
@@ -103,6 +125,7 @@ export function seoRoutes(): SeoRoute[] {
       changefreq: "monthly",
       images: [],
     },
+    ...blog,
     {
       path: "/privacy-policy",
       title: "Privacy Policy",

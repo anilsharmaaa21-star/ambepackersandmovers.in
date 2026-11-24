@@ -35,6 +35,9 @@ const contentFiles = (dir) =>
   readdirSync(rel(dir)).filter((f) => f.endsWith(".ts") && !["index.ts", "types.ts", "images.ts"].includes(f));
 for (const f of contentFiles("src/data/services")) pages[`/services/${f.slice(0, -3)}`] = [`src/data/services/${f}`];
 for (const f of contentFiles("src/data/locations")) pages[`/${f.slice(0, -3)}`] = [`src/data/locations/${f}`];
+const blogFiles = contentFiles("src/data/blog");
+pages["/blog"] = ["src/app/blog/page.tsx", ...blogFiles.map((f) => `src/data/blog/${f}`)];
+for (const f of blogFiles) pages[`/blog/${f.slice(0, -3)}`] = [`src/data/blog/${f}`];
 
 /* ---------- content fingerprint (styling-insensitive) ---------- */
 const normalise = (src) =>

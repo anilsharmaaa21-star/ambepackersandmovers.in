@@ -108,6 +108,7 @@ export function Header() {
                 </div>
               </li>
 
+              <li><Link href="/blog" className={navLink}>Blog</Link></li>
               <li><Link href="/contact" className={navLink}>Contact</Link></li>
             </ul>
           </nav>

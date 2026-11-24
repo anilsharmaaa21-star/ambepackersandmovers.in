@@ -2,6 +2,8 @@
  * Builds /llms.txt (short index, llmstxt.org format) and /llms-full.txt (every page's content as
  * Markdown) from the same data the pages render, so AI assistants always read current facts.
  */
+import { blogHref, postBySlug, posts } from "@/data/blog";
+import type { BlogBlock } from "@/data/blog/types";
 import { costFactors, extraServices, serviceDetails, servicesFaqs, values } from "@/data/company";
 import { faqs as homeFaqs, steps, whyChoose } from "@/data/home";
 import { locationContents } from "@/data/locations";
@@ -68,6 +70,10 @@ ${branches.map(branchLine).join("\n")}
 ## Delhi areas served (no office in these areas; served by the nearest branch)
 
 ${by("area")}
+
+## Moving guides (blog)
+
+${by("blog")}
 
 ## Company
 
@@ -156,6 +162,46 @@ function locationMd(slug: string) {
   return out.join("\n\n");
 }
 
+function blogBlockMd(b: BlogBlock): string {
+  switch (b.type) {
+    case "h2":
+      return `## ${b.text}`;
+    case "h3":
+      return `### ${b.text}`;
+    case "p":
+      return md(b.text);
+    case "ul":
+      return b.items.map((i) => `- ${md(i)}`).join("\n");
+    case "ol":
+      return b.items.map((i, n) => `${n + 1}. ${md(i)}`).join("\n");
+    case "table":
+      return `${b.caption}\n\n${table(b.columns, b.rows)}${b.note ? `\n\n${b.note}` : ""}`;
+    case "bars":
+      return `${b.title}: ${b.bars.map((x) => `${x.label} ${x.value} ${b.unit}`).join("; ")}.`;
+    case "callout":
+      return `> ${b.title ? `**${b.title}:** ` : ""}${md(b.text)}`;
+    case "figure":
+      return "";
+  }
+}
+
+function blogMd(path: string) {
+  if (path === "/blog") {
+    return [
+      pageHead("/blog", `${site.name} blog`, "Moving guides and data for Delhi NCR."),
+      posts.map((p) => `- [${p.title}](${absUrl(blogHref(p.slug))}): ${p.excerpt}`).join("\n"),
+    ].join("\n\n");
+  }
+  const p = postBySlug[path.replace("/blog/", "")];
+  return [
+    pageHead(path, p.title, p.lead),
+    `Published: ${p.published}. Author: ${site.name}.`,
+    ...p.blocks.map(blogBlockMd).filter(Boolean),
+    `## Frequently asked questions\n\n${faqBlock(p.faqs)}`,
+    `## Sources\n\n${p.sources.map((s) => `- [${s.title}](${s.url}), ${s.publisher}${s.date ? `, ${s.date}` : ""}`).join("\n")}`,
+  ].join("\n\n");
+}
+
 function aboutMd() {
   return [
     pageHead("/about", `About ${site.name}`, `${site.name} is a professionally managed relocation company with ${branches.length} branches across Delhi, Gurugram and Greater Noida.`),
@@ -181,6 +227,7 @@ export function buildLlmsFullTxt() {
     if (r.path === "/about") return aboutMd();
     if (r.path === "/contact") return contactMd();
     if (r.group === "service") return serviceMd(r.path.replace("/services/", ""));
+    if (r.group === "blog") return blogMd(r.path);
     return locationMd(r.path.slice(1));
   });
 

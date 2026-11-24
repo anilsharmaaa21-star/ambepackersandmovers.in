@@ -304,6 +304,7 @@ export const nav = {
   company: [
     { label: "About Us", href: "/about" },
     { label: "All Services", href: "/services" },
+    { label: "Blog", href: "/blog" },
     { label: "Contact", href: "/contact" },
   ],
   legal: [

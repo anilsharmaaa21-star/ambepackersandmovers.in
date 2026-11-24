@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { posts } from "@/data/blog";
 import { areas, branches, cityHubs, services } from "@/data/site";
 
 /**
@@ -14,20 +15,23 @@ const TOP_LEVEL = new Set<string>([
   "contact",
   "privacy-policy",
   "terms-and-conditions",
+  "blog",
   ...cityHubs.map((h) => h.slug),
   ...branches.map((b) => b.slug),
   ...areas.map((a) => a.slug),
 ]);
 const SERVICE_SLUGS = new Set<string>(services.map((s) => s.slug));
+const BLOG_SLUGS = new Set<string>(posts.map((p) => p.slug));
+const NESTED: Record<string, Set<string>> = { services: SERVICE_SLUGS, blog: BLOG_SLUGS };
 
 export function proxy(request: NextRequest) {
   const parts = request.nextUrl.pathname.split("/").filter(Boolean);
   const known =
     parts.length === 0 ||
     (parts.length === 1 && TOP_LEVEL.has(parts[0])) ||
-    (parts.length === 2 && parts[0] === "services" && SERVICE_SLUGS.has(parts[1]));
+    (parts.length === 2 && NESTED[parts[0]]?.has(parts[1]) === true);
   // Deeper paths match no route at all, so Next.js already returns a 404 for them.
-  if (known || parts.length > 2 || (parts.length === 2 && parts[0] !== "services")) return NextResponse.next();
+  if (known || parts.length > 2 || (parts.length === 2 && !(parts[0] in NESTED))) return NextResponse.next();
   return NextResponse.rewrite(new URL("/__missing__/page", request.url));
 }
 

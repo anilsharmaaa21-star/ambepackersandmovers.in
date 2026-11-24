@@ -83,6 +83,7 @@ export function MobileMenu() {
             </details>
           ))}
 
+          <Link href="/blog" onClick={close} className={`${link} font-heading font-semibold`}>Blog</Link>
           <Link href="/contact" onClick={close} className={`${link} font-heading font-semibold`}>Contact</Link>
         </div>
 
