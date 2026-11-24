@@ -5,18 +5,18 @@ import { Faq, Gallery, ServiceAreas, Testimonials } from "@/components/home/Sect
 import { faqs } from "@/data/home";
 import { site } from "@/data/site";
 import { homeSchema, JsonLd } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 export const metadata: Metadata = {
-  title: { absolute: `Packers and Movers in Delhi, Gurugram & Greater Noida | ${site.name}` },
+  title: { absolute: `Packers and Movers in Delhi NCR | ${site.name}` },
   description:
-    "Ambe Packers and Movers: 11 branches across Delhi, Gurugram and Greater Noida. Safe, insured house shifting, office relocation, car and bike transport, and storage. Free survey and written quote.",
+    "Ambe Packers and Movers: 11 branches in Delhi, Gurugram and Greater Noida. House, office, car and bike shifting with a free survey and a written quote.",
   alternates: { canonical: "/" },
-  openGraph: {
+  ...social({
     url: "/",
     title: `Packers and Movers in Delhi NCR | ${site.name}`,
     description: "Insured home, office and vehicle shifting with 11 local branches in Delhi, Gurugram and Greater Noida.",
-    images: [{ url: "/images/hero-movers-loading.webp", width: 1600, height: 725, alt: site.name }],
-  },
+  }),
 };
 
 export default function HomePage() {

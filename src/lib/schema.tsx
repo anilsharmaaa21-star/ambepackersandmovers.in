@@ -1,6 +1,16 @@
 import { branches, mapsUrl, reviewStats, services, site, type Branch } from "@/data/site";
 
 const ORG_ID = `${site.url}/#organization`;
+const LOGO = {
+  "@type": "ImageObject",
+  "@id": `${site.url}/#logo`,
+  url: `${site.url}/brand/ambe-packers-and-movers-logo.png`,
+  width: 1200,
+  height: 602,
+  caption: site.name,
+};
+const IMAGE = `${site.url}/og/ambe-packers-and-movers.jpg`;
+const LANGS = ["en", "hi"];
 
 const hoursSpec = (h: Branch["hours"]) => ({
   "@type": "OpeningHoursSpecification",
@@ -16,10 +26,15 @@ export const branchSchema = (b: Branch) => ({
   url: `${site.url}/${b.slug}`,
   telephone: b.phone.tel,
   email: site.email,
-  image: `${site.url}/images/hero-movers-loading.webp`,
-  logo: `${site.url}/brand/ambe-packers-and-movers-logo.png`,
+  image: IMAGE,
+  logo: LOGO.url,
   priceRange: "₹₹",
+  currenciesAccepted: "INR",
+  knowsLanguage: LANGS,
   parentOrganization: { "@id": ORG_ID },
+  ...(b.rating && b.reviews
+    ? { aggregateRating: { "@type": "AggregateRating", ratingValue: b.rating, reviewCount: b.reviews, bestRating: 5, worstRating: 1 } }
+    : {}),
   address: {
     "@type": "PostalAddress",
     streetAddress: b.street,
@@ -42,6 +57,8 @@ export function homeSchema(faqs: { q: string; a: string }[]) {
         "@id": `${site.url}/#website`,
         url: site.url,
         name: site.name,
+        alternateName: [site.shortName, "Ambe Packers & Movers"],
+        description: "Packers and movers in Delhi, Gurugram and Greater Noida with 11 branches.",
         publisher: { "@id": ORG_ID },
         inLanguage: "en-IN",
       },
@@ -50,10 +67,28 @@ export function homeSchema(faqs: { q: string; a: string }[]) {
         "@id": ORG_ID,
         name: site.name,
         url: site.url,
-        logo: `${site.url}/brand/ambe-packers-and-movers-logo.png`,
-        image: `${site.url}/images/hero-movers-loading.webp`,
+        alternateName: site.shortName,
+        description: `${site.name} is a GST-registered packers and movers company with ${branches.length} branches in Delhi, Gurugram and Greater Noida, offering household shifting, office relocation, car and bike transport, packing and storage across India.`,
+        logo: LOGO,
+        image: IMAGE,
         email: site.email,
         telephone: site.phone.tel,
+        contactPoint: [
+          {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            telephone: site.phone.tel,
+            email: site.email,
+            areaServed: "IN",
+            availableLanguage: ["English", "Hindi"],
+            hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" },
+          },
+          { "@type": "ContactPoint", contactType: "customer service", telephone: site.phoneAlt.tel, areaServed: "IN", availableLanguage: ["English", "Hindi"] },
+        ],
+        openingHoursSpecification: hoursSpec("7-23"),
+        currenciesAccepted: "INR",
+        knowsLanguage: LANGS,
+        knowsAbout: ["House shifting", "Office relocation", "Car transportation", "Bike transportation", "Packing and unpacking", "Storage and warehousing", "Interstate relocation"],
         taxID: site.gstin,
         priceRange: "₹₹",
         address: {

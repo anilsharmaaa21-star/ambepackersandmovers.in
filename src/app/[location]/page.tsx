@@ -17,6 +17,7 @@ import { areas, branches, mapsUrl, reviewStats, serviceHref, services, site, typ
 import { telHref, whatsappHref } from "@/lib/contact";
 import { bandFor, localBand, range } from "@/lib/pricing";
 import { branchSchema, faqSchema, JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 /* Nearest branch for area pages (area pages have no GMB of their own). */
 const NEAREST: Record<string, string> = {
@@ -52,7 +53,7 @@ export async function generateMetadata({ params }: PageProps<"/[location]">): Pr
     title: { absolute: c.metaTitle },
     description: c.metaDescription,
     alternates: { canonical: `/${location}` },
-    openGraph: { type: "website", url: `/${location}`, title: c.metaTitle, description: c.metaDescription, images: [{ url: img.src, alt: img.alt }] },
+    ...social({ url: `/${location}`, title: c.metaTitle, description: c.metaDescription, images: [{ url: img.src, alt: img.alt }] }),
   };
 }
 
@@ -113,7 +114,7 @@ function GmbCard({ b }: { b: Branch }) {
             <p className="mt-2 flex items-center gap-2 text-sm text-navy-900">
               <b className="font-heading text-base">{b.rating.toFixed(1)}</b>
               <Stars value={b.rating} className="size-4" />
-              <span className="text-muted">({b.reviews} Google reviews)</span>
+              <span className="text-muted">({b.reviews} Google {b.reviews === 1 ? "review" : "reviews"})</span>
             </p>
           ) : (
             <p className="mt-2 text-sm text-muted">New listing on Google. Be among the first to review us.</p>
@@ -206,7 +207,7 @@ async function LocationBody({ params }: { params: Promise<{ location: string }> 
 
   const quickFacts = [
     branch
-      ? { k: "Google rating", v: branch.rating ? `${branch.rating.toFixed(1)} ★ (${branch.reviews} reviews)` : "New on Google" }
+      ? { k: "Google rating", v: branch.rating ? `${branch.rating.toFixed(1)} ★ (${branch.reviews} ${branch.reviews === 1 ? "review" : "reviews"})` : "New on Google" }
       : { k: "Google rating", v: `${reviewStats.avg} ★ (${reviewStats.count}+ reviews)` },
     branch
       ? { k: "Branch hours", v: HOURS[branch.hours] }

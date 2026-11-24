@@ -20,6 +20,20 @@ const legacyRedirects: [string, string][] = [
   ["/hello-world", "/"],
   ["/category/uncategorized", "/"],
   ["/index.html", "/"],
+  // The llmstxt.org convention is /llms-full.txt; accept the other common spellings too.
+  ["/full-llms.txt", "/llms-full.txt"],
+  ["/llm.txt", "/llms.txt"],
+  ["/sitemap_index.xml", "/sitemap.xml"],
+  ["/wp-sitemap.xml", "/sitemap.xml"],
+];
+
+/** Security headers (also a trust signal for audits and browsers). No CSP: JSON-LD and the Maps embeds need inline content. */
+const securityHeaders = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
 ];
 
 const nextConfig: NextConfig = {
@@ -32,6 +46,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return legacyRedirects.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // Let AI tools and validators fetch the machine-readable files from any origin.
+      { source: "/(llms.txt|llms-full.txt|sitemap.xml|robots.txt)", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+    ];
   },
   turbopack: {
     rules: {

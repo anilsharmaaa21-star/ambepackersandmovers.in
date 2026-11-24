@@ -10,15 +10,16 @@ import { values } from "@/data/company";
 import { areas, branches, reviewStats, serviceHref, services, site, type Region } from "@/data/site";
 import { telHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 const title = "About Us";
-const description = `Learn about ${site.name}, a GST-registered Delhi NCR moving company with 11 branches in Delhi, Gurugram and Greater Noida, offering safe, insured home, office and vehicle relocation.`;
+const description = `${site.name} is a GST-registered Delhi NCR moving company with 11 branches in Delhi, Gurugram and Greater Noida for home, office and vehicle moves.`;
 
 export const metadata: Metadata = {
-  title: "About Ambe Packers and Movers – Delhi NCR Moving Company",
+  title: { absolute: "About Ambe Packers and Movers | Delhi NCR Movers" },
   description,
   alternates: { canonical: "/about" },
-  openGraph: { url: "/about", title: `About ${site.name}`, description },
+  ...social({ url: "/about", title: `About ${site.name}`, description }),
 };
 
 const regions: Region[] = ["Delhi", "Gurugram", "Greater Noida"];

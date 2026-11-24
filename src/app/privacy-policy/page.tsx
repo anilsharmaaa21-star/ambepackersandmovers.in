@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LegalPage, type LegalSection } from "@/components/page/LegalPage";
 import { site } from "@/data/site";
 import { JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 const description = `How ${site.name} collects, uses, shares and protects your personal data when you use our website or moving services.`;
 
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description,
   alternates: { canonical: "/privacy-policy" },
+  ...social({ url: "/privacy-policy", title: `Privacy Policy | ${site.name}`, description }),
 };
 
 const UPDATED = "22 November 2026";

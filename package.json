@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/update-lastmod.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "lastmod": "node scripts/update-lastmod.mjs",
+    "og-image": "node scripts/make-og-image.mjs"
   },
   "dependencies": {
     "lucide-react": "^1.77.0",

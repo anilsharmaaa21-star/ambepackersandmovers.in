@@ -6,14 +6,15 @@ import { ServiceAreas } from "@/components/home/Sections2";
 import { branches, mapsUrl, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
-const description = `Contact ${site.name} for a free moving quote. Call ${site.phone.display}, WhatsApp us, email ${site.email} or visit one of our 11 branches in Delhi, Gurugram and Greater Noida.`;
+const description = `Contact ${site.name} for a free moving quote. Call or WhatsApp ${site.phone.display}, email us or visit one of our 11 branches in Delhi NCR.`;
 
 export const metadata: Metadata = {
   title: "Contact Us – Free Moving Quote",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { url: "/contact", title: `Contact ${site.name}`, description },
+  ...social({ url: "/contact", title: `Contact ${site.name}`, description }),
 };
 
 const head = branches[0]; // Dwarka Sector 19 – head office

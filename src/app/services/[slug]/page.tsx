@@ -14,6 +14,7 @@ import { serviceImages, type ServiceImage } from "@/data/services/images";
 import { branches, serviceHref, services, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { faqSchema, JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 export function generateStaticParams() {
   return Object.keys(serviceContents).map((slug) => ({ slug }));
@@ -30,13 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: { absolute: c.metaTitle },
     description: c.metaDescription,
     alternates: { canonical: path },
-    openGraph: {
-      type: "website",
-      url: path,
-      title: c.metaTitle,
-      description: c.metaDescription,
-      images: img ? [{ url: img, alt: c.h1 }] : undefined,
-    },
+    ...social({ url: path, title: c.metaTitle, description: c.metaDescription, images: img ? [{ url: img, alt: c.h1 }] : [] }),
   };
 }
 

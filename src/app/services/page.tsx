@@ -8,15 +8,16 @@ import { delay, SectionHeading } from "@/components/ui/primitives";
 import { costFactors, extraServices, serviceDetails, servicesFaqs } from "@/data/company";
 import { serviceHref, services, site } from "@/data/site";
 import { faqSchema, JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 const description =
-  "Household shifting, office relocation, car and bike transportation, packing and unpacking, and storage. Complete moving services across Delhi, Gurugram, Greater Noida and India.";
+  "House shifting, office relocation, car and bike transport, packing and storage across Delhi NCR and all of India. Free survey and a written quote.";
 
 export const metadata: Metadata = {
-  title: "Moving Services – House Shifting, Office, Car & Bike, Storage",
+  title: "Moving Services in Delhi NCR",
   description,
   alternates: { canonical: "/services" },
-  openGraph: { url: "/services", title: `Moving Services | ${site.name}`, description },
+  ...social({ url: "/services", title: `Moving Services | ${site.name}`, description }),
 };
 
 export default function ServicesPage() {

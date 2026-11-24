@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LegalPage, type LegalSection } from "@/components/page/LegalPage";
 import { site } from "@/data/site";
 import { JsonLd, pageSchema } from "@/lib/schema";
+import { social } from "@/lib/social";
 
 const description = `Terms and conditions for booking and using the packing, moving, vehicle transport and storage services of ${site.name}.`;
 
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
   title: "Terms and Conditions",
   description,
   alternates: { canonical: "/terms-and-conditions" },
+  ...social({ url: "/terms-and-conditions", title: `Terms and Conditions | ${site.name}`, description }),
 };
 
 const UPDATED = "22 November 2026";

@@ -1,0 +1,4 @@
+#!/bin/sh
+# Refresh per-page sitemap dates: only pages whose own content changed get today's date.
+node scripts/update-lastmod.mjs || exit 1
+git add src/data/lastmod.json

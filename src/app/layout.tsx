@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
 import { RevealObserver } from "@/components/ui/Motion";
 import { site } from "@/data/site";
+import { OG_IMAGE } from "@/lib/social";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
@@ -21,9 +22,25 @@ export const metadata: Metadata = {
     "Trusted packers and movers in Delhi, Gurugram and Greater Noida with 11 local branches. Insured house shifting, office relocation, car and bike transport, and storage.",
   applicationName: site.name,
   formatDetection: { telephone: false },
-  openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
-  twitter: { card: "summary_large_image" },
-  robots: { index: true, follow: true, "max-image-preview": "large" },
+  openGraph: { type: "website", siteName: site.name, locale: "en_IN", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  // Allow full snippets, large image previews and video previews in Google, Bing and AI answers.
+  robots: {
+    index: true,
+    follow: true,
+    "max-snippet": -1,
+    "max-image-preview": "large",
+    "max-video-preview": -1,
+    googleBot: { index: true, follow: true, "max-snippet": -1, "max-image-preview": "large", "max-video-preview": -1 },
+  },
+  category: "Moving and relocation services",
+  creator: site.name,
+  publisher: site.name,
+  // Search Console / Bing Webmaster verification: set these env vars on the host when the codes are issued.
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+  },
 };
 
 export const viewport: Viewport = {
