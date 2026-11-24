@@ -4,30 +4,72 @@ import { useState, type FormEvent } from "react";
 import { Check, Flag, MapPin, Phone, User } from "lucide-react";
 import { services } from "@/data/site";
 import { whatsappHref } from "@/lib/contact";
+import { sendLead } from "@/lib/leads";
+
+type Status = "idle" | "sending" | "sent" | "error";
+
+/** Hidden honeypot: real visitors never tick it, bots that fill every field do. */
+function Honeypot() {
+  return <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />;
+}
+
+/** Success / failure line under a form. On failure the lead is offered to WhatsApp so it is never lost. */
+function FormStatus({ status, waText, dark = false }: { status: Status; waText: string; dark?: boolean }) {
+  if (status !== "sent" && status !== "error") return <p role="status" aria-live="polite" className="sr-only" />;
+  const link = dark ? "font-semibold text-gold-300 underline" : "font-semibold text-navy-900 underline";
+  return (
+    <p role="status" aria-live="polite" className={`text-sm ${dark ? "text-white/85" : "text-muted"}`}>
+      {status === "sent" ? (
+        <>
+          Thank you! Your request has reached our team and we will call you shortly. Need it faster?{" "}
+          <a href={whatsappHref(waText)} target="_blank" rel="noopener noreferrer" className={link}>Chat on WhatsApp</a>
+        </>
+      ) : (
+        <>
+          Sorry, that did not go through. Please{" "}
+          <a href={whatsappHref(waText)} target="_blank" rel="noopener noreferrer" className={link}>send it on WhatsApp</a>{" "}
+          or try again.
+        </>
+      )}
+    </p>
+  );
+}
 
 /**
- * Lead form. Right now it hands the enquiry to WhatsApp (works with zero backend).
- * TODO: also POST to a Server Action that emails info@ once SMTP/Resend is configured.
+ * Lead form. Every enquiry is emailed to site.email through Web3Forms;
+ * WhatsApp stays available as the next step or fallback.
  */
 export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting" }: { idPrefix?: string; defaultService?: string }) {
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState<Status>("idle");
+  const [waText, setWaText] = useState("");
 
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
     const get = (k: string) => String(f.get(k) ?? "").trim();
-    const lines = [
-      "New moving enquiry (website)",
-      `Name: ${get("name")}`,
-      `Phone: ${get("phone")}`,
-      `Service: ${get("service")}`,
-      `From: ${get("from")}`,
-      `To: ${get("to")}`,
-      get("date") && `Date: ${get("date")}`,
-      get("notes") && `Notes: ${get("notes")}`,
-    ].filter(Boolean);
-    window.open(whatsappHref(lines.join("\n")), "_blank", "noopener");
-    setSent(true);
+    const lead = {
+      Name: get("name"),
+      Phone: get("phone"),
+      Service: get("service"),
+      "Moving from": get("from"),
+      "Moving to": get("to"),
+      "Moving date": get("date"),
+      Notes: get("notes"),
+    };
+    setWaText(
+      ["New moving enquiry (website)", ...Object.entries(lead).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`)].join("\n"),
+    );
+    if (f.get("botcheck")) return setStatus("sent");
+
+    setStatus("sending");
+    const ok = await sendLead(
+      `New quote request: ${lead.Name} (${lead.Service}), ${lead["Moving from"]} to ${lead["Moving to"]}`,
+      lead,
+    );
+    setStatus(ok ? "sent" : "error");
+    if (ok) form.reset();
   }
 
   const id = (s: string) => `${idPrefix}-${s}`;
@@ -35,6 +77,7 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
 
   return (
     <form onSubmit={onSubmit} className="grid gap-2.5" aria-describedby={id("note")}>
+      <Honeypot />
       <div className="relative">
         <label htmlFor={id("name")} className="sr-only">Full name</label>
         <input id={id("name")} name="name" required autoComplete="name" placeholder="Full name*" className="field pr-11" />
@@ -74,9 +117,10 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
       <label htmlFor={id("notes")} className="sr-only">Notes</label>
       <textarea id={id("notes")} name="notes" rows={2} placeholder="Anything we should know? (optional)" className="field resize-none" />
 
-      <button type="submit" className="btn btn-primary mt-1 w-full py-3 text-[0.95rem]">
-        {sent ? "Sent – we'll call you shortly" : "Get My Free Quote"}
+      <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full py-3 text-[0.95rem] disabled:opacity-70">
+        {status === "sending" ? "Sending…" : status === "sent" ? "Sent – we'll call you shortly" : "Get My Free Quote"}
       </button>
+      <FormStatus status={status} waText={waText} />
 
       <ul id={id("note")} className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted">
         {["Free pre-move survey", "Written quote", "Transit insurance", "No hidden charges"].map((t) => (
@@ -90,21 +134,38 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
 }
 
 export function CallbackForm() {
-  const [sent, setSent] = useState(false);
-  function onSubmit(e: FormEvent<HTMLFormElement>) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [waText, setWaText] = useState("");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const phone = String(new FormData(e.currentTarget).get("phone") ?? "");
-    window.open(whatsappHref(`Please call me back about my move. My number: ${phone}`), "_blank", "noopener");
-    setSent(true);
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const phone = String(f.get("phone") ?? "").trim();
+    setWaText(`Please call me back about my move. My number: ${phone}`);
+    if (f.get("botcheck")) return setStatus("sent");
+
+    setStatus("sending");
+    const ok = await sendLead(`Call-back request: ${phone}`, { Phone: phone, Request: "Please call me back about my move" });
+    setStatus(ok ? "sent" : "error");
+    if (ok) form.reset();
   }
+
   return (
-    <form onSubmit={onSubmit} className="flex w-full flex-col gap-3 sm:flex-row">
-      <label htmlFor="cb-phone" className="sr-only">Your phone number</label>
-      <input
-        id="cb-phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel"
-        pattern="[+0-9\s\-]{10,15}" placeholder="Your phone number" className="field field-dark flex-1 rounded-full px-6"
-      />
-      <button type="submit" className="btn btn-gold shrink-0">{sent ? "Thanks! Calling soon" : "Call Me Back"}</button>
-    </form>
+    <div className="w-full">
+      <form onSubmit={onSubmit} className="flex w-full flex-col gap-3 sm:flex-row">
+        <Honeypot />
+        <label htmlFor="cb-phone" className="sr-only">Your phone number</label>
+        <input
+          id="cb-phone" name="phone" type="tel" required inputMode="tel" autoComplete="tel"
+          pattern="[+0-9\s\-]{10,15}" placeholder="Your phone number" className="field field-dark flex-1 rounded-full px-6"
+        />
+        <button type="submit" disabled={status === "sending"} className="btn btn-gold shrink-0 disabled:opacity-70">
+          {status === "sending" ? "Sending…" : status === "sent" ? "Thanks! Calling soon" : "Call Me Back"}
+        </button>
+      </form>
+      <div className="mt-2"><FormStatus status={status} waText={waText} dark /></div>
+    </div>
   );
 }

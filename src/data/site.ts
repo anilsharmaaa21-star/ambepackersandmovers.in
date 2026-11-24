@@ -8,7 +8,9 @@ export const site = {
   name: "Ambe Packers and Movers",
   shortName: "Ambe Packers",
   url: "https://ambepackersandmovers.in",
-  email: "info@ambepackersandmovers.in",
+  email: "ambepackersandmoversgora@gmail.com",
+  /** Web3Forms public access key: every website lead is emailed to the Gmail above. Safe to ship client-side. */
+  web3formsKey: "10484ec4-9f90-4d0d-829f-29f1c420590c",
   gstin: "07FIVPS9395J1ZT",
   phone: { display: "+91 87969 53888", tel: "+918796953888" },
   phoneAlt: { display: "+91 81998 56001", tel: "+918199856001" },

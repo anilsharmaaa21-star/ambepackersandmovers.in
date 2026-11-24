@@ -13,7 +13,7 @@ Where they disagree, the PDF and GMB win over the old website.
 |---|---|
 | Business name | Ambe Packers and Movers |
 | Website | https://ambepackersandmovers.in |
-| Email | info@ambepackersandmovers.in |
+| Email | ambepackersandmoversgora@gmail.com |
 | GSTIN | 07FIVPS9395J1ZT (07 = Delhi registration) |
 | Primary phone | +91 87969 53888 (used on 9 of 11 listings) |
 | Second phone | +91 81998 56001 |
