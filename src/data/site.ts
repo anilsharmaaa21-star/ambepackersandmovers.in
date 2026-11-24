@@ -1,0 +1,311 @@
+/**
+ * Single source of truth for business data.
+ * Mirrors docs/business-data.md (client PDF + verified GMB listings).
+ * Keep addresses EXACTLY as on Google Business Profile (NAP consistency).
+ */
+
+export const site = {
+  name: "Ambe Packers and Movers",
+  shortName: "Ambe Packers",
+  url: "https://ambepackersandmovers.in",
+  email: "info@ambepackersandmovers.in",
+  gstin: "07FIVPS9395J1ZT",
+  phone: { display: "+91 87969 53888", tel: "+918796953888" },
+  phoneAlt: { display: "+91 81998 56001", tel: "+918199856001" },
+  whatsapp: "918796953888",
+  hours: "Open 7 days · 7 AM – 11 PM",
+  headOffice: {
+    street: "Plot No.1, Sector 19B, Dwarka",
+    locality: "Delhi",
+    region: "Delhi",
+    postalCode: "110075",
+  },
+  social: {
+    facebook: "https://www.facebook.com/ambepackersgurugram/",
+    instagram: "https://www.instagram.com/ambepackersgurugram/",
+    pinterest: "https://www.pinterest.com/ambepackersgurugram/",
+  },
+  // Claims carried over from the old site — client to provide certificate proof.
+  certifications: ["ISO 9001:2015 Certified", "IBA Approved"],
+} as const;
+
+export type Region = "Delhi" | "Gurugram" | "Greater Noida";
+
+export type Branch = {
+  slug: string;
+  name: string; // short display name
+  region: Region;
+  address: string; // exact GMB format
+  street: string;
+  locality: string;
+  state: string;
+  postalCode: string;
+  phone: { display: string; tel: string };
+  rating?: number;
+  reviews?: number;
+  hours: "7-23" | "24h" | "7-22";
+  geo: { lat: number; lng: number };
+  cid: string;
+};
+
+const P1 = site.phone;
+const P2 = site.phoneAlt;
+
+export const branches: Branch[] = [
+  {
+    slug: "packers-and-movers-dwarka-sector-19",
+    name: "Dwarka Sector 19 (Head Office)",
+    region: "Delhi",
+    address: "Plot No.1, Sector 19B, Dwarka, Delhi, 110075",
+    street: "Plot No.1, Sector 19B, Dwarka",
+    locality: "New Delhi",
+    state: "Delhi",
+    postalCode: "110075",
+    phone: P1,
+    rating: 5.0,
+    reviews: 12,
+    hours: "24h",
+    geo: { lat: 28.5773305, lng: 77.0416355 },
+    cid: "0xa80270eda871b653:0x6652f2ee2f139878",
+  },
+  {
+    slug: "packers-and-movers-dwarka-sector-7",
+    name: "Dwarka Sector 7",
+    region: "Delhi",
+    address: "C-77, Dada Dev Colony, Sector 7 Dwarka, Dwarka, New Delhi, Delhi, 110075",
+    street: "C-77, Dada Dev Colony, Sector 7 Dwarka",
+    locality: "New Delhi",
+    state: "Delhi",
+    postalCode: "110075",
+    phone: P2,
+    rating: 4.8,
+    reviews: 192,
+    hours: "7-22",
+    geo: { lat: 28.591148, lng: 77.072106 },
+    cid: "0x390d1bf25660d903:0x3a51a2d510afb169",
+  },
+  {
+    slug: "packers-and-movers-shahpur-jat",
+    name: "Shahpur Jat",
+    region: "Delhi",
+    address: "Wing A, Building, Third, JP House Rd, Shahpur Jat, Siri Fort, New Delhi, Delhi 110049",
+    street: "Wing A, Building, Third, JP House Rd, Shahpur Jat, Siri Fort",
+    locality: "New Delhi",
+    state: "Delhi",
+    postalCode: "110049",
+    phone: P1,
+    rating: 5.0,
+    reviews: 41,
+    hours: "24h",
+    geo: { lat: 28.550631, lng: 77.214162 },
+    cid: "0x390ce33c3687f15f:0x6db8945c6d20ea13",
+  },
+  {
+    slug: "packers-and-movers-sector-55-gurugram",
+    name: "Sector 55",
+    region: "Gurugram",
+    address: "SCO 95, Huda Market Rd, Block B, Sector 55, Gurugram, Haryana 122011",
+    street: "SCO 95, Huda Market Rd, Block B, Sector 55",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122011",
+    phone: { display: "+91 99585 35265", tel: "+919958535265" },
+    rating: 4.8,
+    reviews: 90,
+    hours: "24h",
+    geo: { lat: 28.4248654, lng: 77.1002081 },
+    cid: "0x390d230196671431:0x189eb4cb090af5cf",
+  },
+  {
+    slug: "packers-and-movers-sector-7-gurugram",
+    name: "Sector 7 (Babupur)",
+    region: "Gurugram",
+    address: "D7, Babupur Village, Gurugram, Haryana 122006",
+    street: "D7, Babupur Village",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122006",
+    phone: P1,
+    rating: 5.0,
+    reviews: 20,
+    hours: "7-23",
+    geo: { lat: 28.510924, lng: 77.002377 },
+    cid: "0x55fa60c763e27f9:0x469786b49780bf97",
+  },
+  {
+    slug: "packers-and-movers-sector-89a-gurugram",
+    name: "Sector 89A",
+    region: "Gurugram",
+    address: "Shop, No. 408, Pataudi Rd, Sector 89A, Gurugram, Haryana 122505",
+    street: "Shop, No. 408, Pataudi Rd, Sector 89A",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122505",
+    phone: P1,
+    rating: 5.0,
+    reviews: 21,
+    hours: "7-23",
+    geo: { lat: 28.4257373, lng: 76.9438665 },
+    cid: "0xdf2897cf34a50dd:0x567a16d0a18c53de",
+  },
+  {
+    slug: "packers-and-movers-sector-106-gurugram",
+    name: "Sector 106",
+    region: "Gurugram",
+    address: "83654, Panwala Khusropur, Sector 106, Gurugram, Haryana 122006",
+    street: "83654, Panwala Khusropur, Sector 106",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122006",
+    phone: P1,
+    rating: 5.0,
+    reviews: 19,
+    hours: "7-23",
+    geo: { lat: 28.5009837, lng: 77.0012423 },
+    cid: "0x8304aaacbab2370d:0xd8d066e13996907e",
+  },
+  {
+    slug: "packers-and-movers-sector-76-gurugram",
+    name: "Sector 76",
+    region: "Gurugram",
+    address: "Tower C1, Suncity Avenue 76, Sector 76, Gurugram, Haryana 122012",
+    street: "Tower C1, Suncity Avenue 76, Sector 76",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122012",
+    phone: P1,
+    rating: 5.0,
+    reviews: 1,
+    hours: "7-23",
+    geo: { lat: 28.3929351, lng: 76.9944979 },
+    cid: "0x6d62b2ff18f0a599:0xa581072d0e6249f8",
+  },
+  {
+    slug: "packers-and-movers-sector-84-gurugram",
+    name: "Sector 84",
+    region: "Gurugram",
+    address: "84, Antriksh Heights Rd, Sector 84, Gurugram, Haryana 122012",
+    street: "84, Antriksh Heights Rd, Sector 84",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122012",
+    phone: P1,
+    rating: 5.0,
+    reviews: 2,
+    hours: "24h",
+    geo: { lat: 28.4033243, lng: 76.9629306 },
+    cid: "0xae17059c347b27b1:0x8fc70868978909c9",
+  },
+  {
+    slug: "packers-and-movers-sector-99a-gurugram",
+    name: "Sector 99A",
+    region: "Gurugram",
+    address: "Shop no.27, Sector 99A, Gopalpur, Gurugram, Haryana 122505",
+    street: "Shop no.27, Sector 99A, Gopalpur",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122505",
+    phone: P1,
+    hours: "7-23",
+    geo: { lat: 28.4563561, lng: 76.9545244 },
+    cid: "0x7bc7f707bf74d65:0xfc21e0ac92864eac",
+  },
+  {
+    slug: "packers-and-movers-greater-noida",
+    name: "Gaur City, Sector 4",
+    region: "Greater Noida",
+    address:
+      "GF-50, City Plaza, Gaur City 1 Rd, Gaur City 1, West, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016",
+    street: "GF-50, City Plaza, Gaur City 1 Rd, Gaur City 1, West, Sector 4",
+    locality: "Greater Noida",
+    state: "Uttar Pradesh",
+    postalCode: "201016",
+    phone: { display: "+91 95995 76005", tel: "+919599576005" },
+    rating: 4.7,
+    reviews: 12,
+    hours: "24h",
+    geo: { lat: 28.615065, lng: 77.427693 },
+    cid: "0x390cef79b1c27a49:0x8a564c3838e30482",
+  },
+];
+
+export const mapsUrl = (cid: string) =>
+  `https://www.google.com/maps/place/data=!4m2!3m1!1s${cid}`;
+
+/** Aggregate Google rating across all branches. */
+export const reviewStats = (() => {
+  const rated = branches.filter((b) => b.rating && b.reviews);
+  const count = rated.reduce((n, b) => n + (b.reviews ?? 0), 0);
+  const avg = rated.reduce((s, b) => s + (b.rating ?? 0) * (b.reviews ?? 0), 0) / count;
+  return { count, avg: Math.floor(avg * 10) / 10 };
+})();
+
+/** Delhi neighbourhood pages (no GMB listing). */
+export const areas = [
+  { slug: "packers-and-movers-janakpuri", name: "Janakpuri" },
+  { slug: "packers-and-movers-uttam-nagar", name: "Uttam Nagar" },
+  { slug: "packers-and-movers-patel-nagar", name: "Patel Nagar" },
+  { slug: "packers-and-movers-moti-nagar", name: "Moti Nagar" },
+  { slug: "packers-and-movers-lajpat-nagar", name: "Lajpat Nagar" },
+  { slug: "packers-and-movers-chhatarpur", name: "Chhatarpur" },
+  { slug: "packers-and-movers-model-town", name: "Model Town" },
+  { slug: "packers-and-movers-punjabi-bagh", name: "Punjabi Bagh" },
+] as const;
+
+export const cityHubs = [
+  { slug: "packers-and-movers-delhi", name: "Delhi", image: "/images/delhi-india-gate.webp" },
+  { slug: "packers-and-movers-gurgaon", name: "Gurugram", image: "/images/gurugram-skyline.webp" },
+] as const;
+
+export const services = [
+  {
+    slug: "household-shifting",
+    name: "Household Shifting",
+    short: "1, 2, 3 BHK and villa moves: local, intercity and all-India.",
+    image: "/images/household-shifting.webp",
+  },
+  {
+    slug: "office-relocation",
+    name: "Office Relocation",
+    short: "Workstations, IT and files moved after hours with minimal downtime.",
+    image: "/images/office-relocation.webp",
+  },
+  {
+    slug: "car-transportation",
+    name: "Car Transportation",
+    short: "Closed and open carriers, door-to-door with transit insurance.",
+    image: "/images/car-transportation.webp",
+  },
+  {
+    slug: "bike-transportation",
+    name: "Bike Transportation",
+    short: "Foam and stretch-film packed bikes, delivered scratch-free.",
+    image: "/images/bike-transportation.webp",
+  },
+  {
+    slug: "packing-unpacking",
+    name: "Packing & Unpacking",
+    short: "Bubble wrap, corrugated sheets and strong cartons, room-wise labels.",
+    image: "/images/packing-service.webp",
+  },
+  {
+    slug: "storage-warehousing",
+    name: "Storage & Warehousing",
+    short: "Clean, monitored storage for short and long durations.",
+    image: "/images/storage-warehouse.webp",
+  },
+] as const;
+
+export const serviceHref = (slug: string) => `/services/${slug}`;
+
+export const nav = {
+  company: [
+    { label: "About Us", href: "/about" },
+    { label: "All Services", href: "/services" },
+    { label: "Contact", href: "/contact" },
+  ],
+  legal: [
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  ],
+};
