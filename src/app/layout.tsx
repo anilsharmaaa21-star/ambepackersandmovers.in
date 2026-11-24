@@ -3,6 +3,7 @@ import { Inter, Oswald, Poppins } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingActions } from "@/components/layout/FloatingActions";
+import { RevealObserver } from "@/components/ui/Motion";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <FloatingActions />
+        <RevealObserver />
       </body>
     </html>
   );

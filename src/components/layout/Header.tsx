@@ -33,14 +33,14 @@ const dropPanel =
   "invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100";
 
 const navLink =
-  "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.9rem] font-medium text-navy-900 transition hover:bg-soft";
+  "relative inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.9rem] font-medium text-navy-900 transition hover:text-brand-600 after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-600 after:transition-transform after:duration-300 hover:after:scale-x-100";
 
 export function Header() {
   const regions = ["Delhi", "Gurugram", "Greater Noida"] as const;
   return (
     <>
       <TopBar />
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
+      <header className="header-scroll sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
         <div className="container-x flex h-[68px] items-center justify-between gap-6 md:h-[74px]">
           <Logo priority />
 
@@ -56,7 +56,7 @@ export function Header() {
                   <ul className="card w-[340px] p-2">
                     {services.map((s) => (
                       <li key={s.slug}>
-                        <Link href={serviceHref(s.slug)} className="block rounded-[var(--radius-md)] px-4 py-3 hover:bg-soft">
+                        <Link href={serviceHref(s.slug)} className="block rounded-[var(--radius-md)] px-4 py-3 transition hover:translate-x-1 hover:bg-soft">
                           <span className="block font-heading text-[0.95rem] font-semibold text-navy-900">{s.name}</span>
                           <span className="block text-sm leading-snug text-muted">{s.short}</span>
                         </Link>
@@ -113,8 +113,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <a href={telHref()} className="hidden items-center gap-2.5 xl:flex" aria-label={`Call ${site.phone.display}`}>
-              <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-600">
+            <a href={telHref()} className="ring-hover group hidden items-center gap-2.5 xl:flex" aria-label={`Call ${site.phone.display}`}>
+              <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-600 transition duration-300 group-hover:bg-brand-600 group-hover:text-white">
                 <Phone className="size-[18px]" aria-hidden />
               </span>
               <span className="leading-tight">

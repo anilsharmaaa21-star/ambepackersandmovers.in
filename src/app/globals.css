@@ -163,6 +163,106 @@
   }
 }
 
+/* =========================================================
+   Motion: entrance, scroll reveal and hover effects.
+   Pure CSS (plus the tiny RevealObserver / CountUp in components/ui/Motion.tsx).
+   Animations use the `translate` / `scale` properties without forwards fill, so Tailwind
+   hover utilities keep working once an entrance has finished.
+   ========================================================= */
+@keyframes fade-up { from { opacity: 0; translate: 0 18px; } }
+@keyframes fade-right { from { opacity: 0; translate: 28px 0; } }
+@keyframes ken-burns { from { scale: 1.1; } to { scale: 1; } }
+@keyframes grow-x { from { scale: 0 1; } }
+@keyframes float-y { 50% { translate: 0 -8px; } }
+@keyframes ping-out { 75%, 100% { scale: 1.75; opacity: 0; } }
+@keyframes ring {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -16deg; }
+  40% { rotate: 14deg; }
+  60% { rotate: -9deg; }
+  80% { rotate: 6deg; }
+}
+@keyframes dash-flow { to { background-position: 18px 0; } }
+@keyframes header-shadow {
+  to { box-shadow: 0 10px 30px -18px rgb(15 34 56 / 0.45); background-color: rgb(255 255 255 / 0.96); }
+}
+
+@layer components {
+  /* Page-load entrance (hero). --d staggers items. */
+  .anim-in { animation: fade-up 0.8s var(--ease-out-soft) var(--d, 0ms) backwards; }
+  .anim-in-right { animation: fade-right 0.9s var(--ease-out-soft) var(--d, 0ms) backwards; }
+  .ken-burns { animation: ken-burns 16s ease-out both; }
+  .float-y { animation: float-y 5s ease-in-out var(--d, 0ms) infinite; }
+
+  /* Scroll reveal for [data-reveal] is played by RevealObserver (components/ui/Motion.tsx). */
+
+  /* Eyebrow line draws in with its heading (hero here; revealed headings via RevealObserver) */
+  .eyebrow::before { transform-origin: left; }
+  .anim-in.eyebrow::before { animation: grow-x 0.9s var(--ease-out-soft) calc(var(--d, 0ms) + 250ms) backwards; }
+
+  /* Buttons: lift, glow and a light sweep on the solid ones */
+  .btn { @apply hover:-translate-y-0.5; }
+  .btn-primary { @apply hover:shadow-[0_14px_28px_-10px_rgb(208_18_26/0.65)]; }
+  .btn-gold { @apply hover:shadow-[0_14px_28px_-12px_rgb(242_177_0/0.8)]; }
+  .btn-dark { @apply hover:shadow-[0_14px_28px_-14px_rgb(15_34_56/0.7)]; }
+  .btn-primary, .btn-gold, .btn-dark, .btn-whatsapp { position: relative; isolation: isolate; overflow: hidden; }
+  .btn-primary::after, .btn-gold::after, .btn-dark::after, .btn-whatsapp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.32) 50%, transparent 70%);
+    translate: -110% 0;
+    transition: translate 0.75s var(--ease-out-soft);
+  }
+  .btn-primary:hover::after, .btn-gold:hover::after, .btn-dark:hover::after, .btn-whatsapp:hover::after { translate: 110% 0; }
+  .btn:hover .lucide-phone, .ring-hover:hover .lucide-phone { animation: ring 0.7s ease-in-out; }
+  .btn:hover .lucide-arrow-right { translate: 3px 0; }
+  .btn .lucide-arrow-right { transition: translate 0.25s var(--ease-out-soft); }
+
+  /* Cards that lift on hover */
+  .lift { @apply transition-[translate,box-shadow,border-color,background-color] duration-300 ease-[var(--ease-out-soft)] hover:-translate-y-1 hover:shadow-[var(--shadow-lift)]; }
+
+  /* Image zoom inside a hovered card (parent needs .group and overflow-hidden) */
+  .zoom-img { @apply transition duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.06]; }
+
+  /* Animated dashed connector (process steps) */
+  .dash-line {
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--color-brand-100) 0 10px, transparent 10px 18px);
+    background-size: 18px 2px;
+    animation: dash-flow 1.2s linear infinite;
+  }
+
+  /* Floating WhatsApp: soft pulse ring */
+  .pulse-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: currentColor;
+    color: var(--color-whatsapp);
+    animation: ping-out 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Sticky header gains a shadow as you scroll (browsers with scroll-driven animations) */
+@supports (animation-timeline: scroll()) {
+  .header-scroll { animation: header-shadow linear both; animation-timeline: scroll(); animation-range: 0 140px; }
+}
+
+/* FAQ answers slide open smoothly (Chrome/Edge; others simply open) */
+@supports selector(::details-content) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 0.35s var(--ease-out-soft), content-visibility 0.35s allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

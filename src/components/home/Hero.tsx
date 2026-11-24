@@ -1,7 +1,8 @@
 import Image from "next/image";
 import { BadgeCheck, Building2, Car, Home, Package, Phone, Truck, Warehouse, Bike } from "lucide-react";
 import { QuoteForm } from "@/components/forms/QuoteForm";
-import { GoogleG, Stars, WhatsAppIcon } from "@/components/ui/primitives";
+import { delay, GoogleG, Stars, WhatsAppIcon } from "@/components/ui/primitives";
+import { CountUp } from "@/components/ui/Motion";
 import { branches, mapsUrl, reviewStats, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { trustItems } from "@/data/home";
@@ -16,7 +17,7 @@ export function Hero() {
         fill
         preload
         sizes="100vw"
-        className="-z-10 object-cover object-[70%_center]"
+        className="ken-burns -z-10 object-cover object-[70%_center]"
       />
       <div className="scrim-hero absolute inset-0 -z-10" aria-hidden />
 
@@ -25,24 +26,25 @@ export function Hero() {
           <div className="flex flex-col justify-center text-white">
             <a
               href="#reviews"
-              className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 py-1 pr-3.5 pl-1 text-[0.8rem] font-medium text-navy-900 shadow-sm"
+              style={delay(0)}
+              className="anim-in mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-white/95 transition hover:-translate-y-0.5 hover:bg-white py-1 pr-3.5 pl-1 text-[0.8rem] font-medium text-navy-900 shadow-sm"
             >
               <span className="grid size-6 place-items-center rounded-full bg-white shadow-sm"><GoogleG className="size-3.5" /></span>
               <Stars value={5} className="size-3" />
               <span><b>{reviewStats.avg}</b> rated · {reviewStats.count}+ Google reviews</span>
             </a>
 
-            <p className="eyebrow mb-3 text-gold-400">Delhi · Gurugram · Greater Noida</p>
-            <h1 id="hero-title" className="t-display text-white">
+            <p style={delay(1)} className="anim-in eyebrow mb-3 text-gold-400">Delhi · Gurugram · Greater Noida</p>
+            <h1 id="hero-title" style={delay(2)} className="anim-in t-display text-white">
               Packers &amp; Movers in <span className="text-gold-400">Delhi NCR.</span>
             </h1>
-            <p className="mt-4 max-w-xl text-[1rem] leading-relaxed text-white/85">
+            <p style={delay(3)} className="anim-in mt-4 max-w-xl text-[1rem] leading-relaxed text-white/85">
               {site.name} moves homes, offices, cars and bikes safely across Delhi NCR and all of India.
               With {branches.length} local branches, trained crews and premium packing, every move starts with a
               free survey and a written quote with no hidden charges.
             </p>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <div style={delay(4)} className="anim-in mt-6 flex flex-col gap-3 sm:flex-row">
               <a href={telHref()} className="btn btn-gold">
                 <Phone className="size-4" aria-hidden /> Call {site.phone.display}
               </a>
@@ -51,7 +53,7 @@ export function Hero() {
               </a>
             </div>
 
-            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.85rem] text-white/80">
+            <ul style={delay(5)} className="anim-in mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.85rem] text-white/80">
               {["Free pre-move survey", "Transit insurance", "GST invoice"].map((t) => (
                 <li key={t} className="flex items-center gap-2">
                   <BadgeCheck className="size-4 text-gold-400" aria-hidden /> {t}
@@ -60,7 +62,7 @@ export function Hero() {
             </ul>
           </div>
 
-          <div id="quote" className="scroll-mt-28 rounded-[var(--radius-xl)] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6">
+          <div id="quote" style={delay(3)} className="anim-in-right scroll-mt-28 rounded-[var(--radius-xl)] bg-white p-5 shadow-[var(--shadow-lift)] sm:p-6">
             <h2 className="text-center text-xl font-bold">Request a free moving estimate</h2>
             <p className="mt-1 mb-4 text-center text-[0.85rem] text-muted">Takes 30 seconds. We reply on call or WhatsApp.</p>
             <QuoteForm idPrefix="hero" />
@@ -83,14 +85,14 @@ const serviceChips = [
 export function StatsBand() {
   const top = branches.find((b) => b.reviews === 192)!;
   const stats = [
-    { n: String(branches.length), suf: "", label: "Branches across Delhi, Gurugram & Greater Noida" },
-    { n: String(Math.floor(reviewStats.count / 10) * 10), suf: "+", label: "Verified Google reviews from customers" },
-    { n: "24", suf: "×7", label: "Support from survey to the last box" },
+    { n: String(branches.length), count: branches.length, suf: "", label: "Branches across Delhi, Gurugram & Greater Noida" },
+    { n: String(Math.floor(reviewStats.count / 10) * 10), count: Math.floor(reviewStats.count / 10) * 10, suf: "+", label: "Verified Google reviews from customers" },
+    { n: "24", count: 0, suf: "×7", label: "Support from survey to the last box" },
   ];
   return (
     <section className="container-x pt-5 md:pt-6" aria-label="Ambe Packers and Movers in numbers">
       <div className="grid gap-4 lg:grid-cols-[1fr_290px]">
-        <div className="flex flex-col gap-6 rounded-[var(--radius-2xl)] bg-navy-900 p-5 text-white sm:p-6 md:flex-row md:items-center lg:px-8 lg:py-7">
+        <div data-reveal className="flex flex-col gap-6 rounded-[var(--radius-2xl)] bg-navy-900 p-5 text-white sm:p-6 md:flex-row md:items-center lg:px-8 lg:py-7">
           <div className="relative mx-auto shrink-0 md:mx-0">
             <Image
               src="/images/family-unpacking.webp"
@@ -99,7 +101,7 @@ export function StatsBand() {
               height={160}
               className="size-24 rounded-full object-cover ring-4 ring-white/10 lg:size-28"
             />
-            <span className="absolute -top-1 -right-1 grid size-9 place-items-center rounded-full bg-gold-400 text-navy-900 shadow-lg">
+            <span className="float-y absolute -top-1 -right-1 grid size-9 place-items-center rounded-full bg-gold-400 text-navy-900 shadow-lg">
               <Truck className="size-4" aria-hidden />
             </span>
           </div>
@@ -110,7 +112,7 @@ export function StatsBand() {
                 <div key={s.label}>
                   <dt className="sr-only">{s.label}</dt>
                   <dd className="font-display text-3xl leading-none font-semibold sm:text-[2.5rem]">
-                    {s.n}<span className="text-gold-400">{s.suf}</span>
+                    {s.count ? <CountUp to={s.count} /> : s.n}<span className="text-gold-400">{s.suf}</span>
                   </dd>
                   <dd className="mt-1.5 text-xs leading-snug text-white/70 sm:text-[0.8rem]">{s.label}</dd>
                 </div>
@@ -118,7 +120,7 @@ export function StatsBand() {
             </dl>
             <ul className="mt-5 flex flex-wrap gap-1.5">
               {serviceChips.map(({ label, icon: Icon }) => (
-                <li key={label} className="chip chip-dark px-2.5 py-0.5 text-xs">
+                <li key={label} className="chip chip-dark px-2.5 py-0.5 text-xs transition hover:border-gold-400/60 hover:bg-white/10">
                   <Icon className="size-3.5 text-gold-400" aria-hidden /> {label}
                 </li>
               ))}
@@ -126,7 +128,7 @@ export function StatsBand() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between gap-5 rounded-[var(--radius-2xl)] bg-cream p-5 sm:p-6">
+        <div data-reveal style={delay(1)} className="lift flex flex-col justify-between gap-5 rounded-[var(--radius-2xl)] bg-cream p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <span className="grid size-10 place-items-center rounded-xl bg-white shadow-sm"><GoogleG className="size-5" /></span>
             <a href={mapsUrl(top.cid)} target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-navy-900 underline-offset-4 hover:underline">
@@ -134,7 +136,7 @@ export function StatsBand() {
             </a>
           </div>
           <div>
-            <p className="font-display text-5xl leading-none font-semibold text-navy-900">{reviewStats.avg}</p>
+            <p className="font-display text-5xl leading-none font-semibold text-navy-900"><CountUp to={reviewStats.avg} decimals={1} /></p>
             <Stars value={5} className="mt-2 size-4" />
             <p className="mt-2 text-[0.85rem] text-muted">
               Average rating from {reviewStats.count}+ customers on Google, across all our branches

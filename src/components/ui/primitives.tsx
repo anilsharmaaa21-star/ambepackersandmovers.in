@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { site } from "@/data/site";
 
 export function Logo({ className = "", priority = false }: { className?: string; priority?: boolean }) {
@@ -21,6 +21,9 @@ export function Logo({ className = "", priority = false }: { className?: string;
   );
 }
 
+/** Stagger delay for entrance / reveal animations: style={delay(i)} */
+export const delay = (i: number, step = 80): CSSProperties => ({ ["--d" as string]: `${i * step}ms` });
+
 export function SectionHeading({
   eyebrow,
   title,
@@ -38,7 +41,7 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-8 md:mb-10`}>
+    <div data-reveal className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-8 md:mb-10`}>
       {eyebrow && (
         <p className={`eyebrow mb-3 ${center ? "justify-center" : ""} ${dark ? "text-gold-400" : ""}`}>{eyebrow}</p>
       )}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin, Navigation, Phone, Plus, Star } from "lucide-react";
-import { GoogleG, SectionHeading, Stars } from "@/components/ui/primitives";
+import { delay, GoogleG, SectionHeading, Stars } from "@/components/ui/primitives";
 import { faqs, testimonials } from "@/data/home";
 import { areas, branches, cityHubs, mapsUrl, reviewStats, site, type Region } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
@@ -13,11 +13,11 @@ export function Testimonials() {
     <section id="reviews" className="section scroll-mt-28 bg-soft" aria-labelledby="reviews-title">
       <div className="container-x">
         <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
+          <div data-reveal className="max-w-2xl">
             <p className="eyebrow mb-3">Testimonials</p>
             <h2 id="reviews-title" className="t-h2">What our <span className="accent">customers say</span></h2>
           </div>
-          <div className="flex items-center gap-3 rounded-[var(--radius-xl)] bg-white p-3 pr-5 shadow-[var(--shadow-card)]">
+          <div data-reveal="zoom" style={delay(2)} className="lift flex items-center gap-3 rounded-[var(--radius-xl)] bg-white p-3 pr-5 shadow-[var(--shadow-card)]">
             <span className="grid size-10 place-items-center rounded-xl bg-soft"><GoogleG className="size-5" /></span>
             <div>
               <p className="flex items-center gap-2 font-heading text-lg font-bold text-navy-900">
@@ -31,8 +31,9 @@ export function Testimonials() {
         </div>
 
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {testimonials.map((t) => (
-            <li key={t.name} className="card flex flex-col p-5">
+          {testimonials.map((t, i) => (
+            <li key={t.name} data-reveal style={delay(i)} className="card lift relative isolate flex flex-col overflow-hidden p-5">
+              <span className="pointer-events-none absolute -top-3 right-3 -z-10 font-heading text-7xl leading-none text-brand-50 select-none" aria-hidden>&rdquo;</span>
               <Stars value={5} />
               <blockquote className="mt-3 flex-1 text-[0.88rem] leading-relaxed text-ink">“{t.text}”</blockquote>
               <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
@@ -71,9 +72,9 @@ export function Gallery() {
       </div>
       <ul className="container-x grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-[45%] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shots.map((s, i) => (
-          <li key={s.src} className={`relative snap-start overflow-hidden rounded-[var(--radius-xl)] ${i % 2 ? "lg:mt-8" : ""}`}>
-            <Image src={s.src} alt={s.cap} width={480} height={600} sizes="(min-width:1024px) 20vw, 78vw" className="aspect-[4/5] w-full object-cover" />
-            <span className="pill-tag absolute bottom-3 left-3">{s.cap}</span>
+          <li key={s.src} data-reveal style={delay(i)} className={`group relative snap-start overflow-hidden rounded-[var(--radius-xl)] ${i % 2 ? "lg:mt-8" : ""}`}>
+            <Image src={s.src} alt={s.cap} width={480} height={600} sizes="(min-width:1024px) 20vw, 78vw" className="zoom-img aspect-[4/5] w-full object-cover" />
+            <span className="pill-tag absolute bottom-3 left-3 transition duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-1 group-hover:bg-gold-400">{s.cap}</span>
           </li>
         ))}
       </ul>
@@ -99,13 +100,13 @@ export function ServiceAreas() {
         />
 
         <div className="grid gap-4 lg:grid-cols-3">
-          {(Object.keys(regionMeta) as Region[]).map((r) => {
+          {(Object.keys(regionMeta) as Region[]).map((r, i) => {
             const m = regionMeta[r];
             const list = branches.filter((b) => b.region === r);
             return (
-              <article key={r} className="card flex flex-col overflow-hidden">
+              <article key={r} data-reveal style={delay(i, 120)} className="card lift group flex flex-col overflow-hidden">
                 <div className="relative h-28 bg-navy-900">
-                  {m.image && <Image src={m.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover opacity-80" />}
+                  {m.image && <Image src={m.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="zoom-img object-cover opacity-80" />}
                   <div className="scrim absolute inset-0" aria-hidden />
                   <div className="absolute inset-x-4 bottom-3 flex items-end justify-between text-white">
                     <h3 className="text-xl font-bold text-white">{r}</h3>
@@ -116,7 +117,7 @@ export function ServiceAreas() {
                   <p className="mb-2 text-[0.85rem] text-muted">{m.blurb}</p>
                   <ul className="divide-y divide-line">
                     {list.map((b) => (
-                      <li key={b.slug} className="py-2.5">
+                      <li key={b.slug} className="py-2.5 transition duration-300 hover:translate-x-1">
                         <div className="flex items-start justify-between gap-3">
                           <Link href={`/${b.slug}`} className="font-heading text-[0.9rem] font-semibold text-navy-900 hover:text-brand-600">
                             {b.name}
@@ -185,7 +186,7 @@ export function Faq() {
   return (
     <section className="bg-soft pt-14 pb-36 md:pt-20 md:pb-40" aria-labelledby="faq-title">
       <div className="container-x grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-14">
-        <div className="lg:sticky lg:top-32 lg:self-start">
+        <div data-reveal="left" className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow mb-3">FAQ</p>
           <h2 id="faq-title" className="t-h2">Frequently asked <span className="accent">moving questions</span></h2>
           <p className="mt-3 t-lead">Can’t find your answer? Our team replies within minutes.</p>
@@ -196,7 +197,7 @@ export function Faq() {
         </div>
         <div className="space-y-2.5">
           {faqs.map((f, i) => (
-            <details key={f.q} className="group rounded-[var(--radius-lg)] border border-line bg-white open:shadow-[var(--shadow-card)]" open={i === 0}>
+            <details key={f.q} data-reveal style={delay(i, 60)} className="group rounded-[var(--radius-lg)] border border-line bg-white transition duration-300 hover:border-navy-700/30 open:shadow-[var(--shadow-card)]" open={i === 0}>
               <summary className="flex cursor-pointer list-none items-start gap-3 p-4 md:px-5">
                 <span className="font-display text-base font-semibold text-brand-600">{String(i + 1).padStart(2, "0")}.</span>
                 <span className="flex-1 font-heading text-[0.95rem] font-semibold text-navy-900">{f.q}</span>
