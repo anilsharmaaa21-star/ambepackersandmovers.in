@@ -21,16 +21,16 @@ export function MobileMenu() {
   }, [open]);
 
   const close = () => setOpen(false);
-  const link = "block rounded-xl px-3 py-2.5 text-[0.95rem] text-navy-900 hover:bg-soft";
+  const link = "press block rounded-xl px-3 py-2.5 text-[0.92rem] text-navy-900 hover:bg-soft active:bg-soft";
   const group = "group border-b border-line py-1";
-  const summary = "flex cursor-pointer list-none items-center justify-between px-3 py-3 font-heading font-semibold text-navy-900";
+  const summary = "flex cursor-pointer list-none items-center justify-between px-3 py-3 font-heading text-[0.95rem] font-semibold text-navy-900";
 
   return (
     <div className="lg:hidden">
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="grid size-11 place-items-center rounded-full border border-line text-navy-900"
+        className="press grid size-10 place-items-center rounded-full border border-line text-navy-900"
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -49,10 +49,10 @@ export function MobileMenu() {
       <nav
         id="mobile-menu"
         aria-label="Mobile"
-        className={`fixed inset-y-0 right-0 z-50 flex w-[88%] max-w-sm flex-col bg-white shadow-[var(--shadow-lift)] transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed inset-y-0 right-0 z-50 flex w-[86%] max-w-sm flex-col rounded-l-[var(--radius-xl)] bg-white pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-lift)] transition-transform duration-300 ease-[var(--ease-out-soft)] ${open ? "translate-x-0" : "translate-x-full"}`}
         inert={!open}
       >
-        <div className="flex items-center justify-between border-b border-line px-5 py-4">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
           <span className="font-heading font-semibold text-navy-900">Menu</span>
           <button type="button" onClick={close} className="grid size-10 place-items-center rounded-full bg-soft" aria-label="Close menu">
             <X className="size-5" aria-hidden />

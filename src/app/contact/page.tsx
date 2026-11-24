@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { Check, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { QuoteForm } from "@/components/forms/QuoteForm";
-import { PageHero } from "@/components/page/PageParts";
+import { HeroCtas, PageHero } from "@/components/page/PageParts";
 import { ServiceAreas } from "@/components/home/Sections2";
-import { WhatsAppIcon } from "@/components/ui/primitives";
 import { branches, mapsUrl, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
@@ -46,44 +45,39 @@ export default function ContactPage() {
         lead="Call, WhatsApp or send the form. A moving coordinator will get back to you quickly with a free survey and a written quotation."
         image="/images/hero-movers-loading.webp"
       >
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href={telHref()} className="btn btn-gold px-7 text-base"><Phone className="size-[18px]" aria-hidden /> Call {site.phone.display}</a>
-          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost-light px-7 text-base">
-            <WhatsAppIcon className="size-[18px]" /> WhatsApp Us
-          </a>
-        </div>
+        <HeroCtas whatsapp={whatsappHref()} />
       </PageHero>
 
       {/* Contact cards + form */}
       <section className="section" aria-labelledby="reach-title">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_480px] lg:gap-14">
+        <div className="container-x grid gap-8 lg:grid-cols-[1fr_420px] lg:gap-14">
           <div>
-            <p className="eyebrow mb-4">Get in touch</p>
+            <p className="eyebrow mb-3">Get in touch</p>
             <h2 id="reach-title" className="t-h2">Talk to a <span className="accent">moving expert</span></h2>
-            <p className="mt-4 t-lead">
+            <p className="mt-3 t-lead md:mt-4">
               Whether you are moving a 1 BHK across Delhi or an entire office to another state, tell us what you need.
               We will arrange a free survey, in person or on a video call, and send a clear written quotation.
             </p>
 
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+            <ul className="mt-6 grid grid-cols-2 gap-2.5 md:mt-8 md:gap-4">
               {cards.map(({ icon: Icon, label, value, sub, href, subHref, external }) => (
-                <li key={label} className="card flex gap-4 p-5">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand-50 text-brand-600">
+                <li key={label} data-reveal className="card lift flex min-w-0 flex-col gap-2.5 p-3.5 sm:flex-row sm:gap-4 sm:p-5">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-600 sm:size-12 sm:rounded-2xl">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm text-muted">{label}</p>
+                    <p className="text-xs text-muted sm:text-sm">{label}</p>
                     {href ? (
-                      <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-0.5 block font-heading font-semibold break-words text-navy-900 hover:text-brand-600">
+                      <a href={href} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="mt-0.5 block font-heading text-[0.84rem] leading-snug font-semibold break-words text-navy-900 hover:text-brand-600 sm:text-base">
                         {value}
                       </a>
                     ) : (
-                      <p className="mt-0.5 font-heading font-semibold text-navy-900">{value}</p>
+                      <p className="mt-0.5 font-heading text-[0.84rem] leading-snug font-semibold text-navy-900 sm:text-base">{value}</p>
                     )}
                     {subHref ? (
-                      <a href={subHref} className="text-sm font-medium text-navy-900 hover:text-brand-600">{sub}</a>
+                      <a href={subHref} className="text-xs font-medium text-navy-900 hover:text-brand-600 sm:text-sm">{sub}</a>
                     ) : (
-                      <p className="text-sm text-muted">{sub}</p>
+                      <p className="mt-0.5 text-xs leading-snug text-muted sm:text-sm">{sub}</p>
                     )}
                   </div>
                 </li>
@@ -91,15 +85,15 @@ export default function ContactPage() {
             </ul>
 
             {/* Head office */}
-            <div className="card mt-4 overflow-hidden">
-              <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div data-reveal className="card mt-3 overflow-hidden md:mt-4">
+              <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between md:gap-4 md:p-5">
                 <div className="flex gap-4">
-                  <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-navy-900 text-gold-400">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-navy-900 text-gold-400 md:size-12 md:rounded-2xl">
                     <MapPin className="size-5" aria-hidden />
                   </span>
                   <div>
                     <p className="text-sm text-muted">Head office</p>
-                    <p className="font-heading font-semibold text-navy-900">{head.address}</p>
+                    <p className="font-heading text-[0.9rem] leading-snug font-semibold text-navy-900 md:text-base">{head.address}</p>
                   </div>
                 </div>
                 <a href={mapsUrl(head.cid)} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm shrink-0">
@@ -109,17 +103,17 @@ export default function ContactPage() {
               <iframe
                 title={`Map of ${site.name} head office, Dwarka Sector 19B, Delhi`}
                 src={`https://www.google.com/maps?q=${head.geo.lat},${head.geo.lng}&z=15&output=embed`}
-                className="h-72 w-full border-0 md:h-80"
+                className="h-56 w-full border-0 md:h-80"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
           </div>
 
-          <div id="quote" className="scroll-mt-32 self-start lg:sticky lg:top-32">
-            <div className="rounded-[var(--radius-xl)] bg-white p-6 shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-8">
-              <h2 className="text-center text-2xl font-bold">Request a free moving estimate</h2>
-              <p className="mt-1.5 mb-6 text-center text-sm text-muted">Takes 30 seconds. We reply on call or WhatsApp.</p>
+          <div id="quote" data-reveal className="scroll-mt-24 self-start lg:sticky lg:top-24">
+            <div className="rounded-[var(--radius-xl)] bg-white p-4 shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-6 md:p-8">
+              <h2 className="text-center text-lg font-bold sm:text-2xl">Request a free moving estimate</h2>
+              <p className="mt-1 mb-4 text-center text-[0.8rem] text-muted sm:mb-6 sm:text-sm">Takes 30 seconds. We reply on call or WhatsApp.</p>
               <QuoteForm idPrefix="contact" />
             </div>
           </div>
@@ -129,19 +123,19 @@ export default function ContactPage() {
       <ServiceAreas />
 
       {/* Quote tips – closing soft section */}
-      <section className="bg-soft pt-16 pb-36 md:pt-24 md:pb-44" aria-labelledby="tips-title">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <div>
-            <p className="eyebrow mb-4">Quick tip</p>
+      <section className="bg-soft pt-10 pb-32 md:pt-20 md:pb-40" aria-labelledby="tips-title">
+        <div className="container-x grid gap-6 md:gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <div data-reveal>
+            <p className="eyebrow mb-3">Quick tip</p>
             <h2 id="tips-title" className="t-h2">Get the most <span className="accent">accurate quote</span></h2>
-            <p className="mt-4 t-lead">
+            <p className="mt-3 t-lead md:mt-4">
               Share these details when you call or WhatsApp us. Photos or a short video of your rooms help us quote
               accurately, even before the survey.
             </p>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-3">
             {quoteTips.map((t) => (
-              <li key={t} className="card flex items-start gap-3 p-5 text-[0.95rem] font-medium text-navy-900">
+              <li key={t} data-reveal className="card lift flex items-start gap-3 p-3.5 text-[0.86rem] font-medium text-navy-900 md:p-5 md:text-[0.95rem]">
                 <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-600 text-white">
                   <Check className="size-3.5" strokeWidth={3} aria-hidden />
                 </span>

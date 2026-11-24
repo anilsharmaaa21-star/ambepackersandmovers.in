@@ -5,7 +5,7 @@ import { ArrowRight, BadgeCheck, Building2, Check, FileText, Mail, MapPin, Phone
 import { CtaBand, PageHero } from "@/components/page/PageParts";
 import { Process, WhyChoose } from "@/components/home/Sections";
 import { Testimonials } from "@/components/home/Sections2";
-import { SectionHeading } from "@/components/ui/primitives";
+import { delay, SectionHeading } from "@/components/ui/primitives";
 import { values } from "@/data/company";
 import { areas, branches, reviewStats, serviceHref, services, site, type Region } from "@/data/site";
 import { telHref } from "@/lib/contact";
@@ -44,13 +44,13 @@ export default function AboutPage() {
 
       {/* Who we are */}
       <section className="section" aria-labelledby="who-title">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="eyebrow mb-4">Who we are</p>
+        <div className="container-x grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+          <div data-reveal="left">
+            <p className="eyebrow mb-3">Who we are</p>
             <h2 id="who-title" className="t-h2">
               A trusted name in <span className="accent">packing and moving</span>
             </h2>
-            <div className="mt-6 space-y-4 t-lead">
+            <div className="mt-3 space-y-3 t-lead sm:mt-4">
               <p>
                 {site.name} is a Delhi-based relocation company known for professional standards and a
                 customer-first approach. Our trained packers, loaders, drivers and supervisors handle every stage of
@@ -65,20 +65,20 @@ export default function AboutPage() {
                 every relocation smooth, safe and stress-free.
               </p>
             </div>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
               <Link href="/services" className="btn btn-dark">Our services</Link>
               <Link href="/contact" className="btn btn-outline">Contact us</Link>
             </div>
           </div>
-          <div className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-2xl)]">
-              <Image src="/images/family-unpacking.webp" alt="Family settling into their new home after a move" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+          <div data-reveal="right" style={delay(1)} className="group relative">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] md:rounded-[var(--radius-2xl)]">
+              <Image src="/images/family-unpacking.webp" alt="Family settling into their new home after a move" fill sizes="(min-width:1024px) 45vw, 100vw" className="zoom-img object-cover" />
             </div>
-            <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <dl className="mt-3 grid grid-cols-4 gap-2 sm:mt-4 sm:gap-3">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-[var(--radius-lg)] bg-soft p-4 text-center">
-                  <dd className="font-display text-3xl font-semibold text-navy-900">{s.n}</dd>
-                  <dt className="mt-1 text-[13px] leading-snug text-muted">{s.label}</dt>
+                <div key={s.label} className="rounded-[var(--radius-md)] bg-soft px-1.5 py-3 text-center sm:rounded-[var(--radius-lg)] sm:p-4">
+                  <dd className="font-display text-xl font-semibold text-navy-900 sm:text-3xl">{s.n}</dd>
+                  <dt className="mt-1 text-[10.5px] leading-snug text-muted sm:text-[13px]">{s.label}</dt>
                 </div>
               ))}
             </dl>
@@ -87,22 +87,22 @@ export default function AboutPage() {
       </section>
 
       {/* Mission + values */}
-      <section className="bg-soft py-16 md:py-24" aria-labelledby="values-title">
-        <div className="container-x grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
-          <div>
-            <p className="eyebrow mb-4">Our mission</p>
+      <section className="section bg-soft" aria-labelledby="values-title">
+        <div className="container-x grid gap-6 md:gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div data-reveal>
+            <p className="eyebrow mb-3">Our mission</p>
             <h2 id="values-title" className="t-h2">Relocation you can <span className="accent">trust completely</span></h2>
-            <p className="mt-5 t-lead">
+            <p className="mt-3 t-lead md:mt-5">
               Our mission is simple: move every home and business safely, on time and at a fair, upfront price, so our
               customers can focus on starting their new chapter instead of worrying about their belongings.
             </p>
           </div>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-4">
             {values.map((v, i) => (
-              <li key={v.title} className="card p-6">
-                <span className="font-display text-lg font-semibold text-brand-600">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-2 t-h3">{v.title}</h3>
-                <p className="mt-2 text-[0.95rem] text-muted">{v.text}</p>
+              <li key={v.title} data-reveal style={delay(i % 2)} className="card lift p-4 md:p-6">
+                <span className="font-display text-base font-semibold text-brand-600 md:text-lg">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-1 t-h3 md:mt-2">{v.title}</h3>
+                <p className="mt-1 text-[0.86rem] text-muted md:mt-2 md:text-[0.95rem]">{v.text}</p>
               </li>
             ))}
           </ul>
@@ -117,11 +117,11 @@ export default function AboutPage() {
             title={<span id="do-title">Complete relocation services <span className="accent">under one roof</span></span>}
             lead="One team for packing, moving, vehicle transport and storage, with a single point of contact throughout."
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <li key={s.slug}>
-                <Link href={serviceHref(s.slug)} className="group card flex h-full items-center gap-4 p-4 transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]">
-                  <Image src={s.image} alt="" width={96} height={96} className="size-20 shrink-0 rounded-[var(--radius-md)] object-cover" />
+          <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
+            {services.map((s, i) => (
+              <li key={s.slug} data-reveal style={delay(i % 3)}>
+                <Link href={serviceHref(s.slug)} className="group card lift flex h-full items-center gap-3 p-3 md:gap-4 md:p-4">
+                  <Image src={s.image} alt="" width={96} height={96} className="size-16 shrink-0 rounded-[var(--radius-md)] object-cover md:size-20" />
                   <span className="flex-1">
                     <span className="block font-heading font-semibold text-navy-900 group-hover:text-brand-600">{s.name}</span>
                     <span className="mt-1 block text-sm leading-snug text-muted">{s.short}</span>
@@ -144,13 +144,13 @@ export default function AboutPage() {
             title={<span id="network-title">{branches.length} branches across <span className="accent">Delhi NCR</span></span>}
             lead="Local teams mean faster surveys, flexible dates and movers who know your area. Every branch also handles intercity and interstate moves."
           />
-          <div className="grid gap-5 md:grid-cols-3">
-            {regions.map((r) => {
+          <div className="scroller grid items-start gap-3 [--col:84%] md:grid-cols-3 md:items-stretch md:gap-5">
+            {regions.map((r, i) => {
               const list = branches.filter((b) => b.region === r);
               return (
-                <div key={r} className="card p-6">
+                <div key={r} data-reveal style={delay(i)} className="card lift p-5 md:p-6">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold">{r}</h3>
+                    <h3 className="text-lg font-bold md:text-xl">{r}</h3>
                     <span className="chip py-1 text-xs">{list.length} {list.length > 1 ? "branches" : "branch"}</span>
                   </div>
                   <ul className="mt-4 space-y-2.5">
@@ -183,18 +183,18 @@ export default function AboutPage() {
       <Process />
 
       {/* Company details (E-E-A-T) */}
-      <section className="pb-16 md:pb-24" aria-labelledby="details-title">
+      <section className="pb-10 md:pb-20" aria-labelledby="details-title">
         <div className="container-x">
-          <div className="grid gap-8 rounded-[var(--radius-2xl)] bg-navy-900 p-8 text-white md:p-12 lg:grid-cols-[1fr_1.3fr]">
+          <div data-reveal className="grid gap-6 rounded-[var(--radius-xl)] bg-navy-900 p-5 text-white sm:p-8 md:gap-8 md:rounded-[var(--radius-2xl)] md:p-12 lg:grid-cols-[1fr_1.3fr]">
             <div>
-              <p className="eyebrow mb-4 text-gold-400">Company details</p>
+              <p className="eyebrow mb-3 text-gold-400">Company details</p>
               <h2 id="details-title" className="t-h2 text-white">Registered, verified and <span className="text-gold-400">easy to reach</span></h2>
-              <p className="mt-4 text-white/70">
+              <p className="mt-3 text-[0.9rem] text-white/70 md:mt-4 md:text-base">
                 We are a GST-registered business. Our branch details are listed on Google Business Profile, so you can
                 read verified customer reviews before you book.
               </p>
             </div>
-            <dl className="grid gap-5 sm:grid-cols-2">
+            <dl className="grid gap-4 sm:grid-cols-2 md:gap-5">
               {[
                 { icon: Building2, k: "Business name", v: site.name },
                 { icon: FileText, k: "GSTIN", v: site.gstin },
@@ -207,13 +207,13 @@ export default function AboutPage() {
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-gold-400"><Icon className="size-5" aria-hidden /></span>
                   <div>
                     <dt className="text-sm text-white/60">{k}</dt>
-                    <dd className="mt-0.5 font-medium">{v}</dd>
+                    <dd className="mt-0.5 text-[0.9rem] font-medium md:text-base">{v}</dd>
                   </div>
                 </div>
               ))}
             </dl>
           </div>
-          <ul className="mt-6 flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-muted">
+          <ul className="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-1.5 text-[0.8rem] text-muted md:mt-6 md:gap-x-8 md:gap-y-2 md:text-sm">
             {["Free pre-move survey", "Written quotation", "Transit insurance available", "No hidden charges"].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="size-4 text-success" aria-hidden /> {t}</li>
             ))}

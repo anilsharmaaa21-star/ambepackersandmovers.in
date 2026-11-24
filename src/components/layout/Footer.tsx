@@ -6,8 +6,8 @@ import { WhatsAppIcon } from "@/components/ui/primitives";
 import { areas, branches, cityHubs, nav, serviceHref, services, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 
-const head = "mb-5 font-display text-sm font-medium tracking-[0.14em] text-gold-400 uppercase";
-const fl = "text-[0.94rem] text-white/70 transition hover:text-white";
+const head = "mb-3 font-display text-xs font-medium tracking-[0.14em] text-gold-400 uppercase md:mb-5 md:text-sm";
+const fl = "text-[0.85rem] text-white/70 transition hover:text-white md:text-[0.94rem]";
 
 export function Footer() {
   const year = 2026;
@@ -15,30 +15,30 @@ export function Footer() {
     <footer className="relative -mt-[90px] bg-[linear-gradient(to_bottom,transparent_0,transparent_90px,var(--color-navy-900)_90px)] text-white">
       {/* Callback band – its top 90px overlaps the last page section (which must end with ≥ pb-36) */}
       <div className="container-x">
-        <div className="relative overflow-hidden rounded-[var(--radius-2xl)] bg-navy-800 px-6 py-8 shadow-[var(--shadow-lift)] ring-1 ring-white/10 md:px-12 md:py-10">
+        <div className="relative overflow-hidden rounded-[var(--radius-xl)] bg-navy-800 px-5 py-6 shadow-[var(--shadow-lift)] ring-1 ring-white/10 md:rounded-[var(--radius-2xl)] md:px-12 md:py-10">
           <div className="pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-brand-600/30 blur-3xl" aria-hidden />
-          <div className="relative grid items-center gap-6 lg:grid-cols-[1.1fr_1fr]">
+          <div data-reveal="zoom" className="relative grid items-center gap-4 md:gap-6 lg:grid-cols-[1.1fr_1fr]">
             <div>
-              <p className="font-heading text-2xl font-bold text-white md:text-3xl">
+              <p className="font-heading text-xl leading-tight font-bold text-white md:text-3xl">
                 Need a quick callback? <span className="text-gold-400">Leave your number.</span>
               </p>
-              <p className="mt-2 text-white/70">A moving coordinator will call you back, usually within 15 minutes.</p>
+              <p className="mt-1.5 text-[0.85rem] text-white/70 md:mt-2 md:text-base">A moving coordinator will call you back, usually within 15 minutes.</p>
             </div>
             <CallbackForm />
           </div>
         </div>
       </div>
 
-      <div className="container-x grid gap-12 pt-16 pb-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
-        <div>
-          <div className="inline-block rounded-2xl bg-white p-3">
-            <Image src="/brand/ambe-packers-and-movers-logo.png" alt={site.name} width={1200} height={602} sizes="160px" className="h-16 w-auto" />
+      <div className="container-x grid grid-cols-2 gap-x-6 gap-y-9 pt-10 pb-10 md:gap-12 md:pt-16 md:pb-14 lg:grid-cols-[1.4fr_1fr_1fr_1.3fr]">
+        <div className="col-span-2 md:col-span-1">
+          <div className="inline-block rounded-2xl bg-white p-2.5 md:p-3">
+            <Image src="/brand/ambe-packers-and-movers-logo.png" alt={site.name} width={1200} height={602} sizes="160px" className="h-12 w-auto md:h-16" />
           </div>
-          <p className="mt-5 max-w-sm text-[0.94rem] text-white/70">
+          <p className="mt-4 max-w-sm text-[0.85rem] text-white/70 md:mt-5 md:text-[0.94rem]">
             {site.name} is a Delhi NCR relocation company with 11 branches in Delhi, Gurugram and Greater Noida,
             handling safe, insured home, office and vehicle moves across India.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2 md:mt-6">
             {[
               ["Facebook", site.social.facebook],
               ["Instagram", site.social.instagram],
@@ -53,7 +53,7 @@ export function Footer() {
 
         <div>
           <p className={head}>Company</p>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5 md:space-y-3">
             {[...nav.company, ...cityHubs.map((c) => ({ label: `Packers & Movers ${c.name}`, href: `/${c.slug}` })), ...nav.legal].map((l) => (
               <li key={l.href}><Link href={l.href} className={fl}>{l.label}</Link></li>
             ))}
@@ -62,16 +62,16 @@ export function Footer() {
 
         <div>
           <p className={head}>Our Services</p>
-          <ul className="space-y-3">
+          <ul className="space-y-2.5 md:space-y-3">
             {services.map((s) => (
               <li key={s.slug}><Link href={serviceHref(s.slug)} className={fl}>{s.name}</Link></li>
             ))}
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <p className={head}>Head Office</p>
-          <ul className="space-y-4 text-[0.94rem] text-white/75">
+          <ul className="space-y-3 text-[0.85rem] text-white/75 md:space-y-4 md:text-[0.94rem]">
             <li className="flex gap-3">
               <MapPin className="mt-1 size-4 shrink-0 text-gold-400" aria-hidden />
               <span>{site.headOffice.street}, {site.headOffice.locality} {site.headOffice.postalCode}</span>
@@ -100,11 +100,11 @@ export function Footer() {
 
       {/* Locations index – strong internal linking for local SEO */}
       <div className="border-t border-white/10">
-        <div className="container-x grid gap-8 py-10 md:grid-cols-3">
+        <div className="container-x grid gap-6 py-8 md:grid-cols-3 md:gap-8 md:py-10">
           {(["Delhi", "Gurugram", "Greater Noida"] as const).map((r) => (
             <div key={r}>
               <p className={head}>Packers & Movers {r}</p>
-              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              <ul className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-sm md:gap-x-4 md:gap-y-2">
                 {branches.filter((b) => b.region === r).map((b) => (
                   <li key={b.slug}><Link href={`/${b.slug}`} className={fl}>{b.name}</Link></li>
                 ))}
@@ -118,7 +118,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-2 py-6 text-[13px] text-white/55 md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-1 py-5 text-xs text-white/55 md:gap-2 md:py-6 md:text-[13px] md:flex-row md:items-center md:justify-between">
           <p>© {year} {site.name}. All rights reserved.</p>
           <p>GSTIN: {site.gstin}</p>
         </div>

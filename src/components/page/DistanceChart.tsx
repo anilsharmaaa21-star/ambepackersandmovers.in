@@ -8,9 +8,9 @@ export function DistanceChart({ title, items, from }: { title: string; items: { 
   const pct = (v: number) => `${(v / max) * 100}%`;
 
   return (
-    <figure className="card p-5 sm:p-7" aria-label={`${title}. ${sorted.map((i) => `${i.name}: about ${i.km} km`).join("; ")}`}>
-      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-heading text-base font-semibold text-navy-900">{title}</span>
+    <figure data-reveal className="card p-4 sm:p-6" aria-label={`${title}. ${sorted.map((i) => `${i.name}: about ${i.km} km`).join("; ")}`}>
+      <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <span className="font-heading text-[0.92rem] font-semibold text-navy-900 sm:text-base">{title}</span>
         <span className="text-xs text-muted">Approx. road distance from {from}</span>
       </figcaption>
       <div className="grid grid-cols-[minmax(96px,32%)_1fr] gap-x-4 sm:grid-cols-[minmax(130px,28%)_1fr]">

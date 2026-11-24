@@ -13,7 +13,7 @@ export function Logo({ className = "", priority = false }: { className?: string;
         width={1200}
         height={602}
         sizes="(min-width:768px) 120px, 100px"
-        className="h-[50px] w-auto md:h-[58px]"
+        className="h-[42px] w-auto md:h-[58px]"
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
       />
@@ -41,7 +41,7 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div data-reveal className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-8 md:mb-10`}>
+    <div data-reveal className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-6 md:mb-10`}>
       {eyebrow && (
         <p className={`eyebrow mb-3 ${center ? "justify-center" : ""} ${dark ? "text-gold-400" : ""}`}>{eyebrow}</p>
       )}

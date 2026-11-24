@@ -27,9 +27,9 @@ export function RangeChart({
   const summary = bars.map((b) => `${b.label}: ${inr(b.min)} to ${inr(b.max)}`).join("; ");
 
   return (
-    <figure className="card p-5 sm:p-7" aria-label={`${title}. ${summary}`}>
-      <figcaption className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-        <span className="font-heading text-base font-semibold text-navy-900">{title}</span>
+    <figure data-reveal className="card p-4 sm:p-6" aria-label={`${title}. ${summary}`}>
+      <figcaption className="mb-4 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+        <span className="font-heading text-[0.92rem] font-semibold text-navy-900 sm:text-base">{title}</span>
         <span className="text-xs text-muted">Indicative range · GST extra</span>
       </figcaption>
 

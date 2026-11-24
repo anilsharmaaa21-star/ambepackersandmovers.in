@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { CtaBand, PageHero } from "@/components/page/PageParts";
 import { Process } from "@/components/home/Sections";
-import { SectionHeading } from "@/components/ui/primitives";
+import { delay, SectionHeading } from "@/components/ui/primitives";
 import { costFactors, extraServices, serviceDetails, servicesFaqs } from "@/data/company";
 import { serviceHref, services, site } from "@/data/site";
 import { faqSchema, JsonLd, pageSchema } from "@/lib/schema";
@@ -44,10 +44,10 @@ export default function ServicesPage() {
         lead="From a single room to a full office, choose the service you need: complete door-to-door shifting, vehicle transport, packing only or storage. One team handles it all."
         image="/images/labelled-moving-boxes.webp"
       >
-        <ul className="mt-8 flex flex-wrap gap-2">
+        <ul className="chip-row mt-5 md:mt-8">
           {services.map((s) => (
             <li key={s.slug}>
-              <a href={`#${s.slug}`} className="chip chip-dark hover:bg-white/15">{s.name}</a>
+              <a href={`#${s.slug}`} className="chip chip-dark whitespace-nowrap hover:bg-white/15">{s.name}</a>
             </li>
           ))}
         </ul>
@@ -55,23 +55,23 @@ export default function ServicesPage() {
 
       {/* Detailed service rows */}
       <section className="section" aria-label="Service details">
-        <div className="container-x space-y-16 md:space-y-24">
+        <div className="container-x space-y-12 md:space-y-20">
           {services.map((s, i) => {
             const d = serviceDetails[s.slug];
             const reverse = i % 2 === 1;
             return (
-              <article key={s.slug} id={s.slug} className="grid scroll-mt-32 items-center gap-10 lg:grid-cols-2 lg:gap-16">
-                <div className={`relative aspect-[16/11] overflow-hidden rounded-[var(--radius-2xl)] ${reverse ? "lg:order-2" : ""}`}>
-                  <Image src={s.image} alt={`${s.name} by ${site.name}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
-                  <span className="pill-tag absolute top-5 left-5">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
+              <article key={s.slug} id={s.slug} className="grid scroll-mt-24 items-center gap-5 md:gap-8 lg:grid-cols-2 lg:gap-14">
+                <div data-reveal className={`group relative aspect-[16/10] overflow-hidden rounded-[var(--radius-xl)] md:rounded-[var(--radius-2xl)] ${reverse ? "lg:order-2" : ""}`}>
+                  <Image src={s.image} alt={`${s.name} by ${site.name}`} fill sizes="(min-width:1024px) 45vw, 100vw" className="zoom-img object-cover" />
+                  <span className="pill-tag absolute top-3 left-3 md:top-5 md:left-5">{String(i + 1).padStart(2, "0")} / {String(services.length).padStart(2, "0")}</span>
                 </div>
-                <div>
-                  <p className="eyebrow mb-3">{s.name}</p>
-                  <h2 className="text-2xl font-bold sm:text-3xl 2xl:text-[2.2rem]">{d.headline}</h2>
-                  <p className="mt-4 t-lead">{d.body}</p>
-                  <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                <div data-reveal style={delay(1)}>
+                  <p className="eyebrow mb-2 md:mb-3">{s.name}</p>
+                  <h2 className="text-[1.3rem] leading-tight font-bold sm:text-[1.6rem] lg:text-[1.85rem]">{d.headline}</h2>
+                  <p className="mt-3 t-lead md:mt-4">{d.body}</p>
+                  <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-2 md:mt-6 md:gap-2.5">
                     {d.includes.map((x) => (
-                      <li key={x} className="flex items-start gap-2.5 text-[0.95rem] font-medium text-navy-900">
+                      <li key={x} className="flex items-start gap-2 text-[0.8rem] leading-snug font-medium text-navy-900 sm:gap-2.5 sm:text-[0.95rem]">
                         <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-600">
                           <Check className="size-3.5" strokeWidth={3} aria-hidden />
                         </span>
@@ -79,12 +79,12 @@ export default function ServicesPage() {
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-6 rounded-[var(--radius-md)] bg-soft px-4 py-3 text-sm text-muted">
+                  <p className="mt-4 rounded-[var(--radius-md)] bg-soft px-3.5 py-2.5 text-[0.8rem] text-muted md:mt-6 md:px-4 md:py-3 md:text-sm">
                     <span className="font-semibold text-navy-900">Ideal for: </span>{d.idealFor}
                   </p>
-                  <div className="mt-7 flex flex-wrap gap-3">
+                  <div className="mt-5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:gap-3 md:mt-7">
                     <Link href={serviceHref(s.slug)} className="btn btn-dark">
-                      Explore {s.name} <ArrowRight className="size-4" aria-hidden />
+                      <span className="sm:hidden">View details</span><span className="hidden sm:inline">Explore {s.name}</span> <ArrowRight className="size-4" aria-hidden />
                     </Link>
                     <Link href="/contact#quote" className="btn btn-outline">Get a quote</Link>
                   </div>
@@ -96,15 +96,15 @@ export default function ServicesPage() {
       </section>
 
       {/* Extra services */}
-      <section className="bg-navy-900 py-14 md:py-20" aria-labelledby="extra-title">
-        <div className="container-x grid items-center gap-8 lg:grid-cols-[0.9fr_1.6fr]">
+      <section className="bg-navy-900 py-10 md:py-20" aria-labelledby="extra-title">
+        <div className="container-x grid items-center gap-5 md:gap-8 lg:grid-cols-[0.9fr_1.6fr]">
           <div>
             <p className="eyebrow mb-3 text-gold-400">Also included</p>
             <h2 id="extra-title" className="t-h2 text-white">Everything else your move needs</h2>
           </div>
-          <ul className="flex flex-wrap gap-2.5">
+          <ul data-reveal className="flex flex-wrap gap-2 md:gap-2.5">
             {extraServices.map((x) => (
-              <li key={x} className="chip chip-dark py-2 text-[0.95rem]">
+              <li key={x} className="chip chip-dark py-1.5 text-[0.8rem] md:py-2 md:text-[0.95rem]">
                 <Plus className="size-4 text-gold-400" aria-hidden /> {x}
               </li>
             ))}
@@ -120,18 +120,18 @@ export default function ServicesPage() {
             title={<span id="cost-title">What decides the <span className="accent">cost of your move</span></span>}
             lead="Every move is different, so we quote only after a free survey, in person or on a video call. Here is what we look at."
           />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid gap-2.5 sm:grid-cols-2 md:gap-4 lg:grid-cols-3">
             {costFactors.map((c, i) => (
-              <li key={c.title} className="card p-6">
-                <span className="grid size-11 place-items-center rounded-2xl bg-brand-600 font-display text-lg font-semibold text-white">
+              <li key={c.title} data-reveal style={delay(i % 3)} className="card lift flex gap-3.5 p-4 md:block md:p-6">
+                <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand-600 font-display text-base font-semibold text-white md:size-11 md:rounded-2xl md:text-lg">
                   {i + 1}
                 </span>
-                <h3 className="mt-4 t-h3">{c.title}</h3>
-                <p className="mt-2 text-[0.95rem] text-muted">{c.text}</p>
+                <div className="min-w-0"><h3 className="t-h3 md:mt-4">{c.title}</h3>
+                <p className="mt-1 text-[0.86rem] text-muted md:mt-2 md:text-[0.95rem]">{c.text}</p></div>
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-[0.95rem] text-muted">
+          <p className="mx-auto mt-6 max-w-2xl text-center text-[0.84rem] text-muted md:mt-8 md:text-[0.95rem]">
             You get a written quotation before the move. GST is billed as applicable, and there are no hidden charges on
             delivery day.
           </p>
@@ -141,19 +141,19 @@ export default function ServicesPage() {
       <Process />
 
       {/* FAQ */}
-      <section className="pb-16 md:pb-24" aria-labelledby="sfaq-title">
+      <section className="pb-10 md:pb-20" aria-labelledby="sfaq-title">
         <div className="container-x max-w-4xl">
           <SectionHeading eyebrow="FAQ" title={<span id="sfaq-title">Questions about <span className="accent">our services</span></span>} />
-          <div className="space-y-3">
+          <div className="space-y-2.5">
             {servicesFaqs.map((f, i) => (
-              <details key={f.q} className="group rounded-[var(--radius-lg)] border border-line bg-white open:shadow-[var(--shadow-card)]" open={i === 0}>
-                <summary className="flex cursor-pointer list-none items-start gap-4 p-5 md:p-6">
-                  <span className="flex-1 font-heading text-[1.02rem] font-semibold text-navy-900">{f.q}</span>
-                  <span className="grid size-8 shrink-0 place-items-center rounded-full bg-soft transition group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
+              <details key={f.q} data-reveal className="group rounded-[var(--radius-lg)] border border-line bg-white transition duration-300 hover:border-navy-700/30 open:shadow-[var(--shadow-card)]" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start gap-3 p-4 md:gap-4 md:p-6">
+                  <span className="flex-1 font-heading text-[0.92rem] leading-snug font-semibold text-navy-900 md:text-[1.02rem]">{f.q}</span>
+                  <span className="grid size-7 shrink-0 place-items-center rounded-full bg-soft transition md:size-8 group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
                     <Plus className="size-4" aria-hidden />
                   </span>
                 </summary>
-                <p className="-mt-1 px-5 pb-6 text-[0.95rem] leading-relaxed text-muted md:px-6">{f.a}</p>
+                <p className="-mt-1 px-4 pb-5 text-[0.88rem] leading-relaxed text-muted md:px-6 md:pb-6 md:text-[0.95rem]">{f.a}</p>
               </details>
             ))}
           </div>

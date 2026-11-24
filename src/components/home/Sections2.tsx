@@ -12,7 +12,7 @@ export function Testimonials() {
   return (
     <section id="reviews" className="section scroll-mt-28 bg-soft" aria-labelledby="reviews-title">
       <div className="container-x">
-        <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
+        <div className="mb-6 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between">
           <div data-reveal className="max-w-2xl">
             <p className="eyebrow mb-3">Testimonials</p>
             <h2 id="reviews-title" className="t-h2">What our <span className="accent">customers say</span></h2>
@@ -30,7 +30,7 @@ export function Testimonials() {
           </div>
         </div>
 
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <ul className="scroller grid gap-3 [--col:84%] md:grid-cols-2 md:gap-4 lg:grid-cols-4">
           {testimonials.map((t, i) => (
             <li key={t.name} data-reveal style={delay(i)} className="card lift relative isolate flex flex-col overflow-hidden p-5">
               <span className="pointer-events-none absolute -top-3 right-3 -z-10 font-heading text-7xl leading-none text-brand-50 select-none" aria-hidden>&rdquo;</span>
@@ -70,7 +70,7 @@ export function Gallery() {
           title={<span id="gallery-title">Moving homes &amp; offices <span className="accent">across Delhi NCR</span></span>}
         />
       </div>
-      <ul className="container-x grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-[45%] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <ul className="container-x grid snap-x snap-mandatory scroll-px-[var(--gutter)] auto-cols-[62%] grid-flow-col gap-3 overflow-x-auto pb-2 [scrollbar-width:none] sm:auto-cols-[40%] md:gap-4 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shots.map((s, i) => (
           <li key={s.src} data-reveal style={delay(i)} className={`group relative snap-start overflow-hidden rounded-[var(--radius-xl)] ${i % 2 ? "lg:mt-8" : ""}`}>
             <Image src={s.src} alt={s.cap} width={480} height={600} sizes="(min-width:1024px) 20vw, 78vw" className="zoom-img aspect-[4/5] w-full object-cover" />
@@ -91,7 +91,7 @@ const regionMeta: Record<Region, { hub?: string; image?: string; blurb: string }
 
 export function ServiceAreas() {
   return (
-    <section className="pb-14 md:pb-20" aria-labelledby="areas-title">
+    <section className="pb-10 md:pb-20" aria-labelledby="areas-title">
       <div className="container-x">
         <SectionHeading
           eyebrow="Service area"
@@ -99,7 +99,7 @@ export function ServiceAreas() {
           lead={`${branches.length} branches across Delhi, Gurugram and Greater Noida, so a local team reaches you fast for surveys and moves, with all-India relocation from every branch.`}
         />
 
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div className="scroller-lg grid items-start gap-3 md:gap-4 lg:grid-cols-3 lg:items-stretch">
           {(Object.keys(regionMeta) as Region[]).map((r, i) => {
             const m = regionMeta[r];
             const list = branches.filter((b) => b.region === r);
@@ -184,13 +184,13 @@ export function ServiceAreas() {
 /* ---------------- FAQ ---------------- */
 export function Faq() {
   return (
-    <section className="bg-soft pt-14 pb-36 md:pt-20 md:pb-40" aria-labelledby="faq-title">
-      <div className="container-x grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-14">
+    <section className="bg-soft pt-10 pb-32 md:pt-20 md:pb-40" aria-labelledby="faq-title">
+      <div className="container-x grid gap-6 lg:grid-cols-[340px_1fr] lg:gap-14">
         <div data-reveal="left" className="lg:sticky lg:top-32 lg:self-start">
           <p className="eyebrow mb-3">FAQ</p>
           <h2 id="faq-title" className="t-h2">Frequently asked <span className="accent">moving questions</span></h2>
           <p className="mt-3 t-lead">Can’t find your answer? Our team replies within minutes.</p>
-          <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 lg:mt-6 lg:grid-cols-1">
             <a href={telHref()} className="btn btn-primary"><Phone className="size-4" aria-hidden /> {site.phone.display}</a>
             <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Ask on WhatsApp</a>
           </div>
@@ -198,14 +198,14 @@ export function Faq() {
         <div className="space-y-2.5">
           {faqs.map((f, i) => (
             <details key={f.q} data-reveal style={delay(i, 60)} className="group rounded-[var(--radius-lg)] border border-line bg-white transition duration-300 hover:border-navy-700/30 open:shadow-[var(--shadow-card)]" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-start gap-3 p-4 md:px-5">
-                <span className="font-display text-base font-semibold text-brand-600">{String(i + 1).padStart(2, "0")}.</span>
-                <span className="flex-1 font-heading text-[0.95rem] font-semibold text-navy-900">{f.q}</span>
+              <summary className="flex cursor-pointer list-none items-start gap-2.5 p-3.5 md:gap-3 md:p-4 md:px-5">
+                <span className="font-display text-sm font-semibold text-brand-600 md:text-base">{String(i + 1).padStart(2, "0")}.</span>
+                <span className="flex-1 font-heading text-[0.88rem] leading-snug font-semibold text-navy-900 md:text-[0.95rem]">{f.q}</span>
                 <span className="grid size-7 shrink-0 place-items-center rounded-full bg-soft text-navy-900 transition group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
                   <Plus className="size-4" aria-hidden />
                 </span>
               </summary>
-              <p className="-mt-1 px-4 pb-5 pl-[3.1rem] text-[0.88rem] leading-relaxed text-muted md:px-5 md:pl-[3.4rem]">{f.a}</p>
+              <p className="-mt-1 px-3.5 pb-4 pl-[2.65rem] text-[0.84rem] leading-relaxed text-muted md:px-5 md:pb-5 md:pl-[3.4rem] md:text-[0.88rem]">{f.a}</p>
             </details>
           ))}
         </div>

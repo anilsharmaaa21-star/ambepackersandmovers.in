@@ -30,12 +30,13 @@ export const viewport: Viewport = {
   themeColor: "#0f2238",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en-IN" className={`${inter.variable} ${poppins.variable} ${oswald.variable}`}>
-      <body className="pb-[68px] md:pb-0">
+      <body className="pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow">
           Skip to content
         </a>

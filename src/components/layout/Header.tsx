@@ -7,7 +7,7 @@ import { telHref } from "@/lib/contact";
 
 function TopBar() {
   return (
-    <div className="bg-navy-950 text-xs text-white/80">
+    <div className="hidden bg-navy-950 text-xs text-white/80 md:block">
       <div className="container-x flex h-9 items-center justify-between gap-4">
         <p className="hidden items-center gap-2 md:flex">
           <span className="size-1.5 rounded-full bg-gold-400" aria-hidden />
@@ -41,7 +41,7 @@ export function Header() {
     <>
       <TopBar />
       <header className="header-scroll sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
-        <div className="container-x flex h-[68px] items-center justify-between gap-6 md:h-[74px]">
+        <div className="container-x flex h-[60px] items-center justify-between gap-4 md:h-[74px] md:gap-6">
           <Logo priority />
 
           <nav aria-label="Main" className="hidden lg:block">

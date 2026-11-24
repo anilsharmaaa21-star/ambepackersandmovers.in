@@ -62,18 +62,26 @@
 
 /* ---------- Base ---------- */
 @layer base {
+  /* Side gutter shared by .container-x and edge-to-edge swipe rows */
+  :root { --gutter: 1rem; }
+  @media (min-width: 40rem) { :root { --gutter: 1.5rem; } }
+  @media (min-width: 64rem) { :root { --gutter: 2rem; } }
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
   /* QHD / 4K monitors: scale the whole rem-based layout up a touch so it doesn't feel tiny */
   @media (min-width: 2200px) { html { font-size: 112.5%; } }
   @media (min-width: 3000px) { html { font-size: 125%; } }
   body {
     @apply bg-white font-sans text-ink antialiased;
-    font-size: 16px;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: clip;
   }
+  @media (min-width: 48rem) { body { font-size: 16px; line-height: 1.65; } }
+  a, button, summary, label, select { touch-action: manipulation; }
   h1, h2, h3, h4 {
     @apply font-heading text-navy-900;
     letter-spacing: -0.02em;
@@ -95,18 +103,21 @@
   .container-x {
     /* One calm content width (like apple.com): text and cards stay a readable size on laptops and
        24" monitors alike instead of stretching. 4K screens are handled by the html font-size bump. */
-    @apply mx-auto w-full max-w-[1200px] px-4 sm:px-6 lg:px-8 2xl:max-w-[1280px];
+    @apply mx-auto w-full max-w-[1200px] px-[var(--gutter)] 2xl:max-w-[1280px];
   }
-  .section { @apply py-14 md:py-20; }
+  .section { @apply py-10 md:py-20; }
 
-  /* Typography scale */
-  /* Type scale: 48 / 36 / 18 / 17px at desktop, in line with apple.com and other well-made sites */
-  .t-display { @apply text-[2.1rem] leading-[1.08] font-bold sm:text-[2.6rem] lg:text-[3rem]; }
-  .t-h2 { @apply text-[1.65rem] leading-[1.18] font-bold sm:text-[2rem] lg:text-[2.25rem]; }
-  .t-h3 { @apply text-[1.05rem] font-semibold sm:text-lg; }
-  .t-lead { @apply text-[0.98rem] leading-relaxed text-muted lg:text-[1.0625rem]; }
+  /* Type scale. Desktop 48 / 36 / 18 / 17px (in line with apple.com); phones 30 / 23 / 16 / 14.5px. */
+  .t-display { @apply text-[1.85rem] leading-[1.1] font-bold sm:text-[2.6rem] lg:text-[3rem]; }
+  .t-h2 { @apply text-[1.45rem] leading-[1.2] font-bold sm:text-[2rem] lg:text-[2.25rem]; }
+  .t-h3 { @apply text-base font-semibold sm:text-lg; }
+  .t-lead { @apply text-[0.92rem] leading-relaxed text-muted sm:text-[0.98rem] lg:text-[1.0625rem]; }
+  /* Long-form article copy (service and location pages) */
+  .t-body { @apply text-[0.95rem] leading-relaxed text-ink/85 md:text-base; }
+  /* Content H2 inside long-form pages */
+  .t-h2-sm { @apply scroll-mt-28 text-[1.3rem] leading-tight font-bold sm:text-[1.6rem] lg:text-[1.75rem]; }
   .eyebrow {
-    @apply inline-flex items-center gap-2.5 font-display text-[0.8rem] font-medium tracking-[0.14em] uppercase text-brand-600;
+    @apply inline-flex items-center gap-2 font-display text-[0.7rem] font-medium tracking-[0.14em] uppercase text-brand-600 sm:gap-2.5 sm:text-[0.8rem];
   }
   .eyebrow::before {
     content: "";
@@ -143,14 +154,14 @@
 
   /* Forms */
   .field {
-    @apply w-full rounded-[var(--radius-md)] border border-line bg-white px-3.5 py-2.5 text-[0.9rem] text-ink placeholder:text-subtle transition outline-none focus:border-navy-700 focus:ring-4 focus:ring-navy-700/10;
+    @apply w-full rounded-[var(--radius-md)] border border-line bg-white px-3.5 py-2.5 text-base text-ink md:text-[0.9rem] placeholder:text-subtle transition outline-none focus:border-navy-700 focus:ring-4 focus:ring-navy-700/10;
   }
   .field-dark { @apply border-white/15 bg-white/5 text-white placeholder:text-white/50 focus:border-gold-400 focus:ring-gold-400/15; }
 
   /* Long-form legal / article text */
-  .legal h2 { @apply mt-12 mb-4 text-xl font-bold sm:text-2xl; }
-  .legal p { @apply mb-4 text-[0.98rem] leading-relaxed text-ink/85; }
-  .legal ul { @apply mb-4 list-disc space-y-2 pl-5 text-[0.98rem] leading-relaxed text-ink/85 marker:text-brand-600; }
+  .legal h2 { @apply mt-10 mb-3 scroll-mt-28 text-lg font-bold sm:text-xl lg:text-2xl; }
+  .legal p { @apply mb-4 text-[0.92rem] leading-relaxed text-ink/85 md:text-[0.98rem]; }
+  .legal ul { @apply mb-4 list-disc space-y-2 pl-5 text-[0.92rem] leading-relaxed md:text-[0.98rem] text-ink/85 marker:text-brand-600; }
   .legal a { @apply font-medium text-brand-600 underline underline-offset-4; }
   .legal strong { @apply font-semibold text-navy-900; }
 
@@ -215,9 +226,55 @@
     translate: -110% 0;
     transition: translate 0.75s var(--ease-out-soft);
   }
-  .btn-primary:hover::after, .btn-gold:hover::after, .btn-dark:hover::after, .btn-whatsapp:hover::after { translate: 110% 0; }
-  .btn:hover .lucide-phone, .ring-hover:hover .lucide-phone { animation: ring 0.7s ease-in-out; }
-  .btn:hover .lucide-arrow-right { translate: 3px 0; }
+  @media (hover: hover) {
+    .btn-primary:hover::after, .btn-gold:hover::after, .btn-dark:hover::after, .btn-whatsapp:hover::after { translate: 110% 0; }
+    .btn:hover .lucide-phone, .ring-hover:hover .lucide-phone { animation: ring 0.7s ease-in-out; }
+    .btn:hover .lucide-arrow-right { translate: 3px 0; }
+  }
+  /* Touch screens: a quick press-in like a native app */
+  @media (hover: none) {
+    .btn, .lift, .chip, .press { transition: scale 0.15s var(--ease-out-soft); }
+    .btn:active, .lift:active, a.chip:active, .press:active { scale: 0.97; }
+  }
+
+  /* Swipe rows on phones (and .scroller-lg up to tablets): one card at a time, edge to edge, snap */
+  .scroller, .scroller-lg { scrollbar-width: none; }
+  .scroller::-webkit-scrollbar, .scroller-lg::-webkit-scrollbar { display: none; }
+  @media (max-width: 47.99rem) {
+    .scroller {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--col, 78%);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      padding-bottom: 6px;
+    }
+    .scroller > * { scroll-snap-align: start; }
+  }
+  @media (max-width: 63.99rem) {
+    .scroller-lg {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: var(--col, 86%);
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      margin-inline: calc(-1 * var(--gutter));
+      padding-inline: var(--gutter);
+      scroll-padding-inline: var(--gutter);
+      padding-bottom: 6px;
+    }
+    .scroller-lg > * { scroll-snap-align: start; }
+  }
+  @media (min-width: 40rem) and (max-width: 63.99rem) { .scroller-lg { --col: 48%; } }
+  /* Horizontal chip row on phones (TOC, filters) */
+  .chip-row { @apply flex gap-2 max-md:-mx-[var(--gutter)] max-md:overflow-x-auto max-md:px-[var(--gutter)] md:flex-wrap; scrollbar-width: none; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip-row > * { @apply shrink-0; }
   .btn .lucide-arrow-right { transition: translate 0.25s var(--ease-out-soft); }
 
   /* Cards that lift on hover */

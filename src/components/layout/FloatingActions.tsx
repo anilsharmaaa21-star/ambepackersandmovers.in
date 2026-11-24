@@ -18,15 +18,22 @@ export function FloatingActions() {
       </a>
 
       {/* Mobile sticky action bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 p-2.5 backdrop-blur md:hidden">
-        <div className="grid grid-cols-3 gap-2">
-          <a href={telHref()} className="btn btn-dark btn-sm px-2"><Phone className="size-4" aria-hidden /> Call</a>
-          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm px-2">
-            <WhatsAppIcon className="size-4" /> WhatsApp
+      <nav
+        aria-label="Quick actions"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-line/80 bg-white/95 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-14px_rgb(15_34_56/0.35)] backdrop-blur-md md:hidden"
+      >
+        <div className="grid grid-cols-[1fr_1fr_1.5fr] items-center gap-2">
+          <a href={telHref()} className="press flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-semibold text-navy-900">
+            <span className="grid size-8 place-items-center rounded-full bg-navy-900 text-white"><Phone className="size-4" aria-hidden /></span>
+            Call
           </a>
-          <Link href="/#quote" className="btn btn-primary btn-sm px-2">Quote</Link>
+          <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="press flex flex-col items-center gap-0.5 rounded-xl py-1 text-[11px] font-semibold text-navy-900">
+            <span className="grid size-8 place-items-center rounded-full bg-whatsapp text-white"><WhatsAppIcon className="size-4" /></span>
+            WhatsApp
+          </a>
+          <Link href="/#quote" className="btn btn-primary h-11 py-0 text-[0.88rem]">Get Free Quote</Link>
         </div>
-      </div>
+      </nav>
     </>
   );
 }
