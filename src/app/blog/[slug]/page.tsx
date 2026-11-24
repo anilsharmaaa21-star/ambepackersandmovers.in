@@ -2,15 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { ArrowRight, CalendarDays, Clock, Phone, Plus } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock, Plus } from "lucide-react";
 import { BlogBlocks } from "@/components/blog/BlogBlocks";
-import { QuoteForm } from "@/components/forms/QuoteForm";
+import { BlogLeadCard } from "@/components/blog/BlogLeadCard";
 import { mdToText } from "@/components/page/Md";
 import { CtaBand, PageHero } from "@/components/page/PageParts";
-import { WhatsAppIcon } from "@/components/ui/primitives";
 import { blogHref, postBySlug, posts, readMinutes, wordCount } from "@/data/blog";
 import { site } from "@/data/site";
-import { telHref, whatsappHref } from "@/lib/contact";
 import { faqSchema, JsonLd, pageSchema } from "@/lib/schema";
 import { absUrl, lastmodFor } from "@/lib/seo-routes";
 import { social } from "@/lib/social";
@@ -134,7 +132,15 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
             </ol>
           </nav>
 
-          <BlogBlocks blocks={p.blocks} />
+          <BlogBlocks
+            blocks={p.blocks}
+            slotBefore={p.cta.inlineBefore}
+            slot={
+              <div className="my-10 lg:hidden">
+                <BlogLeadCard idPrefix={`blog-inline-${slug}`} title={p.cta.title} text={p.cta.text} source={p.title} />
+              </div>
+            }
+          />
 
           <section aria-labelledby="faq" className="mt-12 md:mt-14">
             <h2 id="faq" className="t-h2-sm scroll-mt-28">Frequently asked questions</h2>
@@ -186,17 +192,10 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
           </section>
         </article>
 
-        <aside data-reveal className="lg:sticky lg:top-24 lg:self-start" aria-label="Get a quote">
-          <div id="quote" className="scroll-mt-24 rounded-[var(--radius-xl)] bg-white p-4 shadow-[var(--shadow-lift)] ring-1 ring-line sm:p-6">
-            <p className="text-center font-heading text-lg font-bold text-navy-900 sm:text-xl">Planning a winter move?</p>
-            <p className="mt-1 mb-4 text-center text-[0.8rem] text-muted sm:mb-5 sm:text-sm">Free survey · Written quote · Vehicle planned for GRAP</p>
-            <QuoteForm idPrefix={`blog-${slug}`} defaultService="Household Shifting" />
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            <a href={telHref()} className="btn btn-dark btn-sm"><Phone className="size-4" aria-hidden /> Call now</a>
-            <a href={whatsappHref("Hi, I am planning a move this winter and need a quote.")} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp btn-sm">
-              <WhatsAppIcon className="size-4" /> WhatsApp
-            </a>
+        {/* Desktop: lead form stays in view while reading. Phones get the inline copy inside the article. */}
+        <aside className="hidden lg:sticky lg:top-24 lg:block lg:max-h-[calc(100vh-7rem)] lg:self-start lg:overflow-y-auto lg:pb-1" aria-label="Get a free moving quote">
+          <div id="quote" className="scroll-mt-24">
+            <BlogLeadCard idPrefix={`blog-side-${slug}`} title={p.cta.title} text={p.cta.text} source={p.title} />
           </div>
         </aside>
       </div>

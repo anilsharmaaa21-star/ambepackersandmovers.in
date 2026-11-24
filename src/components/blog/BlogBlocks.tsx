@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Fragment, type ReactNode } from "react";
 import { Info } from "lucide-react";
 import { Md } from "@/components/page/Md";
 import type { BlogBlock, BlogImage } from "@/data/blog/types";
@@ -127,10 +128,21 @@ function Bars({ title, unit, bars, highlight = [], note }: Extract<BlogBlock, { 
   );
 }
 
-export function BlogBlocks({ blocks }: { blocks: BlogBlock[] }) {
+/** Renders the article body. `slot` (e.g. a lead form) is inserted before the h2 whose id is `slotBefore`. */
+export function BlogBlocks({ blocks, slot, slotBefore }: { blocks: BlogBlock[]; slot?: ReactNode; slotBefore?: string }) {
   return (
     <>
-      {blocks.map((b, i) => {
+      {blocks.map((b, i) => (
+        <Fragment key={i}>
+          {slot && b.type === "h2" && b.id === slotBefore && slot}
+          {renderBlock(b, i)}
+        </Fragment>
+      ))}
+    </>
+  );
+}
+
+function renderBlock(b: BlogBlock, i: number) {
         switch (b.type) {
           case "h2":
             return <h2 key={i} id={b.id} className="t-h2-sm mt-12 scroll-mt-28 md:mt-14">{b.text}</h2>;
@@ -171,7 +183,4 @@ export function BlogBlocks({ blocks }: { blocks: BlogBlock[] }) {
               </aside>
             );
         }
-      })}
-    </>
-  );
 }

@@ -133,6 +133,95 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
   );
 }
 
+const HOME_SIZES = ["1 BHK", "2 BHK", "3 BHK", "4 BHK / villa", "Office", "Car or bike only", "A few items"];
+const selectCls =
+  "field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%235a6a7b%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_10px_center] bg-no-repeat pr-7 pl-3 text-[0.9rem]";
+
+/**
+ * Short lead form for blog posts: six fields, fits a sticky sidebar on a laptop screen.
+ * The email subject names the post, so the team knows which article brought the lead.
+ */
+export function BlogLeadForm({ idPrefix, source }: { idPrefix: string; source: string }) {
+  const [status, setStatus] = useState<Status>("idle");
+  const [waText, setWaText] = useState("");
+
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (status === "sending") return;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const get = (k: string) => String(f.get(k) ?? "").trim();
+    const lead = {
+      Name: get("name"),
+      Phone: get("phone"),
+      "Home size": get("size"),
+      "Moving from": get("from"),
+      "Moving to": get("to"),
+      "Moving date": get("date"),
+      Source: `Blog: ${source}`,
+    };
+    setWaText(
+      ["New moving enquiry (website blog)", ...Object.entries(lead).filter(([k, v]) => v && k !== "Source").map(([k, v]) => `${k}: ${v}`)].join("\n"),
+    );
+    if (f.get("botcheck")) return setStatus("sent");
+
+    setStatus("sending");
+    const ok = await sendLead(`Blog lead: ${lead.Name} (${lead["Home size"]}), ${lead["Moving from"]} to ${lead["Moving to"]}`, lead);
+    setStatus(ok ? "sent" : "error");
+    if (ok) form.reset();
+  }
+
+  const id = (s: string) => `${idPrefix}-${s}`;
+  const iconCls = "pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-subtle";
+
+  return (
+    <form onSubmit={onSubmit} className="grid gap-2.5">
+      <Honeypot />
+      <div className="relative">
+        <label htmlFor={id("name")} className="sr-only">Full name</label>
+        <input id={id("name")} name="name" required autoComplete="name" placeholder="Full name*" className="field pr-11" />
+        <User className={iconCls} aria-hidden />
+      </div>
+      <div className="relative">
+        <label htmlFor={id("phone")} className="sr-only">Phone number</label>
+        <input
+          id={id("phone")} name="phone" type="tel" required inputMode="tel" autoComplete="tel"
+          pattern="[+0-9\s\-]{10,15}" title="Enter a valid 10-digit mobile number"
+          placeholder="Phone number*" className="field pr-11"
+        />
+        <Phone className={iconCls} aria-hidden />
+      </div>
+      <div className="grid grid-cols-2 gap-2.5">
+        <div>
+          <label htmlFor={id("from")} className="sr-only">Moving from</label>
+          <input id={id("from")} name="from" required placeholder="From*" className="field" />
+        </div>
+        <div>
+          <label htmlFor={id("to")} className="sr-only">Moving to</label>
+          <input id={id("to")} name="to" required placeholder="To*" className="field" />
+        </div>
+      </div>
+      <div className="grid grid-cols-2 gap-2.5">
+        <div>
+          <label htmlFor={id("size")} className="sr-only">Home size</label>
+          <select id={id("size")} name="size" className={selectCls} defaultValue="2 BHK">
+            {HOME_SIZES.map((s) => <option key={s}>{s}</option>)}
+          </select>
+        </div>
+        <div>
+          <label htmlFor={id("date")} className="sr-only">Moving date</label>
+          <input id={id("date")} name="date" type="date" className="field pr-3" />
+        </div>
+      </div>
+
+      <button type="submit" disabled={status === "sending"} className="btn btn-primary mt-1 w-full py-3 text-[0.95rem] disabled:opacity-70">
+        {status === "sending" ? "Sending…" : status === "sent" ? "Sent – we'll call you shortly" : "Get My Free Quote"}
+      </button>
+      <FormStatus status={status} waText={waText} />
+    </form>
+  );
+}
+
 export function CallbackForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [waText, setWaText] = useState("");

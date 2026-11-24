@@ -284,6 +284,11 @@ export const post: BlogPost = {
     { title: "Commission for Air Quality Management in NCR and Adjoining Areas", publisher: "CAQM", url: "https://caqm.nic.in/" },
     { title: "Air Quality API (CAMS global atmospheric composition data)", publisher: "Open-Meteo", url: "https://open-meteo.com/en/docs/air-quality-api" },
   ],
+  cta: {
+    title: "Moving this winter? Get a GRAP-ready quote",
+    text: "Tell us your route and date. We plan a vehicle that is allowed on your route and send a written quote.",
+    inlineBefore: "truck-routes",
+  },
   related: [
     { href: "/services/household-shifting", anchor: "House shifting in Delhi NCR and across India" },
     { href: "/packers-and-movers-delhi", anchor: "Packers and movers in Delhi" },

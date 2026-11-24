@@ -60,4 +60,6 @@ export type BlogPost = {
   faqs: { q: string; a: string }[];
   sources: BlogSource[];
   related: { href: string; anchor: string }[];
+  /** Lead form copy for this post. On phones the form also appears inside the article, before the h2 with id `inlineBefore`. */
+  cta: { title: string; text: string; inlineBefore: string };
 };
