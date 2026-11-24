@@ -12,8 +12,8 @@ export function Logo({ className = "", priority = false }: { className?: string;
         alt={site.name}
         width={1200}
         height={602}
-        sizes="(min-width:1536px) 165px, (min-width:768px) 150px, 125px"
-        className="h-[60px] w-auto md:h-[72px] 2xl:h-[80px]"
+        sizes="(min-width:768px) 120px, 100px"
+        className="h-[50px] w-auto md:h-[58px]"
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
       />
@@ -38,12 +38,12 @@ export function SectionHeading({
 }) {
   const center = align === "center";
   return (
-    <div className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-10 md:mb-14`}>
+    <div className={`${center ? "mx-auto max-w-3xl text-center" : "max-w-2xl"} mb-8 md:mb-10`}>
       {eyebrow && (
-        <p className={`eyebrow mb-4 ${center ? "justify-center" : ""} ${dark ? "text-gold-400" : ""}`}>{eyebrow}</p>
+        <p className={`eyebrow mb-3 ${center ? "justify-center" : ""} ${dark ? "text-gold-400" : ""}`}>{eyebrow}</p>
       )}
       <Tag className={`t-h2 ${dark ? "text-white" : ""}`}>{title}</Tag>
-      {lead && <p className={`mt-4 t-lead ${dark ? "text-white/70" : ""}`}>{lead}</p>}
+      {lead && <p className={`mt-3 t-lead ${dark ? "text-white/70" : ""}`}>{lead}</p>}
     </div>
   );
 }

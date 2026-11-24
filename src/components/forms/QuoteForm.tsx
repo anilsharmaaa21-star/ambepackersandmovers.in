@@ -31,10 +31,10 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
   }
 
   const id = (s: string) => `${idPrefix}-${s}`;
-  const iconCls = "pointer-events-none absolute top-1/2 right-4 size-[18px] -translate-y-1/2 text-subtle";
+  const iconCls = "pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-subtle";
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-3" aria-describedby={id("note")}>
+    <form onSubmit={onSubmit} className="grid gap-2.5" aria-describedby={id("note")}>
       <div className="relative">
         <label htmlFor={id("name")} className="sr-only">Full name</label>
         <input id={id("name")} name="name" required autoComplete="name" placeholder="Full name*" className="field pr-11" />
@@ -49,7 +49,7 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
         />
         <Phone className={iconCls} aria-hidden />
       </div>
-      <div className="grid gap-3 min-[420px]:grid-cols-[1.25fr_1fr]">
+      <div className="grid gap-2.5 min-[420px]:grid-cols-[1.25fr_1fr]">
         <div>
           <label htmlFor={id("service")} className="sr-only">Service required</label>
           <select id={id("service")} name="service" className="field appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%235a6a7b%22 stroke-width=%222%22 viewBox=%220 0 24 24%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[position:right_10px_center] bg-no-repeat pr-7 pl-3 text-[0.9rem]" defaultValue={defaultService}>
@@ -74,11 +74,11 @@ export function QuoteForm({ idPrefix = "q", defaultService = "Household Shifting
       <label htmlFor={id("notes")} className="sr-only">Notes</label>
       <textarea id={id("notes")} name="notes" rows={2} placeholder="Anything we should know? (optional)" className="field resize-none" />
 
-      <button type="submit" className="btn btn-primary mt-1 w-full py-4 text-base">
+      <button type="submit" className="btn btn-primary mt-1 w-full py-3 text-[0.95rem]">
         {sent ? "Sent – we'll call you shortly" : "Get My Free Quote"}
       </button>
 
-      <ul id={id("note")} className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px] text-muted">
+      <ul id={id("note")} className="mt-1 grid grid-cols-2 gap-x-3 gap-y-1 text-xs text-muted">
         {["Free pre-move survey", "Written quote", "Transit insurance", "No hidden charges"].map((t) => (
           <li key={t} className="flex items-center gap-1.5">
             <Check className="size-3.5 shrink-0 text-success" aria-hidden /> {t}

@@ -10,20 +10,20 @@ import { telHref, whatsappHref } from "@/lib/contact";
 export function Testimonials() {
   const top = branches.find((b) => b.reviews === 192)!;
   return (
-    <section id="reviews" className="scroll-mt-28 bg-soft py-16 md:py-24" aria-labelledby="reviews-title">
+    <section id="reviews" className="section scroll-mt-28 bg-soft" aria-labelledby="reviews-title">
       <div className="container-x">
-        <div className="mb-10 flex flex-col gap-6 md:mb-14 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
           <div className="max-w-2xl">
-            <p className="eyebrow mb-4">Testimonials</p>
+            <p className="eyebrow mb-3">Testimonials</p>
             <h2 id="reviews-title" className="t-h2">What our <span className="accent">customers say</span></h2>
           </div>
-          <div className="flex items-center gap-4 rounded-[var(--radius-xl)] bg-white p-4 pr-6 shadow-[var(--shadow-card)]">
-            <span className="grid size-12 place-items-center rounded-2xl bg-soft"><GoogleG className="size-6" /></span>
+          <div className="flex items-center gap-3 rounded-[var(--radius-xl)] bg-white p-3 pr-5 shadow-[var(--shadow-card)]">
+            <span className="grid size-10 place-items-center rounded-xl bg-soft"><GoogleG className="size-5" /></span>
             <div>
-              <p className="flex items-center gap-2 font-heading text-xl font-bold text-navy-900">
+              <p className="flex items-center gap-2 font-heading text-lg font-bold text-navy-900">
                 {reviewStats.avg} <Stars value={5} className="size-4" />
               </p>
-              <p className="text-sm text-muted">{reviewStats.count}+ Google reviews ·{" "}
+              <p className="text-[0.82rem] text-muted">{reviewStats.count}+ Google reviews ·{" "}
                 <a href={mapsUrl(top.cid)} target="_blank" rel="noopener noreferrer" className="font-semibold text-navy-900 underline underline-offset-4">Read on Google</a>
               </p>
             </div>
@@ -32,16 +32,16 @@ export function Testimonials() {
 
         <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {testimonials.map((t) => (
-            <li key={t.name} className="card flex flex-col p-6">
+            <li key={t.name} className="card flex flex-col p-5">
               <Stars value={5} />
-              <blockquote className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-ink">“{t.text}”</blockquote>
-              <div className="mt-6 flex items-center gap-3 border-t border-line pt-5">
-                <span className="grid size-11 place-items-center rounded-full bg-navy-900 font-heading text-sm font-semibold text-white">
+              <blockquote className="mt-3 flex-1 text-[0.88rem] leading-relaxed text-ink">“{t.text}”</blockquote>
+              <div className="mt-5 flex items-center gap-3 border-t border-line pt-4">
+                <span className="grid size-9 place-items-center rounded-full bg-navy-900 font-heading text-xs font-semibold text-white">
                   {t.name.split(" ").map((w) => w[0]).join("")}
                 </span>
                 <span>
-                  <span className="block font-heading text-[0.95rem] font-semibold text-navy-900">{t.name}</span>
-                  <span className="block text-sm text-muted">{t.place}</span>
+                  <span className="block font-heading text-[0.88rem] font-semibold text-navy-900">{t.name}</span>
+                  <span className="block text-[0.8rem] text-muted">{t.place}</span>
                 </span>
               </div>
             </li>
@@ -71,9 +71,9 @@ export function Gallery() {
       </div>
       <ul className="container-x grid snap-x snap-mandatory auto-cols-[78%] grid-flow-col gap-4 overflow-x-auto pb-2 sm:auto-cols-[45%] lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
         {shots.map((s, i) => (
-          <li key={s.src} className={`relative snap-start overflow-hidden rounded-[var(--radius-xl)] ${i % 2 ? "lg:mt-10" : ""}`}>
+          <li key={s.src} className={`relative snap-start overflow-hidden rounded-[var(--radius-xl)] ${i % 2 ? "lg:mt-8" : ""}`}>
             <Image src={s.src} alt={s.cap} width={480} height={600} sizes="(min-width:1024px) 20vw, 78vw" className="aspect-[4/5] w-full object-cover" />
-            <span className="pill-tag absolute bottom-4 left-4">{s.cap}</span>
+            <span className="pill-tag absolute bottom-3 left-3">{s.cap}</span>
           </li>
         ))}
       </ul>
@@ -90,7 +90,7 @@ const regionMeta: Record<Region, { hub?: string; image?: string; blurb: string }
 
 export function ServiceAreas() {
   return (
-    <section className="pb-16 md:pb-24" aria-labelledby="areas-title">
+    <section className="pb-14 md:pb-20" aria-labelledby="areas-title">
       <div className="container-x">
         <SectionHeading
           eyebrow="Service area"
@@ -98,27 +98,27 @@ export function ServiceAreas() {
           lead={`${branches.length} branches across Delhi, Gurugram and Greater Noida, so a local team reaches you fast for surveys and moves, with all-India relocation from every branch.`}
         />
 
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3">
           {(Object.keys(regionMeta) as Region[]).map((r) => {
             const m = regionMeta[r];
             const list = branches.filter((b) => b.region === r);
             return (
               <article key={r} className="card flex flex-col overflow-hidden">
-                <div className="relative h-36 bg-navy-900 2xl:h-44">
+                <div className="relative h-28 bg-navy-900">
                   {m.image && <Image src={m.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="object-cover opacity-80" />}
                   <div className="scrim absolute inset-0" aria-hidden />
-                  <div className="absolute inset-x-5 bottom-4 flex items-end justify-between text-white">
-                    <h3 className="text-2xl font-bold text-white">{r}</h3>
+                  <div className="absolute inset-x-4 bottom-3 flex items-end justify-between text-white">
+                    <h3 className="text-xl font-bold text-white">{r}</h3>
                     <span className="chip chip-dark py-1 text-xs">{list.length} {list.length > 1 ? "branches" : "branch"}</span>
                   </div>
                 </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <p className="mb-4 text-sm text-muted">{m.blurb}</p>
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="mb-2 text-[0.85rem] text-muted">{m.blurb}</p>
                   <ul className="divide-y divide-line">
                     {list.map((b) => (
-                      <li key={b.slug} className="py-3">
+                      <li key={b.slug} className="py-2.5">
                         <div className="flex items-start justify-between gap-3">
-                          <Link href={`/${b.slug}`} className="font-heading text-[0.95rem] font-semibold text-navy-900 hover:text-brand-600">
+                          <Link href={`/${b.slug}`} className="font-heading text-[0.9rem] font-semibold text-navy-900 hover:text-brand-600">
                             {b.name}
                           </Link>
                           {b.rating && (
@@ -128,10 +128,10 @@ export function ServiceAreas() {
                             </span>
                           )}
                         </div>
-                        <p className="mt-1 flex gap-1.5 text-[13px] leading-snug text-muted">
+                        <p className="mt-1 flex gap-1.5 text-xs leading-snug text-muted">
                           <MapPin className="mt-0.5 size-3.5 shrink-0" aria-hidden /> {b.address}
                         </p>
-                        <div className="mt-2 flex gap-4 text-[13px] font-semibold">
+                        <div className="mt-1.5 flex gap-4 text-xs font-semibold">
                           <a href={telHref(b.phone.tel)} className="inline-flex items-center gap-1 text-navy-900 hover:text-brand-600">
                             <Phone className="size-3.5" aria-hidden /> {b.phone.display}
                           </a>
@@ -147,7 +147,7 @@ export function ServiceAreas() {
                       <p className="mb-2.5 text-xs font-semibold tracking-wide text-muted uppercase">Also serving</p>
                       <ul className="flex flex-wrap gap-2">
                         {areas.map((a) => (
-                          <li key={a.slug}><Link href={`/${a.slug}`} className="chip py-1 text-[13px] hover:border-navy-900">{a.name}</Link></li>
+                          <li key={a.slug}><Link href={`/${a.slug}`} className="chip px-2.5 py-0.5 text-xs hover:border-navy-900">{a.name}</Link></li>
                         ))}
                       </ul>
                     </div>
@@ -157,16 +157,16 @@ export function ServiceAreas() {
                       <p className="mb-2.5 text-xs font-semibold tracking-wide text-muted uppercase">Nearby we cover</p>
                       <ul className="flex flex-wrap gap-2">
                         {["Greater Noida West", "Noida", "Noida Extension", "Ghaziabad", "Indirapuram", "Crossings Republik"].map((n) => (
-                          <li key={n} className="chip py-1 text-[13px]">{n}</li>
+                          <li key={n} className="chip px-2.5 py-0.5 text-xs">{n}</li>
                         ))}
                       </ul>
-                      <a href={telHref(list[0].phone.tel)} className="btn btn-dark btn-sm mt-6 w-full">
+                      <a href={telHref(list[0].phone.tel)} className="btn btn-dark btn-sm mt-5 w-full">
                         <Phone className="size-4" aria-hidden /> Call Greater Noida branch
                       </a>
                     </div>
                   )}
                   {m.hub && (
-                    <Link href={m.hub} className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-brand-600 hover:gap-2.5">
+                    <Link href={m.hub} className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[0.85rem] font-semibold text-brand-600 hover:gap-2.5">
                       Packers and movers in {r} <ArrowRight className="size-4" aria-hidden />
                     </Link>
                   )}
@@ -183,28 +183,28 @@ export function ServiceAreas() {
 /* ---------------- FAQ ---------------- */
 export function Faq() {
   return (
-    <section className="bg-soft pt-16 pb-36 md:pt-24 md:pb-44" aria-labelledby="faq-title">
-      <div className="container-x grid gap-10 lg:grid-cols-[380px_1fr] lg:gap-16">
+    <section className="bg-soft pt-14 pb-36 md:pt-20 md:pb-40" aria-labelledby="faq-title">
+      <div className="container-x grid gap-8 lg:grid-cols-[340px_1fr] lg:gap-14">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <p className="eyebrow mb-4">FAQ</p>
+          <p className="eyebrow mb-3">FAQ</p>
           <h2 id="faq-title" className="t-h2">Frequently asked <span className="accent">moving questions</span></h2>
-          <p className="mt-4 t-lead">Can’t find your answer? Our team replies within minutes.</p>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <p className="mt-3 t-lead">Can’t find your answer? Our team replies within minutes.</p>
+          <div className="mt-6 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             <a href={telHref()} className="btn btn-primary"><Phone className="size-4" aria-hidden /> {site.phone.display}</a>
             <a href={whatsappHref()} target="_blank" rel="noopener noreferrer" className="btn btn-outline">Ask on WhatsApp</a>
           </div>
         </div>
-        <div className="space-y-3">
+        <div className="space-y-2.5">
           {faqs.map((f, i) => (
             <details key={f.q} className="group rounded-[var(--radius-lg)] border border-line bg-white open:shadow-[var(--shadow-card)]" open={i === 0}>
-              <summary className="flex cursor-pointer list-none items-start gap-4 p-5 md:p-6">
-                <span className="font-display text-lg font-semibold text-brand-600">{String(i + 1).padStart(2, "0")}.</span>
-                <span className="flex-1 font-heading text-[1.02rem] font-semibold text-navy-900">{f.q}</span>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-soft text-navy-900 transition group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
+              <summary className="flex cursor-pointer list-none items-start gap-3 p-4 md:px-5">
+                <span className="font-display text-base font-semibold text-brand-600">{String(i + 1).padStart(2, "0")}.</span>
+                <span className="flex-1 font-heading text-[0.95rem] font-semibold text-navy-900">{f.q}</span>
+                <span className="grid size-7 shrink-0 place-items-center rounded-full bg-soft text-navy-900 transition group-open:rotate-45 group-open:bg-brand-600 group-open:text-white">
                   <Plus className="size-4" aria-hidden />
                 </span>
               </summary>
-              <p className="-mt-1 px-5 pb-6 pl-[3.6rem] text-[0.95rem] leading-relaxed text-muted md:px-6 md:pl-[4.1rem]">{f.a}</p>
+              <p className="-mt-1 px-4 pb-5 pl-[3.1rem] text-[0.88rem] leading-relaxed text-muted md:px-5 md:pl-[3.4rem]">{f.a}</p>
             </details>
           ))}
         </div>

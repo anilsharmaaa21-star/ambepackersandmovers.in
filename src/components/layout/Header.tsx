@@ -7,8 +7,8 @@ import { telHref } from "@/lib/contact";
 
 function TopBar() {
   return (
-    <div className="bg-navy-950 text-[13px] text-white/80">
-      <div className="container-x flex h-10 items-center justify-between gap-4">
+    <div className="bg-navy-950 text-xs text-white/80">
+      <div className="container-x flex h-9 items-center justify-between gap-4">
         <p className="hidden items-center gap-2 md:flex">
           <span className="size-1.5 rounded-full bg-gold-400" aria-hidden />
           {site.certifications.join(" · ")} · GST Registered
@@ -33,7 +33,7 @@ const dropPanel =
   "invisible absolute top-full left-1/2 z-50 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100";
 
 const navLink =
-  "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[0.94rem] font-medium text-navy-900 transition hover:bg-soft";
+  "inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[0.9rem] font-medium text-navy-900 transition hover:bg-soft";
 
 export function Header() {
   const regions = ["Delhi", "Gurugram", "Greater Noida"] as const;
@@ -41,11 +41,11 @@ export function Header() {
     <>
       <TopBar />
       <header className="sticky top-0 z-40 border-b border-line/70 bg-white/90 backdrop-blur-md supports-[backdrop-filter]:bg-white/80">
-        <div className="container-x flex h-[76px] items-center justify-between gap-6 md:h-[88px] 2xl:h-[96px]">
+        <div className="container-x flex h-[68px] items-center justify-between gap-6 md:h-[74px]">
           <Logo priority />
 
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-1 2xl:gap-3">
+            <ul className="flex items-center gap-1">
               <li><Link href="/about" className={navLink}>About Us</Link></li>
 
               <li className="group relative">
@@ -114,12 +114,12 @@ export function Header() {
 
           <div className="flex items-center gap-3">
             <a href={telHref()} className="hidden items-center gap-2.5 xl:flex" aria-label={`Call ${site.phone.display}`}>
-              <span className="grid size-10 place-items-center rounded-full bg-brand-50 text-brand-600">
+              <span className="grid size-9 place-items-center rounded-full bg-brand-50 text-brand-600">
                 <Phone className="size-[18px]" aria-hidden />
               </span>
               <span className="leading-tight">
                 <span className="block text-xs text-muted">Call 24×7</span>
-                <span className="block font-heading text-[0.95rem] font-semibold text-navy-900">{site.phone.display}</span>
+                <span className="block font-heading text-[0.9rem] font-semibold text-navy-900">{site.phone.display}</span>
               </span>
             </a>
             <Link href="/#quote" className="btn btn-primary btn-sm hidden sm:inline-flex">
