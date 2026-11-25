@@ -14,18 +14,18 @@ export const content: LocationContent = {
     "packers and movers in Dwarka",
     "car transport from Dwarka Sector 19",
   ],
-  metaTitle: "Packers and Movers in Dwarka Sector 19 | Head Office",
+  metaTitle: "Packers and Movers in Dwarka Sector 19 | Sectors 17 to 29",
   metaDescription:
-    "Packers and movers in Dwarka Sector 19, at our head office. CGHS flat moves in Sectors 17 to 29, Bijwasan and Kapashera. Free survey: +91 87969 53888.",
-  h1: "Packers and movers in Dwarka Sector 19, at our head office",
+    "Packers and movers in Dwarka Sector 19, close to our Bijwasan head office. CGHS flat moves in Sectors 17 to 29 and Kapashera. Free survey: +91 87969 53888.",
+  h1: "Packers and movers in Dwarka Sector 19, for Sectors 17 to 29",
 
   heroLead:
-    "Our head office is in Sector 19B, Dwarka. From here we move CGHS flats in Sectors 17 to 29, houses in Bijwasan and Kapashera, and families heading down the Dwarka Expressway, after a free survey and a written quote.",
+    "Our branch is in Sector 19B, Dwarka, and the head office is close by in Sector 27, Bijwasan. From here we move CGHS flats in Sectors 17 to 29, houses in Bijwasan and Kapashera, and families heading down the Dwarka Expressway, after a free survey and a written quote.",
 
   intro: {
     heading: "Packers and movers in Dwarka Sector 19 for southern Dwarka",
     paragraphs: [
-      "If you need packers and movers in Dwarka Sector 19, our head office is in Sector 19B and our crews cover Sectors 17 to 29, Bijwasan, Kapashera and the roads towards IGI Airport. We handle house shifting, office moves, car and bike transport, packing and storage, locally or to any city.",
+      "If you need packers and movers in Dwarka Sector 19, our branch is in Sector 19B, a short drive from the head office in Sector 27, Bijwasan, and our crews cover Sectors 17 to 29, Bijwasan, Kapashera and the roads towards IGI Airport. We handle house shifting, office moves, car and bike transport, packing and storage, locally or to any city.",
       "House shifting in Dwarka Sector 19 usually means a flat in a cooperative group housing (CGHS) society, with lifts, a guarded gate and a managing committee that sets the moving rules. We check those rules with your society office before the date is fixed.",
       "A 2 BHK moving within Delhi NCR, say from Sector 22 to a Gurugram society, usually costs ₹6,000 to ₹12,000 plus GST, and a 3 BHK ₹8,000 to ₹16,000. A 2 BHK going 1,000 km or more costs ₹25,000 to ₹50,000. Each figure is confirmed in writing after a [free survey at home or by video](/contact).",
       "We are GST registered. Our branches have more than 410 Google reviews between them, averaging 4.8, and phone support runs 24×7.",
@@ -86,7 +86,7 @@ export const content: LocationContent = {
   localities: {
     heading: "Areas our Dwarka Sector 19 packers and movers cover",
     intro:
-      "From the head office we cover southern Dwarka and the villages around it. Our Sector 7 branch handles the older sectors to the north.",
+      "From Sector 19B and the Bijwasan head office we cover southern Dwarka and the villages around it. Our Sector 7 branch handles the older sectors to the north.",
     items: [
       "Sector 17",
       "Sector 18A and 18B",
@@ -184,8 +184,8 @@ export const content: LocationContent = {
       a: "Yes. We pack and list every item and keep your goods in storage, short or long term. When you return or settle on a new city, we deliver them to the new address. Keep your flight luggage separate before the crew starts.",
     },
     {
-      q: "Can I visit your head office in Sector 19B?",
-      a: "Yes. The head office is in Sector 19B, Dwarka. It is listed on Google as open 24 hours, and the map is on this page. Phone support on +91 87969 53888 runs 24×7, and video surveys are available if a visit is not convenient.",
+      q: "Can I visit your Sector 19B branch or the head office?",
+      a: "Yes. The branch is in Sector 19B, Dwarka. It is listed on Google as open 24 hours, and its map is on this page. The head office is nearby at 478, Sector 27 Dwarka, Bijwasan, on +91 81998 56001. Phone support runs 24×7, and video surveys are available if a visit is not convenient.",
     },
     {
       q: "How long does a local move from Sector 19 take?",

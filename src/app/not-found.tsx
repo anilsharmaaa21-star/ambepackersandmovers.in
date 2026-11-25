@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 const popular = [
   ...cityHubs.map((h) => ({ href: `/${h.slug}`, label: `Packers and movers in ${h.name}` })),
-  { href: `/${branches[0].slug}`, label: `${branches[0].name} head office` },
+  { href: `/${branches[0].slug}`, label: `Packers and movers in ${branches[0].name}` },
   { href: "/contact", label: "Contact and branch addresses" },
 ];
 

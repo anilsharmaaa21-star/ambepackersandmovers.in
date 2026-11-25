@@ -85,7 +85,7 @@ export const content: LocationContent = {
   localities: {
     heading: "Pockets, societies and urban villages on our Sector 11 beat",
     intro:
-      "Our Dwarka Sector 11 packers and movers cover five sectors along the Blue Line toward Dwarka Mor, and the villages on that edge. For Sectors 17 to 29, the [Dwarka Sector 19 head office](/packers-and-movers-dwarka-sector-19) is closer.",
+      "Our Dwarka Sector 11 packers and movers cover five sectors along the Blue Line toward Dwarka Mor, and the villages on that edge. For Sectors 17 to 29, the [Dwarka Sector 19 branch](/packers-and-movers-dwarka-sector-19) is closer.",
     items: [
       "Sector 11 market",
       "Ashoka Enclave, Sector 11",

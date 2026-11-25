@@ -117,12 +117,12 @@ export function Header() {
                 <ul className="card w-[280px] space-y-1 p-2 text-sm text-navy-900">
                   <li>
                     <a href={telHref()} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-soft">
-                      <Phone className="size-4 text-brand-600" aria-hidden /> <span><b className="font-semibold">{site.phone.display}</b><span className="block text-xs text-muted">Bookings and quotes, 24×7</span></span>
+                      <Phone className="size-4 text-brand-600" aria-hidden /> <span><b className="font-semibold">{site.phone.display}</b><span className="block text-xs text-muted">Head office, 24×7</span></span>
                     </a>
                   </li>
                   <li>
                     <a href={telHref(site.phoneAlt.tel)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 hover:bg-soft">
-                      <Phone className="size-4 text-brand-600" aria-hidden /> <span><b className="font-semibold">{site.phoneAlt.display}</b><span className="block text-xs text-muted">Dwarka branches</span></span>
+                      <Phone className="size-4 text-brand-600" aria-hidden /> <span><b className="font-semibold">{site.phoneAlt.display}</b><span className="block text-xs text-muted">Bookings and quotes</span></span>
                     </a>
                   </li>
                   <li>

@@ -3,7 +3,7 @@
 export const faqs = [
   {
     q: "Which areas do Ambe Packers and Movers serve?",
-    a: "We have 16 branches across Delhi, Gurugram, Greater Noida and Hisar, and we handle local, intercity and interstate moves to every major city in India. Our Delhi branches are in Dwarka Sectors 7, 9, 11 and 19 and Shahpur Jat. In Gurugram we are in Sectors 7, 47, 55, 76, 84, 89A, 91, 99A and 106. In Greater Noida we are at Gaur City, and in Hisar on Sirsa Road.",
+    a: "We have 16 branches across Delhi, Gurugram, Greater Noida and Hisar, and we handle local, intercity and interstate moves to every major city in India. Our head office is at 478, Sector 27 Dwarka, Bijwasan, New Delhi (mobile +91 81998 56001). Our Delhi branches are in Dwarka Sectors 7, 9, 11 and 19 and Shahpur Jat. In Gurugram we are in Sectors 7, 47, 55, 76, 84, 89A, 91, 99A and 106. In Greater Noida we are at Gaur City, and in Hisar on Sirsa Road.",
   },
   {
     q: "How much do packers and movers charge in Delhi NCR?",

@@ -27,7 +27,7 @@ const SUMMARY = `${site.name} is a GST-registered packers and movers company in 
 
 const keyFacts = () =>
   [
-    `- Phone (24×7 support): ${site.phone.display}; alternate ${site.phoneAlt.display}; WhatsApp ${site.phone.display}`,
+    `- Phone (24×7 support): ${site.phone.display} (head office mobile); alternate ${site.phoneAlt.display}; WhatsApp ${site.whatsappDisplay}`,
     `- Email: ${site.email}`,
     `- Head office: ${site.headOffice.street}, ${site.headOffice.locality} ${site.headOffice.postalCode}, India`,
     `- GSTIN: ${site.gstin}`,
@@ -213,7 +213,7 @@ function aboutMd() {
 function contactMd() {
   return [
     pageHead("/contact", `Contact ${site.name}`, "Call, WhatsApp or send the form for a free survey and a written quotation."),
-    `## Contact\n\n- Phone (24×7): ${site.phone.display}\n- Alternate: ${site.phoneAlt.display}\n- WhatsApp: ${site.phone.display} (https://wa.me/${site.whatsapp})\n- Email: ${site.email}\n- Working hours: 7 AM – 11 PM, all 7 days; phone support 24×7`,
+    `## Contact\n\n- Phone (24×7): ${site.phone.display}\n- Alternate: ${site.phoneAlt.display}\n- WhatsApp: ${site.whatsappDisplay} (https://wa.me/${site.whatsapp})\n- Email: ${site.email}\n- Working hours: 7 AM – 11 PM, all 7 days; phone support 24×7`,
     `## All branches\n\n${branches.map(branchLine).join("\n")}`,
     `## Areas without an office, served by nearby branches\n\n${areas.map((a) => `- [Packers and movers in ${a.name}](${absUrl(`/${a.slug}`)})`).join("\n")}`,
   ].join("\n\n");

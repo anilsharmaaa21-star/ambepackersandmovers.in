@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { CallbackForm } from "@/components/forms/QuoteForm";
 import { WhatsAppIcon } from "@/components/ui/primitives";
-import { areas, branches, cityHubs, nav, serviceHref, services, site } from "@/data/site";
+import { areas, branches, cityHubs, nav, serviceHref, services, site, headOfficeMapsUrl } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 
 const head = "mb-3 font-display text-xs font-medium tracking-[0.14em] text-gold-400 uppercase md:mb-5 md:text-sm";
@@ -74,12 +74,12 @@ export function Footer() {
           <ul className="space-y-3 text-[0.85rem] text-white/75 md:space-y-4 md:text-[0.94rem]">
             <li className="flex gap-3">
               <MapPin className="mt-1 size-4 shrink-0 text-gold-400" aria-hidden />
-              <span>{site.headOffice.street}, {site.headOffice.locality} {site.headOffice.postalCode}</span>
+              <a href={headOfficeMapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">{site.headOffice.full}</a>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-1 size-4 shrink-0 text-gold-400" aria-hidden />
               <span>
-                <a href={telHref()} className="hover:text-white">{site.phone.display}</a><br />
+                <a href={telHref()} className="font-semibold text-white hover:text-gold-300">{site.phone.display}</a> <span className="text-white/50">(Mobile)</span><br />
                 <a href={telHref(site.phoneAlt.tel)} className="hover:text-white">{site.phoneAlt.display}</a>
               </span>
             </li>

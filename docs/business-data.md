@@ -15,13 +15,14 @@ Where they disagree, the PDF and GMB win over the old website.
 | Website | https://ambepackersandmovers.in |
 | Email | ambepackersandmoversgora@gmail.com |
 | GSTIN | 07FIVPS9395J1ZT (07 = Delhi registration) |
-| Primary phone | +91 87969 53888 (used on 9 of 11 listings) |
-| Second phone | +91 81998 56001 |
-| Head office (per PDF) | Plot No.1, Sector 19B, Dwarka, Delhi 110075 |
+| Main phone (head office mobile, from 2026-11-25) | +91 81998 56001 |
+| Second phone | +91 87969 53888 (bookings; also the WhatsApp number and the phone on most GMB listings) |
+| Head office (confirmed by client 2026-11-25) | 478, Sector 27 Dwarka, Bijwasan, New Delhi, Delhi, 110077 (no GMB listing of its own) |
+| Old head office (per PDF, superseded) | Plot No.1, Sector 19B, Dwarka, Delhi 110075, now treated as the Dwarka Sector 19 branch |
 | Claims on the old site | ISO 9001:2015 Certified, IBA Approved (proof still needed) |
 | Social | facebook.com/ambepackersgurugram, instagram.com/ambepackersgurugram, pinterest.com/ambepackersgurugram |
 
-**Old-site numbers that are no longer used:** +91 85278 00251 (on the Contact page) and the Dwarka Sector 27 Bijwasan address. These match no PDF entry or GMB listing, so drop them.
+**Old-site number that is no longer used:** +91 85278 00251 (on the old Contact page). The Sector 27 Bijwasan address, previously dropped, is the head office again: the client confirmed it on 2026-11-25.
 
 ## 2. Branches with their own GMB listing (11 from the PDF)
 
@@ -39,7 +40,7 @@ Hours: "7 AM–11 PM" means 7 AM to 11 PM every day (checked on one listing's we
 | 8 | Shahpur Jat Delhi | Wing A, Building, Third, JP House Rd, Shahpur Jat, Siri Fort, New Delhi, Delhi 110049 | 87969 53888 | 5.0 (41) | 24 hours | Packaging company | 28.550631, 77.214162 | 0x390ce33c3687f15f:0x6db8945c6d20ea13 |
 | 9 | Sector 4 Greater Noida (Gaur City) | GF-50, City Plaza, Gaur City 1 Rd, Gaur City 1, West, Sector 4, Greater Noida, Ghaziabad, Uttar Pradesh 201016 | **95995 76005** | 4.7 (12) | 24 hours | Logistics service | 28.615065, 77.427693 | 0x390cef79b1c27a49:0x8a564c3838e30482 |
 | 10 | Sector 84 Gurugram | 84, Antriksh Heights Rd, Sector 84, Gurugram, Haryana 122012 | 87969 53888 (not shown on listing) | 5.0 (2) | 24 hours | Packaging company | 28.4033243, 76.9629306 | 0xae17059c347b27b1:0x8fc70868978909c9 |
-| 11 | Sector 19 Dwarka Delhi (head office) | Plot No.1, Sector 19B, Dwarka, Delhi, 110075 | 87969 53888 | 5.0 (12) | 24 hours | Packaging company | 28.5773305, 77.0416355 | 0xa80270eda871b653:0x6652f2ee2f139878 |
+| 11 | Sector 19 Dwarka Delhi (former head office) | Plot No.1, Sector 19B, Dwarka, Delhi, 110075 | 87969 53888 | 5.0 (12) | 24 hours | Packaging company | 28.5773305, 77.0416355 | 0xa80270eda871b653:0x6652f2ee2f139878 |
 
 ### Branches added 2026-11-25 (client sent their Google share links)
 | # | Branch / page keyword | Full address (exact GMB format) | Phone | GMB rating | Hours | GMB category | Lat, Lng | GMB place ID (CID) |

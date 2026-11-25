@@ -12,15 +12,20 @@ export const site = {
   /** Web3Forms public access key: every website lead is emailed to the Gmail above. Safe to ship client-side. */
   web3formsKey: "10484ec4-9f90-4d0d-829f-29f1c420590c",
   gstin: "07FIVPS9395J1ZT",
-  phone: { display: "+91 87969 53888", tel: "+918796953888" },
-  phoneAlt: { display: "+91 81998 56001", tel: "+918199856001" },
+  /** Head office mobile: the main number in the header, footer, contact page and general call buttons. */
+  phone: { display: "+91 81998 56001", tel: "+918199856001" },
+  phoneAlt: { display: "+91 87969 53888", tel: "+918796953888" },
+  /** WhatsApp chats go to this number (unchanged). */
   whatsapp: "918796953888",
+  whatsappDisplay: "+91 87969 53888",
   hours: "Open 7 days · 7 AM – 11 PM",
+  /** Head office (confirmed by the client 2026-11-25). Not a GMB branch listing. */
   headOffice: {
-    street: "Plot No.1, Sector 19B, Dwarka",
-    locality: "Delhi",
+    street: "478, Sector 27 Dwarka, Bijwasan",
+    locality: "New Delhi",
     region: "Delhi",
-    postalCode: "110075",
+    postalCode: "110077",
+    full: "478, Sector 27 Dwarka, Bijwasan, New Delhi, Delhi, 110077",
   },
   social: {
     facebook: "https://www.facebook.com/ambepackersgurugram/",
@@ -50,13 +55,15 @@ export type Branch = {
   cid: string;
 };
 
-const P1 = site.phone;
-const P2 = site.phoneAlt;
+/* Branch phones are pinned to what each Google Business Profile shows (NAP consistency),
+   independent of which number the site uses as its main contact. */
+const P1 = { display: "+91 87969 53888", tel: "+918796953888" };
+const P2 = { display: "+91 81998 56001", tel: "+918199856001" };
 
 export const branches: Branch[] = [
   {
     slug: "packers-and-movers-dwarka-sector-19",
-    name: "Dwarka Sector 19 (Head Office)",
+    name: "Dwarka Sector 19",
     region: "Delhi",
     address: "Plot No.1, Sector 19B, Dwarka, Delhi, 110075",
     street: "Plot No.1, Sector 19B, Dwarka",
@@ -304,6 +311,9 @@ export const branches: Branch[] = [
     cid: "0x2d422b878cb498bf:0x7e6d5616c83c982e",
   },
 ];
+
+/** Google Maps search link for the head office (it has no GMB listing of its own). */
+export const headOfficeMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.headOffice.full)}`;
 
 export const mapsUrl = (cid: string) =>
   `https://www.google.com/maps/place/data=!4m2!3m1!1s${cid}`;

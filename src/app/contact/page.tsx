@@ -3,12 +3,12 @@ import { Check, Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lu
 import { QuoteForm } from "@/components/forms/QuoteForm";
 import { HeroCtas, PageHero } from "@/components/page/PageParts";
 import { ServiceAreas } from "@/components/home/Sections2";
-import { branches, mapsUrl, site } from "@/data/site";
+import { headOfficeMapsUrl, site } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
 import { social } from "@/lib/social";
 
-const description = `Contact ${site.name} for a free moving quote. Call or WhatsApp ${site.phone.display}, email us or visit one of our 16 branches in Delhi NCR and Hisar.`;
+const description = `Contact ${site.name} for a free moving quote. Call our head office on ${site.phone.display}, WhatsApp ${site.whatsappDisplay}, or visit one of our 16 branches in Delhi NCR and Hisar.`;
 
 export const metadata: Metadata = {
   title: "Contact Us – Free Moving Quote",
@@ -17,7 +17,6 @@ export const metadata: Metadata = {
   ...social({ url: "/contact", title: `Contact ${site.name}`, description }),
 };
 
-const head = branches[0]; // Dwarka Sector 19 – head office
 
 const quoteTips = [
   "A list of large items: beds, sofas, wardrobes, appliances",
@@ -30,8 +29,8 @@ const quoteTips = [
 
 export default function ContactPage() {
   const cards = [
-    { icon: Phone, label: "Call us 24×7", value: site.phone.display, sub: site.phoneAlt.display, href: telHref(), subHref: telHref(site.phoneAlt.tel) },
-    { icon: MessageCircle, label: "WhatsApp", value: site.phone.display, sub: "Send photos or a video of your items", href: whatsappHref(), external: true },
+    { icon: Phone, label: "Call head office 24×7", value: site.phone.display, sub: site.phoneAlt.display, href: telHref(), subHref: telHref(site.phoneAlt.tel) },
+    { icon: MessageCircle, label: "WhatsApp", value: site.whatsappDisplay, sub: "Send photos or a video of your items", href: whatsappHref(), external: true },
     { icon: Mail, label: "Email", value: site.email, sub: "We reply within one working day", href: `mailto:${site.email}` },
     { icon: Clock, label: "Working hours", value: "7 AM – 11 PM, all 7 days", sub: "Phone support available 24×7" },
   ];
@@ -94,16 +93,17 @@ export default function ContactPage() {
                   </span>
                   <div>
                     <p className="text-sm text-muted">Head office</p>
-                    <p className="font-heading text-[0.9rem] leading-snug font-semibold text-navy-900 md:text-base">{head.address}</p>
+                    <p className="font-heading text-[0.9rem] leading-snug font-semibold text-navy-900 md:text-base">{site.headOffice.full}</p>
+                    <a href={telHref()} className="mt-1 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:underline"><Phone className="size-3.5" aria-hidden /> {site.phone.display}</a>
                   </div>
                 </div>
-                <a href={mapsUrl(head.cid)} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm shrink-0">
+                <a href={headOfficeMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm shrink-0">
                   <Navigation className="size-4" aria-hidden /> Directions
                 </a>
               </div>
               <iframe
-                title={`Map of ${site.name} head office, Dwarka Sector 19B, Delhi`}
-                src={`https://www.google.com/maps?q=${head.geo.lat},${head.geo.lng}&z=15&output=embed`}
+                title={`Map of ${site.name} head office, Sector 27 Dwarka, Bijwasan, New Delhi`}
+                src={`https://www.google.com/maps?q=${encodeURIComponent(site.headOffice.full)}&z=15&output=embed`}
                 className="h-56 w-full border-0 md:h-80"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
