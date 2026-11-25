@@ -20,10 +20,10 @@ const popular = [
 export default function NotFound() {
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-navy-900 text-white">
+      <section className="hero-frame text-white">
         <div className="pointer-events-none absolute -top-24 -right-24 size-80 rounded-full bg-brand-600/25 blur-3xl" aria-hidden />
         <div className="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full bg-gold-400/15 blur-3xl" aria-hidden />
-        <div className="container-x py-14 text-center md:py-24">
+        <div className="container-x pt-[108px] pb-14 text-center md:pt-[150px] md:pb-24">
           <p style={delay(0)} className="anim-in font-display text-[5.5rem] leading-none font-semibold text-gold-400 md:text-[8rem]">
             4<span className="inline-block text-white"><Truck className="float-y mx-1 inline size-[0.8em] align-[-0.08em]" aria-hidden /></span>4
           </p>

@@ -328,7 +328,7 @@ export const content: ServiceContent = {
     points: [
       {
         title: "Local branches across Delhi NCR",
-        text: "11 branches in Delhi, Gurugram and Greater Noida mean quick pickups from your area and a team that knows local access rules.",
+        text: "16 branches in Delhi, Gurugram, Greater Noida and Hisar mean quick pickups from your area and a team that knows local access rules.",
       },
       {
         title: "Written quote, no hidden charges",

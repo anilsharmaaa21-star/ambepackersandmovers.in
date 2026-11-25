@@ -30,7 +30,7 @@ export function MobileMenu() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="press grid size-10 place-items-center rounded-full border border-line text-navy-900"
+        className="press grid size-11 place-items-center rounded-full bg-white text-navy-900 shadow-[0_6px_20px_-12px_rgb(10_23_38/0.5)] ring-1 ring-black/5"
         aria-label="Open menu"
         aria-expanded={open}
         aria-controls="mobile-menu"
@@ -71,7 +71,7 @@ export function MobileMenu() {
             <Link href="/services" onClick={close} className={`${link} font-semibold text-brand-600`}>All services →</Link>
           </details>
 
-          {(["Delhi", "Gurugram", "Greater Noida"] as const).map((r) => (
+          {(["Delhi", "Gurugram", "Greater Noida", "Hisar"] as const).map((r) => (
             <details key={r} className={group}>
               <summary className={summary}>Packers & Movers {r} <ChevronDown className="size-4 transition group-open:rotate-180" aria-hidden /></summary>
               {branches.filter((b) => b.region === r).map((b) => (

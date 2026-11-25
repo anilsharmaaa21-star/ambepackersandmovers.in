@@ -270,7 +270,7 @@ export const content: ServiceContent = {
       },
       {
         title: "Branches across Delhi NCR",
-        text: "11 branches in Delhi, Gurugram and Greater Noida mean pickups and deliveries are planned by a team that knows your area.",
+        text: "16 branches in Delhi, Gurugram, Greater Noida and Hisar mean pickups and deliveries are planned by a team that knows your area.",
       },
       {
         title: "Written quote, no hidden charges",

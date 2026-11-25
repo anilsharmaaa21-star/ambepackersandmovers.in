@@ -10,12 +10,12 @@ import { social } from "@/lib/social";
 export const metadata: Metadata = {
   title: { absolute: `Packers and Movers in Delhi NCR | ${site.name}` },
   description:
-    "Ambe Packers and Movers: 11 branches in Delhi, Gurugram and Greater Noida. House, office, car and bike shifting with a free survey and a written quote.",
+    "Ambe Packers and Movers: 16 branches in Delhi, Gurugram, Greater Noida and Hisar. House, office, car and bike shifting with a free survey and a written quote.",
   alternates: { canonical: "/" },
   ...social({
     url: "/",
     title: `Packers and Movers in Delhi NCR | ${site.name}`,
-    description: "Insured home, office and vehicle shifting with 11 local branches in Delhi, Gurugram and Greater Noida.",
+    description: "Insured home, office and vehicle shifting with 16 local branches in Delhi, Gurugram, Greater Noida and Hisar.",
   }),
 };
 

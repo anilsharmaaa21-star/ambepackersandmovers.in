@@ -85,8 +85,9 @@ export function Gallery() {
 /* ---------------- Service areas / branches ---------------- */
 const regionMeta: Record<Region, { hub?: string; image?: string; blurb: string }> = {
   Delhi: { hub: "/packers-and-movers-delhi", image: cityHubs[0].image, blurb: "Dwarka, Shahpur Jat and every neighbourhood of Delhi." },
-  Gurugram: { hub: "/packers-and-movers-gurgaon", image: cityHubs[1].image, blurb: "Seven branches covering old and new Gurugram sectors." },
+  Gurugram: { hub: "/packers-and-movers-gurgaon", image: cityHubs[1].image, blurb: "Nine branches covering old and new Gurugram sectors." },
   "Greater Noida": { blurb: "Gaur City and Greater Noida West, plus Noida and Ghaziabad." },
+  Hisar: { blurb: "Our Haryana branch on Sirsa Road, for local shifts and moves to Delhi NCR." },
 };
 
 export function ServiceAreas() {
@@ -96,7 +97,7 @@ export function ServiceAreas() {
         <SectionHeading
           eyebrow="Service area"
           title={<span id="areas-title">Packers and movers <span className="accent">near you</span></span>}
-          lead={`${branches.length} branches across Delhi, Gurugram and Greater Noida, so a local team reaches you fast for surveys and moves, with all-India relocation from every branch.`}
+          lead={`${branches.length} branches across Delhi, Gurugram, Greater Noida and Hisar, so a local team reaches you fast for surveys and moves, with all-India relocation from every branch.`}
         />
 
         <div className="scroller-lg grid items-start gap-3 md:gap-4 lg:grid-cols-3 lg:items-stretch">
@@ -104,7 +105,7 @@ export function ServiceAreas() {
             const m = regionMeta[r];
             const list = branches.filter((b) => b.region === r);
             return (
-              <article key={r} data-reveal style={delay(i, 120)} className="card lift group flex flex-col overflow-hidden">
+              <article key={r} data-reveal style={delay(i, 120)} className={`card lift group flex flex-col overflow-hidden ${r === "Delhi" || r === "Gurugram" ? "lg:row-span-2" : ""}`}>
                 <div className="relative h-28 bg-navy-900">
                   {m.image && <Image src={m.image} alt="" fill sizes="(min-width:1024px) 33vw, 100vw" className="zoom-img object-cover opacity-80" />}
                   <div className="scrim absolute inset-0" aria-hidden />

@@ -13,7 +13,7 @@ import { JsonLd, pageSchema } from "@/lib/schema";
 import { social } from "@/lib/social";
 
 const title = "About Us";
-const description = `${site.name} is a GST-registered Delhi NCR moving company with 11 branches in Delhi, Gurugram and Greater Noida for home, office and vehicle moves.`;
+const description = `${site.name} is a GST-registered Delhi NCR moving company with 16 branches in Delhi, Gurugram, Greater Noida and Hisar for home, office and vehicle moves.`;
 
 export const metadata: Metadata = {
   title: { absolute: "About Ambe Packers and Movers | Delhi NCR Movers" },
@@ -22,11 +22,11 @@ export const metadata: Metadata = {
   ...social({ url: "/about", title: `About ${site.name}`, description }),
 };
 
-const regions: Region[] = ["Delhi", "Gurugram", "Greater Noida"];
+const regions: Region[] = ["Delhi", "Gurugram", "Greater Noida", "Hisar"];
 
 export default function AboutPage() {
   const stats = [
-    { n: String(branches.length), label: "Branches in Delhi NCR" },
+    { n: String(branches.length), label: "Branches in Delhi NCR & Hisar" },
     { n: `${reviewStats.count}+`, label: "Google reviews" },
     { n: `${reviewStats.avg}★`, label: "Average rating" },
     { n: "24×7", label: "Customer support" },
@@ -39,7 +39,7 @@ export default function AboutPage() {
         crumbs={[{ name: title, href: "/about" }]}
         eyebrow="About us"
         title={<>Moving Delhi NCR <span className="text-gold-400">with care.</span></>}
-        lead={`${site.name} is a professionally managed relocation company with ${branches.length} branches across Delhi, Gurugram and Greater Noida, offering safe home, office and vehicle moves to every corner of India.`}
+        lead={`${site.name} is a professionally managed relocation company with ${branches.length} branches across Delhi, Gurugram, Greater Noida and Hisar, offering safe home, office and vehicle moves to every corner of India.`}
         image="/images/bright-room-boxes.webp"
       />
 
@@ -58,7 +58,7 @@ export default function AboutPage() {
                 your move, from planning and packing to transport, delivery and final placement.
               </p>
               <p>
-                Today we operate {branches.length} local branches in Delhi, Gurugram and Greater Noida. Each branch has its own team, so we can reach you quickly
+                Today we operate {branches.length} local branches in Delhi, Gurugram, Greater Noida and Hisar. Each branch has its own team, so we can reach you quickly
                 for a survey and move you on the date you choose, whether it is across the street or across the country.
               </p>
               <p>
@@ -142,10 +142,10 @@ export default function AboutPage() {
         <div className="container-x">
           <SectionHeading
             eyebrow="Our network"
-            title={<span id="network-title">{branches.length} branches across <span className="accent">Delhi NCR</span></span>}
+            title={<span id="network-title">{branches.length} branches across <span className="accent">Delhi NCR &amp; Hisar</span></span>}
             lead="Local teams mean faster surveys, flexible dates and movers who know your area. Every branch also handles intercity and interstate moves."
           />
-          <div className="scroller grid items-start gap-3 [--col:84%] md:grid-cols-3 md:items-stretch md:gap-5">
+          <div className="scroller grid items-start gap-3 [--col:84%] md:grid-cols-2 md:items-stretch md:gap-5 xl:grid-cols-4">
             {regions.map((r, i) => {
               const list = branches.filter((b) => b.region === r);
               return (

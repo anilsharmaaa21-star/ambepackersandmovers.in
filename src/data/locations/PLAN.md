@@ -1,6 +1,6 @@
 # Location pages: plan and writer rules
 
-21 pages, one file each: `src/data/locations/<slug>.ts` exporting `const content: LocationContent` (see `types.ts`).
+26 pages, one file each: `src/data/locations/<slug>.ts` exporting `const content: LocationContent` (see `types.ts`).
 Location pages are the most important pages on the site. Every page must read as if written by someone who knows that neighbourhood, and must be clearly different from every other location page.
 
 ## Length and keywords
@@ -39,8 +39,8 @@ After drafting, apply the humanizer skill to all prose. Invoke the `humanizer` s
 
 ## Facts you may state about the business (and ONLY these)
 - **Company:** Ambe Packers and Movers, GST registered (GSTIN 07FIVPS9395J1ZT).
-- **Branches:** 11, listed below. Do not write branch addresses into your copy; the template shows the branch card.
-- **Reviews:** 410+ Google reviews, 4.8 average across branches.
+- **Branches:** 16 (5 in Delhi, 9 in Gurugram, 1 in Greater Noida, 1 in Hisar), listed below. Do not write branch addresses into your copy; the template shows the branch card.
+- **Reviews:** 430+ Google reviews, 4.8 average across branches.
 - **Contact and hours:** phone +91 87969 53888, open 7 days 7 AM–11 PM, phone support 24×7.
 - **Services:**
   - household shifting, office relocation, car transport, bike transport, packing & unpacking, storage;
@@ -76,6 +76,8 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 - **Branches:**
   - `/packers-and-movers-dwarka-sector-19`
   - `/packers-and-movers-dwarka-sector-7`
+  - `/packers-and-movers-dwarka-sector-9`
+  - `/packers-and-movers-dwarka-sector-11`
   - `/packers-and-movers-shahpur-jat`
   - `/packers-and-movers-sector-55-gurugram`
   - `/packers-and-movers-sector-7-gurugram`
@@ -84,7 +86,10 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
   - `/packers-and-movers-sector-76-gurugram`
   - `/packers-and-movers-sector-84-gurugram`
   - `/packers-and-movers-sector-99a-gurugram`
+  - `/packers-and-movers-sector-47-gurugram`
+  - `/packers-and-movers-sector-91-gurugram`
   - `/packers-and-movers-greater-noida`
+  - `/packers-and-movers-hisar`
 - **Areas:**
   - `/packers-and-movers-janakpuri`
   - `/packers-and-movers-uttam-nagar`
@@ -169,6 +174,31 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 - **Keyword:** "packers and movers in Greater Noida West" (also cover "Gaur City" and "Sector 4 Greater Noida")
 - **Focus:** Gaur City 1 & 2, Greater Noida West (Noida Extension), Sector 1–16 GN West, Crossings Republik, Noida Sectors 62–78, Indirapuram, Ghaziabad, high-rise societies.
 - **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-lajpat-nagar`, `/packers-and-movers-gurgaon`, `/packers-and-movers-shahpur-jat`
+
+**`packers-and-movers-dwarka-sector-9`** (branch, Delhi; added 2026-11-25)
+- **Keyword:** "packers and movers in Dwarka Sector 9"
+- **Focus:** Dwarka Sectors 8, 9 and 10 only: their pockets of DDA flats and CGHS group-housing societies, the Sector 8, 9 and 10 Blue Line metro stations, Bagdola village on the Sector 8 edge (Bharthal is near Sectors 21–27 and belongs to the Sector 19 page), the Sector 8 link toward the Dwarka Expressway and NH-48, pin code 110077. Do not cover Sector 7, Dada Dev, Palam or Sectors 11–16 (other pages own them).
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-dwarka-sector-7`, `/packers-and-movers-dwarka-sector-11`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-106-gurugram`
+
+**`packers-and-movers-dwarka-sector-11`** (branch, Delhi; added 2026-11-25)
+- **Keyword:** "packers and movers in Dwarka Sector 11"
+- **Focus:** Dwarka Sectors 11, 12, 13, 14 and 15: pocket-wise DDA flats and CGHS societies, Sector 11, 12, 13 and 14 metro stations, the Sector 12 and Sector 11 markets, Kakrola and Matiala on the edge, Dwarka Mor and the Najafgarh Road side. Do not cover Sectors 1–10, Palam or Mohan Garden / Hastsal (other pages own them).
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-dwarka-sector-9`, `/packers-and-movers-dwarka-sector-7`, `/packers-and-movers-uttam-nagar`, `/packers-and-movers-janakpuri`
+
+**`packers-and-movers-sector-47-gurugram`** (branch, Gurugram; added 2026-11-25)
+- **Keyword:** "packers and movers in Sector 47 Gurgaon"
+- **Focus:** the Sohna Road stretch from Subhash Chowk to Vatika Chowk, Sectors 38, 39, 46, 47, 48, 49, 50 and 51, Malibu Town, Nirvana Country, South City 2, Mayfield Garden, HUDA plots, builder floors and the older group-housing societies there. Do not cover Golf Course Road / Sector 55 or SPR / Sectors 70–79 (other pages own them).
+- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-55-gurugram`, `/packers-and-movers-sector-76-gurugram`, `/packers-and-movers-sector-7-gurugram`
+
+**`packers-and-movers-sector-91-gurugram`** (branch, Gurugram; added 2026-11-25)
+- **Keyword:** "packers and movers in Sector 91 Gurgaon"
+- **Focus:** Sectors 90, 91, 92 and 93 on the far west of New Gurgaon, Hayatpur and Wazirpur villages, the Farrukhnagar and KMP Expressway side, newly delivered high-rise and affordable societies, first-time possessions. Do not cover Pataudi Road / Sectors 81–89 or Sectors 95–101 (other pages own them).
+- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-89a-gurugram`, `/packers-and-movers-sector-84-gurugram`, `/packers-and-movers-sector-99a-gurugram`
+
+**`packers-and-movers-hisar`** (branch, Hisar; added 2026-11-25)
+- **Keyword:** "packers and movers in Hisar"
+- **Focus:** Hisar city: HUDA urban estate sectors (Sector 14 and Sirsa Road, Sectors 13, 15, 16–17, Urban Estate I and II), Model Town, Housing Board Colony, the cantonment, CCS HAU and GJU campuses (staff and student moves), Hisar to Delhi NCR moves on NH-9, plus nearby towns (Hansi, Barwala, Fatehabad, Sirsa, Bhiwani, Jind). Hisar is ~165 km from Delhi, so intercity routes matter more here than on NCR pages; the nearby chart lists Haryana towns instead of NCR places.
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-7-gurugram`
 
 ### Area pages (no GMB of their own; the template shows a "nearest branch" link card only)
 **`packers-and-movers-janakpuri`** (area, Delhi; nearest branch dwarka-sector-7)

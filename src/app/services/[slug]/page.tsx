@@ -139,7 +139,7 @@ async function ServiceBody({ params }: { params: Promise<{ slug: string }> }) {
     url: `${site.url}${path}`,
     image: `${site.url}${imgs.hero}`,
     provider: { "@id": `${site.url}/#organization` },
-    areaServed: ["Delhi", "Gurugram", "Greater Noida", "Noida", "Ghaziabad", "Faridabad"].map((n) => ({ "@type": "City", name: n })),
+    areaServed: ["Delhi", "Gurugram", "Greater Noida", "Noida", "Ghaziabad", "Faridabad", "Hisar"].map((n) => ({ "@type": "City", name: n })),
     availableChannel: { "@type": "ServiceChannel", servicePhone: site.phone.tel, serviceUrl: `${site.url}/contact` },
   };
 

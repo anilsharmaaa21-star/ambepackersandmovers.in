@@ -90,7 +90,7 @@ export function seoRoutes(): SeoRoute[] {
       path: "/",
       title: `${site.name}: Packers and Movers in Delhi, Gurugram & Greater Noida`,
       description:
-        "Ambe Packers and Movers: 11 branches across Delhi, Gurugram and Greater Noida. House shifting, office relocation, car and bike transport, packing and storage with a free survey and written quote.",
+        "Ambe Packers and Movers: 16 branches across Delhi, Gurugram, Greater Noida and Hisar. House shifting, office relocation, car and bike transport, packing and storage with a free survey and written quote.",
       group: "company",
       priority: 1,
       changefreq: "weekly",

@@ -31,7 +31,7 @@ export const site = {
   certifications: ["ISO 9001:2015 Certified", "IBA Approved"],
 } as const;
 
-export type Region = "Delhi" | "Gurugram" | "Greater Noida";
+export type Region = "Delhi" | "Gurugram" | "Greater Noida" | "Hisar";
 
 export type Branch = {
   slug: string;
@@ -101,6 +101,36 @@ export const branches: Branch[] = [
     hours: "24h",
     geo: { lat: 28.550631, lng: 77.214162 },
     cid: "0x390ce33c3687f15f:0x6db8945c6d20ea13",
+  },
+  {
+    slug: "packers-and-movers-dwarka-sector-9",
+    name: "Dwarka Sector 9",
+    region: "Delhi",
+    address: "5, Sector 9, Pocket 2, Dwarka Sector 9, Dwarka, New Delhi, Delhi, 110077",
+    street: "5, Sector 9, Pocket 2, Dwarka Sector 9",
+    locality: "New Delhi",
+    state: "Delhi",
+    postalCode: "110077",
+    phone: P2,
+    hours: "24h",
+    geo: { lat: 28.5809509, lng: 77.069812 },
+    cid: "0xa65afb620d96cfd1:0x6480f9bcff1b2e1c",
+  },
+  {
+    slug: "packers-and-movers-dwarka-sector-11",
+    name: "Dwarka Sector 11",
+    region: "Delhi",
+    address: "35, Pocket 3, Sector 11 Dwarka, Dwarka, Delhi, 110075",
+    street: "35, Pocket 3, Sector 11 Dwarka",
+    locality: "New Delhi",
+    state: "Delhi",
+    postalCode: "110075",
+    phone: P1,
+    rating: 5.0,
+    reviews: 20,
+    hours: "7-23",
+    geo: { lat: 28.5861794, lng: 77.0486548 },
+    cid: "0x2de4cd38aaac686f:0xb039e6de3c48e8a9",
   },
   {
     slug: "packers-and-movers-sector-55-gurugram",
@@ -213,6 +243,34 @@ export const branches: Branch[] = [
     cid: "0x7bc7f707bf74d65:0xfc21e0ac92864eac",
   },
   {
+    slug: "packers-and-movers-sector-47-gurugram",
+    name: "Sector 47",
+    region: "Gurugram",
+    address: "209-a, Sector 47, Gurugram, Haryana 122018",
+    street: "209-a, Sector 47",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122018",
+    phone: { display: "+91 99585 35265", tel: "+919958535265" },
+    hours: "24h",
+    geo: { lat: 28.4280478, lng: 77.0497787 },
+    cid: "0x8eafc9f2e5b02e5f:0x6679dfc4dfcecffe",
+  },
+  {
+    slug: "packers-and-movers-sector-91-gurugram",
+    name: "Sector 91",
+    region: "Gurugram",
+    address: "Block E, 632, Sector 91, Gurugram, Haryana 122505",
+    street: "Block E, 632, Sector 91",
+    locality: "Gurugram",
+    state: "Haryana",
+    postalCode: "122505",
+    phone: { display: "+91 99585 35265", tel: "+919958535265" },
+    hours: "24h",
+    geo: { lat: 28.4012698, lng: 76.9221887 },
+    cid: "0xa9d47dabc66d8303:0x21a70e93418016a2",
+  },
+  {
     slug: "packers-and-movers-greater-noida",
     name: "Gaur City, Sector 4",
     region: "Greater Noida",
@@ -228,6 +286,22 @@ export const branches: Branch[] = [
     hours: "24h",
     geo: { lat: 28.615065, lng: 77.427693 },
     cid: "0x390cef79b1c27a49:0x8a564c3838e30482",
+  },
+  {
+    slug: "packers-and-movers-hisar",
+    name: "Hisar",
+    region: "Hisar",
+    address: "60, Sirsa Rd, Housing Board Colony, Sector 14, Hisar, Haryana 125001",
+    street: "60, Sirsa Rd, Housing Board Colony, Sector 14",
+    locality: "Hisar",
+    state: "Haryana",
+    postalCode: "125001",
+    phone: { display: "+91 97280 08744", tel: "+919728008744" },
+    rating: 5.0,
+    reviews: 3,
+    hours: "7-23",
+    geo: { lat: 29.1772119, lng: 75.7127997 },
+    cid: "0x2d422b878cb498bf:0x7e6d5616c83c982e",
   },
 ];
 

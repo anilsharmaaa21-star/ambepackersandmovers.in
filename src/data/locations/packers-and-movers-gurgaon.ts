@@ -24,7 +24,7 @@ export const content: LocationContent = {
 
   /* ---------- Copy ---------- */
   heroLead:
-    "Seven of our 11 branches are in Gurugram, spread from Golf Course Road to Pataudi Road and the old city. We plan your move around society lift slots and shifting hours, and you get a written quote after a free survey.",
+    "Nine of our 16 branches are in Gurugram, spread from Golf Course Road to Pataudi Road and the old city. We plan your move around society lift slots and shifting hours, and you get a written quote after a free survey.",
 
   intro: {
     heading: "Packers and movers in Gurgaon: what we do and what it costs",

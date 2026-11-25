@@ -30,11 +30,11 @@ export function PageHero({
 }) {
   const trail = [{ name: "Home", href: "/" }, ...crumbs];
   return (
-    <section className="relative isolate overflow-hidden bg-navy-900 text-white">
+    <section className="hero-frame text-white">
       <JsonLd data={breadcrumbSchema(trail)} />
       <Image src={image} alt="" fill preload sizes="100vw" className="ken-burns -z-10 object-cover object-[70%_center] opacity-80" />
       <div className="scrim-hero absolute inset-0 -z-10" aria-hidden />
-      <div className="container-x py-8 md:py-16">
+      <div className="container-x pt-[92px] pb-9 md:pt-[136px] md:pb-16">
         <nav aria-label="Breadcrumb" style={delay(0)} className="anim-in mb-4 md:mb-6">
           <ol className="flex flex-wrap items-center gap-1 text-xs text-white/70 md:gap-1.5 md:text-sm">
             {trail.map((c, i) => (

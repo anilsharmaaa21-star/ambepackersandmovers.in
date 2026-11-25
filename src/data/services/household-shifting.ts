@@ -36,7 +36,7 @@ export const content: ServiceContent = {
     paragraphs: [
       "Our house shifting services in Delhi NCR cover the whole move: a free survey of your home, packing with the right material for each item, loading, transport, unloading, furniture reassembly and unpacking at the new address. You get one written quotation that lists what is included, so the price you agree is the price you pay.",
       "For a local move within Delhi, Gurugram, Noida or Greater Noida, a 1 BHK typically costs ₹4,000 to ₹8,500 and is finished in a single day. A 2 BHK usually falls between ₹6,000 and ₹12,000, and a 3 BHK between ₹8,000 and ₹16,000. Intercity moves cost more because of fuel, tolls and longer transit, and we explain each of those charges upfront.",
-      "We work from 11 branches across Delhi, Gurugram and Greater Noida, so a crew is usually close to your pickup address. That matters in NCR, where society move-in rules, lift booking slots and truck entry timings can make or break moving day. We plan around them before the truck arrives.",
+      "We work from 16 branches across Delhi, Gurugram, Greater Noida and Hisar, so a crew is usually close to your pickup address. That matters in NCR, where society move-in rules, lift booking slots and truck entry timings can make or break moving day. We plan around them before the truck arrives.",
     ],
   },
 
@@ -268,11 +268,11 @@ export const content: ServiceContent = {
     heading: "Why families choose Ambe Packers and Movers",
     points: [
       {
-        title: "11 branches across Delhi NCR",
+        title: "16 branches in Delhi NCR and Hisar",
         text: "Offices in Dwarka, Shahpur Jat, seven Gurugram sectors and Gaur City in Greater Noida keep our crews close to your address.",
       },
       {
-        title: "4.8 rating from 410+ Google reviews",
+        title: "4.8 rating from 430+ Google reviews",
         text: "Customers across our branches rate us 4.8 on average, and you can read their reviews on each branch's Google listing.",
       },
       {

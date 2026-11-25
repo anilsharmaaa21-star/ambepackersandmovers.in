@@ -9,7 +9,7 @@ import { OG_IMAGE } from "@/lib/social";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const poppins = Poppins({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-poppins", display: "swap" });
+const poppins = Poppins({ subsets: ["latin"], weight: ["300", "600", "700"], variable: "--font-poppins", display: "swap" });
 const oswald = Oswald({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-oswald", display: "swap" });
 
 export const metadata: Metadata = {
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description:
-    "Trusted packers and movers in Delhi, Gurugram and Greater Noida with 11 local branches. Insured house shifting, office relocation, car and bike transport, and storage.",
+    "Trusted packers and movers in Delhi, Gurugram, Greater Noida and Hisar with 16 local branches. Insured house shifting, office relocation, car and bike transport, and storage.",
   applicationName: site.name,
   formatDetection: { telephone: false },
   openGraph: { type: "website", siteName: site.name, locale: "en_IN", images: [OG_IMAGE] },

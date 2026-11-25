@@ -35,7 +35,7 @@ export function Footer() {
             <Image src="/brand/ambe-packers-and-movers-logo.png" alt={site.name} width={1200} height={602} sizes="160px" className="h-12 w-auto md:h-16" />
           </div>
           <p className="mt-4 max-w-sm text-[0.85rem] text-white/70 md:mt-5 md:text-[0.94rem]">
-            {site.name} is a Delhi NCR relocation company with 11 branches in Delhi, Gurugram and Greater Noida,
+            {site.name} is a Delhi NCR relocation company with 16 branches in Delhi, Gurugram, Greater Noida and Hisar,
             handling safe, insured home, office and vehicle moves across India.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 md:mt-6">
@@ -100,8 +100,8 @@ export function Footer() {
 
       {/* Locations index – strong internal linking for local SEO */}
       <div className="border-t border-white/10">
-        <div className="container-x grid gap-6 py-8 md:grid-cols-3 md:gap-8 md:py-10">
-          {(["Delhi", "Gurugram", "Greater Noida"] as const).map((r) => (
+        <div className="container-x grid gap-6 py-8 md:grid-cols-2 md:gap-8 lg:grid-cols-4 md:py-10">
+          {(["Delhi", "Gurugram", "Greater Noida", "Hisar"] as const).map((r) => (
             <div key={r}>
               <p className={head}>Packers & Movers {r}</p>
               <ul className="flex flex-wrap gap-x-3.5 gap-y-1.5 text-sm md:gap-x-4 md:gap-y-2">

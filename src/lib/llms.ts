@@ -23,7 +23,7 @@ const linkLine = (r: SeoRoute) => `- [${r.title}](${absUrl(r.path)}): ${r.descri
 const branchLine = (b: Branch) =>
   `- [${site.name}, ${b.name}${b.region === "Delhi" ? "" : `, ${b.region}`}](${absUrl(`/${b.slug}`)}): ${b.address}. Phone ${b.phone.display}. ${HOURS[b.hours]}.${b.rating ? ` Google rating ${b.rating.toFixed(1)} (${b.reviews} ${b.reviews === 1 ? "review" : "reviews"}).` : ""}`;
 
-const SUMMARY = `${site.name} is a GST-registered packers and movers company in Delhi NCR, India, with ${branches.length} branches in Delhi, Gurugram (Gurgaon) and Greater Noida. It handles household shifting, office relocation, car and bike transport, packing and unpacking, and storage, for local, intercity and all-India moves.`;
+const SUMMARY = `${site.name} is a GST-registered packers and movers company in Delhi NCR, India, with ${branches.length} branches in Delhi, Gurugram (Gurgaon), Greater Noida and Hisar. It handles household shifting, office relocation, car and bike transport, packing and unpacking, and storage, for local, intercity and all-India moves.`;
 
 const keyFacts = () =>
   [
@@ -31,7 +31,7 @@ const keyFacts = () =>
     `- Email: ${site.email}`,
     `- Head office: ${site.headOffice.street}, ${site.headOffice.locality} ${site.headOffice.postalCode}, India`,
     `- GSTIN: ${site.gstin}`,
-    `- Branches: ${branches.length} (Delhi ${branches.filter((b) => b.region === "Delhi").length}, Gurugram ${branches.filter((b) => b.region === "Gurugram").length}, Greater Noida ${branches.filter((b) => b.region === "Greater Noida").length})`,
+    `- Branches: ${branches.length} (Delhi ${branches.filter((b) => b.region === "Delhi").length}, Gurugram ${branches.filter((b) => b.region === "Gurugram").length}, Greater Noida ${branches.filter((b) => b.region === "Greater Noida").length}, Hisar ${branches.filter((b) => b.region === "Hisar").length})`,
     `- Google reviews: ${reviewStats.avg} average from ${reviewStats.count}+ reviews across all branches`,
     `- Hours: open 7 days, 7 AM – 11 PM (some branches 24 hours); phone support 24×7`,
     `- How quotes work: free pre-move survey (in person or video call), written quotation, no hidden charges, optional transit insurance`,
@@ -204,7 +204,7 @@ function blogMd(path: string) {
 
 function aboutMd() {
   return [
-    pageHead("/about", `About ${site.name}`, `${site.name} is a professionally managed relocation company with ${branches.length} branches across Delhi, Gurugram and Greater Noida.`),
+    pageHead("/about", `About ${site.name}`, `${site.name} is a professionally managed relocation company with ${branches.length} branches across Delhi, Gurugram, Greater Noida and Hisar.`),
     `## Our values\n\n${values.map((v) => `- **${v.title}:** ${v.text}`).join("\n")}`,
     `## Company details\n\n- Business name: ${site.name}\n- GSTIN: ${site.gstin}\n- Head office: ${site.headOffice.street}, ${site.headOffice.locality} ${site.headOffice.postalCode}\n- Phone: ${site.phone.display}, ${site.phoneAlt.display}\n- Email: ${site.email}`,
   ].join("\n\n");

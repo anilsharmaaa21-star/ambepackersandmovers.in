@@ -204,7 +204,7 @@ export const post: BlogPost = {
     { type: "h2", id: "truck-routes", text: "Which truck can take which route this winter" },
     {
       type: "p",
-      text: "We have 11 branches, seven in Gurugram, three in Delhi and one in Greater Noida, so a lot of our moves cross the Delhi border. A move from [Sector 84, Gurugram](/packers-and-movers-sector-84-gurugram) to [Dwarka](/packers-and-movers-dwarka-sector-19) crosses into Delhi and falls under the entry rule. A move from Sector 84 to [Sector 106](/packers-and-movers-sector-106-gurugram) stays in Haryana and does not. Here is how the rules play out by route and vehicle.",
+      text: "We have 16 branches, nine in Gurugram, five in Delhi, one in Greater Noida and one in Hisar, so a lot of our moves cross the Delhi border. A move from [Sector 84, Gurugram](/packers-and-movers-sector-84-gurugram) to [Dwarka](/packers-and-movers-dwarka-sector-19) crosses into Delhi and falls under the entry rule. A move from Sector 84 to [Sector 106](/packers-and-movers-sector-106-gurugram) stays in Haryana and does not. Here is how the rules play out by route and vehicle.",
     },
     {
       type: "table",

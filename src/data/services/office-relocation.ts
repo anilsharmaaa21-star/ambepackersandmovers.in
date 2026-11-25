@@ -272,11 +272,11 @@ export const content: ServiceContent = {
     points: [
       {
         title: "Branches where offices are",
-        text: "11 branches across Delhi, Gurugram and Greater Noida, including seven in Gurugram close to its main commercial corridors.",
+        text: "16 branches across Delhi, Gurugram, Greater Noida and Hisar, including nine in Gurugram close to its main commercial corridors.",
       },
       {
         title: "Rated by our customers",
-        text: "410+ Google reviews with a 4.8 average rating across our branches.",
+        text: "430+ Google reviews with a 4.8 average rating across our branches.",
       },
       {
         title: "Written, itemised quotes",

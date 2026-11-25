@@ -35,6 +35,7 @@ const HUB_FOR: Record<LocationContent["city"], { name: string; href: string } | 
   Delhi: { name: "Packers and Movers Delhi", href: "/packers-and-movers-delhi" },
   Gurugram: { name: "Packers and Movers Gurgaon", href: "/packers-and-movers-gurgaon" },
   "Greater Noida": null,
+  Hisar: null,
 };
 
 const HOURS: Record<Branch["hours"], string> = { "24h": "Open 24 hours", "7-23": "7 AM – 11 PM, all days", "7-22": "Open till 10 PM, all days" };

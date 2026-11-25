@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: `${site.name} | Packers and Movers in Delhi NCR`,
     short_name: site.shortName,
-    description: "Packers and movers with 11 branches in Delhi, Gurugram and Greater Noida.",
+    description: "Packers and movers with 16 branches in Delhi, Gurugram, Greater Noida and Hisar.",
     start_url: "/",
     scope: "/",
     display: "standalone",

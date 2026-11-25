@@ -279,11 +279,11 @@ export const content: ServiceContent = {
     heading: "Why book car transport with Ambe Packers and Movers",
     points: [
       {
-        title: "11 branches across Delhi NCR",
+        title: "16 branches in Delhi NCR and Hisar",
         text: "Pickup is handled from our offices in Delhi, Gurugram and Greater Noida, so your car is collected by a team that knows your area.",
       },
       {
-        title: "4.8 rating from 410+ Google reviews",
+        title: "4.8 rating from 430+ Google reviews",
         text: "Customers across our branches rate us 4.8 on average on Google, and you can read their reviews before you book.",
       },
       {

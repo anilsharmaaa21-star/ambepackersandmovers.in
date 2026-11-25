@@ -58,7 +58,7 @@ export function homeSchema(faqs: { q: string; a: string }[]) {
         url: site.url,
         name: site.name,
         alternateName: [site.shortName, "Ambe Packers & Movers"],
-        description: "Packers and movers in Delhi, Gurugram and Greater Noida with 11 branches.",
+        description: "Packers and movers in Delhi, Gurugram, Greater Noida and Hisar with 16 branches.",
         publisher: { "@id": ORG_ID },
         inLanguage: "en-IN",
       },
@@ -68,7 +68,7 @@ export function homeSchema(faqs: { q: string; a: string }[]) {
         name: site.name,
         url: site.url,
         alternateName: site.shortName,
-        description: `${site.name} is a GST-registered packers and movers company with ${branches.length} branches in Delhi, Gurugram and Greater Noida, offering household shifting, office relocation, car and bike transport, packing and storage across India.`,
+        description: `${site.name} is a GST-registered packers and movers company with ${branches.length} branches in Delhi, Gurugram, Greater Noida and Hisar, offering household shifting, office relocation, car and bike transport, packing and storage across India.`,
         logo: LOGO,
         image: IMAGE,
         email: site.email,
@@ -99,7 +99,7 @@ export function homeSchema(faqs: { q: string; a: string }[]) {
           postalCode: site.headOffice.postalCode,
           addressCountry: "IN",
         },
-        areaServed: ["Delhi", "Gurugram", "Greater Noida", "Noida", "Ghaziabad", "Faridabad", "India"].map((n) => ({
+        areaServed: ["Delhi", "Gurugram", "Greater Noida", "Noida", "Ghaziabad", "Faridabad", "Hisar", "India"].map((n) => ({
           "@type": "Place",
           name: n,
         })),

@@ -65,6 +65,15 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
     inline: { src: `${L}/shahpur-jat-lane.webp`, width: 1600, height: 739, alt: "A narrow lane in Mahal Wala Mohalla, Shahpur Jat", credit: commons("Mahal_Wala_Mohalla,_Shahpur_Jat.jpg", "KhubsuratInsaan", "CC BY-SA 4.0") },
   },
 
+  "packers-and-movers-dwarka-sector-9": {
+    hero: { src: `${L}/dwarka-sector-8-aerial.webp`, width: 1600, height: 1200, alt: "Aerial view of Dwarka Sector 8 metro station and the surrounding housing societies in Dwarka", credit: commons("Dwarka_Sector_8_metro_station_from_the_air_July_2023.jpg", "Nick-D", "CC BY-SA 4.0") },
+    inline: { src: `${L}/dwarka-sector-8-metro.webp`, width: 1600, height: 900, alt: "Dwarka Sector 8 metro station with cycle-rickshaws parked outside", credit: commons("Dwarka_Sec.-8_metro_station.jpg", "Ashish itct", "CC BY-SA 4.0") },
+  },
+  "packers-and-movers-dwarka-sector-11": {
+    hero: { src: `${L}/dwarka-sector-11-metro.webp`, width: 1600, height: 1200, alt: "Dwarka Sector 11 metro station with a DTC bus on the road outside", credit: commons("Dwarka_Sector_11_Metro_Station.jpg", "ArmouredCyborg", "CC BY-SA 4.0") },
+    inline: { src: `${L}/dwarka-sector-12-metro.webp`, width: 1600, height: 1200, alt: "Dwarka Sector 12 metro station with e-rickshaws and pedestrians outside", credit: commons("Dwarka_Sector_12_Metro_Station.jpg", "ArmouredCyborg", "CC BY-SA 4.0") },
+  },
+
   /* ---------- Gurugram branches ---------- */
   "packers-and-movers-sector-55-gurugram": {
     hero: { src: `${L}/gurgaon-tower-light-trails.webp`, width: 1600, height: 1067, alt: "Office tower and traffic light trails on a Gurgaon arterial road at night", credit: unsplash("Alok Sharma", "_aloksharma", "e27tbyMyCJU") },
@@ -95,10 +104,25 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
     inline: { src: `${L}/gurgaon-apartment-towers.webp`, width: 900, height: 1600, alt: "Apartment towers in a Gurgaon housing society", credit: unsplash("Hitesh Kapoor", "hiteshkapoor", "xkqhfDwHqsc") },
   },
 
+  "packers-and-movers-sector-47-gurugram": {
+    hero: { src: `${L}/gurgaon-sector-47-view.webp`, width: 1600, height: 1200, alt: "Homes and tree-lined streets of Sector 47, Gurgaon, seen from a high-rise", credit: commons("Sector-47,_Gurgaon.jpg", "Slyronit", "CC BY-SA 4.0") },
+    inline: { src: `${L}/gurgaon-sector-47-panorama-dusk.webp`, width: 1600, height: 754, alt: "Panorama of Sector 47, Gurgaon, at dusk from Uniworld Gardens 2", credit: commons("Panorama_of_Sector-47,_Gurgaon,_From_Uniworld_Gardens_2_at_dusk.jpg", "Slyronit", "CC BY-SA 4.0") },
+  },
+  "packers-and-movers-sector-91-gurugram": {
+    hero: { src: `${L}/gurgaon-new-pataudi-road-towers.webp`, width: 1600, height: 1200, alt: "New residential towers beside New Pataudi Road in Gurgaon", credit: commons("New_Pataudi_Road.jpg", "Baba Ovian", "CC BY-SA 3.0") },
+    inline: { src: `${L}/gurgaon-apartments-cloudy-sky.webp`, width: 1600, height: 1015, alt: "Apartment towers in Gurugram under a cloudy sky", credit: unsplash("Ishaan Sen", "ishaanthephotoman", "vGV8U2CuA-8") },
+  },
+
   /* ---------- Greater Noida branch ---------- */
   "packers-and-movers-greater-noida": {
     hero: { src: `${L}/noida-new-towers-crane.webp`, width: 1202, height: 1600, alt: "New residential towers under construction with a crane in the Noida area", credit: unsplash("Prashant", "prashantbrahmbhatt", "jb_7u6dHmpo") },
     inline: { src: `${L}/noida-road-towers.webp`, width: 994, height: 1600, alt: "A wide road with high-rise housing in the Noida area", credit: unsplash("Bilal Ahmad", "bilalgraphyy", "_ua9kZBbjuw") },
+  },
+
+  /* ---------- Hisar branch ---------- */
+  "packers-and-movers-hisar": {
+    hero: { src: `${L}/hisar-firoz-shah-palace-gate.webp`, width: 1600, height: 1200, alt: "Gateway and stone walls of the Firoz Shah Palace complex in Hisar", credit: commons("Firoz_Shah_Palace_And_Tehkhana_01.jpg", "Madhaverma", "CC BY-SA 4.0") },
+    inline: { src: `${L}/hisar-gujri-mahal-view.webp`, width: 1280, height: 960, alt: "View over Hisar town from the stone-paved terrace of Gujri Mahal", credit: commons("Gujri_Mahal_5.jpg", "FlankerH1", "CC BY-SA 4.0") },
   },
 
   /* ---------- Delhi areas ---------- */
@@ -136,8 +160,9 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
   },
 };
 
-export const fallbackImages: Record<"Delhi" | "Gurugram" | "Greater Noida", LocImage> = {
+export const fallbackImages: Record<"Delhi" | "Gurugram" | "Greater Noida" | "Hisar", LocImage> = {
   Delhi: own("/images/delhi-india-gate.webp", "India Gate, New Delhi, at sunset"),
   Gurugram: own("/images/gurugram-skyline.webp", "Gurugram skyline with office towers and highways"),
   "Greater Noida": own("/images/hero-movers-loading.webp", "Movers loading packed cartons into a truck"),
+  Hisar: { src: `${L}/hisar-firoz-shah-palace-gate.webp`, width: 1600, height: 1200, alt: "Gateway and stone walls of the Firoz Shah Palace complex in Hisar", credit: commons("Firoz_Shah_Palace_And_Tehkhana_01.jpg", "Madhaverma", "CC BY-SA 4.0") },
 };

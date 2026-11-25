@@ -57,7 +57,7 @@ export function About() {
     "Trained packers, loaders and drivers",
     "Room-wise labelling and unpacking",
     "Own trucks and car carriers",
-    "11 branches across Delhi NCR",
+    "16 branches in Delhi NCR & Hisar",
   ];
   return (
     <section className="pb-10 md:pb-20" aria-labelledby="about-title">

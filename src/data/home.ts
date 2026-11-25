@@ -3,7 +3,7 @@
 export const faqs = [
   {
     q: "Which areas do Ambe Packers and Movers serve?",
-    a: "We have 11 branches across Delhi, Gurugram and Greater Noida, and we handle local, intercity and interstate moves to every major city in India. Our Delhi branches are in Dwarka Sector 7, Dwarka Sector 19 and Shahpur Jat. In Gurugram we are in Sectors 7, 55, 76, 84, 89A, 99A and 106, and in Greater Noida at Gaur City.",
+    a: "We have 16 branches across Delhi, Gurugram, Greater Noida and Hisar, and we handle local, intercity and interstate moves to every major city in India. Our Delhi branches are in Dwarka Sectors 7, 9, 11 and 19 and Shahpur Jat. In Gurugram we are in Sectors 7, 47, 55, 76, 84, 89A, 91, 99A and 106. In Greater Noida we are at Gaur City, and in Hisar on Sirsa Road.",
   },
   {
     q: "How much do packers and movers charge in Delhi NCR?",
@@ -64,7 +64,7 @@ export const whyChoose = [
   { icon: "receipt", title: "Transparent pricing", text: "A free survey and a written quote. The price we quote is the price you pay." },
   { icon: "shield", title: "Transit insurance", text: "Optional insurance for household goods, office assets and vehicles while they travel." },
   { icon: "truck", title: "Own fleet & carriers", text: "Well-maintained trucks of every size plus car carriers for vehicle transport." },
-  { icon: "map", title: "11 local branches", text: "Teams based in Delhi, Gurugram and Greater Noida reach you fast for surveys and moves." },
+  { icon: "map", title: "16 local branches", text: "Teams based in Delhi, Gurugram, Greater Noida and Hisar reach you fast for surveys and moves." },
   { icon: "clock", title: "On-time delivery", text: "Every move has a planned timeline, and a supervisor keeps it on schedule." },
   { icon: "headset", title: "24×7 support", text: "One coordinator stays your point of contact from the first call until the last box is unpacked." },
 ] as const;

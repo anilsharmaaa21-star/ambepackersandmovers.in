@@ -285,7 +285,7 @@ export const content: ServiceContent = {
       },
       {
         title: "Branches across Delhi NCR",
-        text: "With 11 branches in Delhi, Gurugram and Greater Noida, a crew is usually close to you, which helps with early starts and same-week bookings.",
+        text: "With 16 branches in Delhi, Gurugram, Greater Noida and Hisar, a crew is usually close to you, which helps with early starts and same-week bookings.",
       },
       {
         title: "Open 7 days a week",
@@ -297,7 +297,7 @@ export const content: ServiceContent = {
   areas: {
     heading: "Packing services across Delhi, Gurugram and Greater Noida",
     paragraph:
-      "Our packing and unpacking services in Delhi NCR run from 11 branches. In Delhi we cover Dwarka, Janakpuri, Shahpur Jat, South Delhi and West Delhi through our [packers and movers in Delhi](/packers-and-movers-delhi). In Gurugram, crews from Sector 55, 84, 89A, 106 and nearby branches handle packing for shifting across the city's societies and sectors via our [packers and movers in Gurgaon](/packers-and-movers-gurgaon). Our Gaur City branch serves Greater Noida West and Noida through our [packers and movers in Greater Noida](/packers-and-movers-greater-noida).",
+      "Our packing and unpacking services in Delhi NCR run from 15 branches. In Delhi we cover Dwarka, Janakpuri, Shahpur Jat, South Delhi and West Delhi through our [packers and movers in Delhi](/packers-and-movers-delhi). In Gurugram, crews from Sector 55, 84, 89A, 106 and nearby branches handle packing for shifting across the city's societies and sectors via our [packers and movers in Gurgaon](/packers-and-movers-gurgaon). Our Gaur City branch serves Greater Noida West and Noida through our [packers and movers in Greater Noida](/packers-and-movers-greater-noida).",
   },
 
   faqs: [

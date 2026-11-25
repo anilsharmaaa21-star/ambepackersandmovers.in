@@ -8,7 +8,7 @@ import { telHref, whatsappHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
 import { social } from "@/lib/social";
 
-const description = `Contact ${site.name} for a free moving quote. Call or WhatsApp ${site.phone.display}, email us or visit one of our 11 branches in Delhi NCR.`;
+const description = `Contact ${site.name} for a free moving quote. Call or WhatsApp ${site.phone.display}, email us or visit one of our 16 branches in Delhi NCR and Hisar.`;
 
 export const metadata: Metadata = {
   title: "Contact Us – Free Moving Quote",

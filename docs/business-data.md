@@ -41,7 +41,19 @@ Hours: "7 AM–11 PM" means 7 AM to 11 PM every day (checked on one listing's we
 | 10 | Sector 84 Gurugram | 84, Antriksh Heights Rd, Sector 84, Gurugram, Haryana 122012 | 87969 53888 (not shown on listing) | 5.0 (2) | 24 hours | Packaging company | 28.4033243, 76.9629306 | 0xae17059c347b27b1:0x8fc70868978909c9 |
 | 11 | Sector 19 Dwarka Delhi (head office) | Plot No.1, Sector 19B, Dwarka, Delhi, 110075 | 87969 53888 | 5.0 (12) | 24 hours | Packaging company | 28.5773305, 77.0416355 | 0xa80270eda871b653:0x6652f2ee2f139878 |
 
-Total across these 11: **~430 Google reviews, average about 4.85★**. This can go in the site's trust bar.
+### Branches added 2026-11-25 (client sent their Google share links)
+| # | Branch / page keyword | Full address (exact GMB format) | Phone | GMB rating | Hours | GMB category | Lat, Lng | GMB place ID (CID) |
+|---|---|---|---|---|---|---|---|---|
+| 12 | Sector 9 Dwarka Delhi | 5, Sector 9, Pocket 2, Dwarka Sector 9, Dwarka, New Delhi, Delhi, 110077 | **81998 56001** | no reviews | 24 hours | Packaging company | 28.5809509, 77.069812 | 0xa65afb620d96cfd1:0x6480f9bcff1b2e1c |
+| 13 | Sector 11 Dwarka Delhi | 35, Pocket 3, Sector 11 Dwarka, Dwarka, Delhi, 110075 | 87969 53888 | 5.0 (20) | closes 11 PM | Packaging company | 28.5861794, 77.0486548 | 0x2de4cd38aaac686f:0xb039e6de3c48e8a9 |
+| 14 | Sector 47 Gurugram | 209-a, Sector 47, Gurugram, Haryana 122018 | **99585 35265** | no reviews | 24 hours | Packaging company | 28.4280478, 77.0497787 | 0x8eafc9f2e5b02e5f:0x6679dfc4dfcecffe |
+| 15 | Sector 91 Gurugram | Block E, 632, Sector 91, Gurugram, Haryana 122505 | **99585 35265** | no reviews | 24 hours | Packaging company | 28.4012698, 76.9221887 | 0xa9d47dabc66d8303:0x21a70e93418016a2 |
+| 16 | Hisar | 60, Sirsa Rd, Housing Board Colony, Sector 14, Hisar, Haryana 125001 | **97280 08744** | 5.0 (3) | closes 11 PM | Packaging company | 29.1772119, 75.7127997 | 0x2d422b878cb498bf:0x7e6d5616c83c982e |
+
+The Sector 11 Dwarka listing (previously "extra, unconfirmed") is now confirmed by the client. Hours for #13 and #16 show "closes 11 PM"; the site assumes 7 AM–11 PM like the other listings (confirm opening time). Sector 9, 47 and 91 have no website link on GMB yet: point each to its branch page.
+
+
+Total across all 16: **~433 Google reviews, average about 4.86★**. This can go in the site's trust bar.
 
 Open a listing with: `https://www.google.com/maps/place/data=!4m2!3m1!1s<CID>`
 
@@ -51,7 +63,7 @@ Open a listing with: `https://www.google.com/maps/place/data=!4m2!3m1!1s<CID>`
 - Categories vary (Packaging company / Transportation service / Logistics service). The primary category should be **"Moving company"** or **"Packers and movers"** on every listing.
 - Once the new site is live, each listing's website link should point to **its own branch page** (e.g. `/packers-and-movers-sector-55-gurugram`) rather than the home page.
 
-### Extra listing found (not in the PDF): confirm with client
+### Extra listing found (not in the PDF): CONFIRMED 2026-11-25, now branch #13 above
 | Address | Phone | Rating | Hours | Website | CID |
 |---|---|---|---|---|---|
 | 35, Pocket 3, Sector 11 Dwarka, Dwarka, Delhi, 110075 | 87969 53888 | 5.0 (20) | 7 AM–11 PM | ambepackersandmovers.in | 0x2de4cd38aaac686f:0xb039e6de3c48e8a9 |
