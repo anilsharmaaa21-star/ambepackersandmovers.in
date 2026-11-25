@@ -272,8 +272,8 @@ export const content: ServiceContent = {
         text: "Offices in Dwarka, Shahpur Jat, seven Gurugram sectors and Gaur City in Greater Noida keep our crews close to your address.",
       },
       {
-        title: "4.8 rating from 430+ Google reviews",
-        text: "Customers across our branches rate us 4.8 on average, and you can read their reviews on each branch's Google listing.",
+        title: "5 rating from 430+ Google reviews",
+        text: "Customers across our branches rate us 5 on average, and you can read their reviews on each branch's Google listing.",
       },
       {
         title: "Written quote, no hidden charges",

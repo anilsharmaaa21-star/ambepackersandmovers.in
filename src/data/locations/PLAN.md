@@ -40,7 +40,7 @@ After drafting, apply the humanizer skill to all prose. Invoke the `humanizer` s
 ## Facts you may state about the business (and ONLY these)
 - **Company:** Ambe Packers and Movers, GST registered (GSTIN 07FIVPS9395J1ZT).
 - **Branches:** 16 (5 in Delhi, 9 in Gurugram, 1 in Greater Noida, 1 in Hisar), listed below. Do not write branch addresses into your copy; the template shows the branch card.
-- **Reviews:** 430+ Google reviews, 4.8 average across branches.
+- **Reviews:** 430+ Google reviews, 5 average across branches.
 - **Head office:** 478, Sector 27 Dwarka, Bijwasan, New Delhi 110077 (mobile +91 81998 56001). It has no GMB listing or page of its own.
 - **Contact and hours:** head office mobile +91 81998 56001 and bookings +91 87969 53888, open 7 days 7 AM–11 PM, phone support 24×7.
 - **Services:**

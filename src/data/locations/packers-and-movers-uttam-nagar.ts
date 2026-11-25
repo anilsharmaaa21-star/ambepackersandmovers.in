@@ -29,7 +29,7 @@ export const content: LocationContent = {
     paragraphs: [
       "Most quotes from packers and movers in Uttam Nagar come down to one question: can the truck reach your gate? In the inner lanes of Mohan Garden, Om Vihar or Hastsal it often can't, so the plan changes to a smaller vehicle or a short hand-carry from the main road. Our surveyor checks this first, at your home or on a video call, and the written quotation includes it, with no hidden charges.",
       "As a guide, moving a 1 BHK within Delhi NCR costs ₹4,000 – ₹8,500, a 2 BHK ₹6,000 – ₹12,000 and a 3 BHK ₹8,000 – ₹16,000, plus GST. A top floor with no lift, or a long carry to the truck, moves a home toward the upper end of its range.",
-      "There is no Ambe office in Uttam Nagar itself. Moves here are handled by our team from the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7), one of our 16 branches. The crew packs, loads, transports, unloads and reassembles furniture, with transit insurance as an option. Ambe Packers and Movers is GST registered and averages 4.8 across 430+ Google reviews.",
+      "There is no Ambe office in Uttam Nagar itself. Moves here are handled by our team from the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7), one of our 16 branches. The crew packs, loads, transports, unloads and reassembles furniture, with transit insurance as an option. Ambe Packers and Movers is GST registered and averages 5 across 430+ Google reviews.",
     ],
   },
 

@@ -28,7 +28,7 @@ export const content: LocationContent = {
     paragraphs: [
       "If you are comparing packers and movers in Patel Nagar, you probably have two questions: can the crew handle the stairs of a narrow builder floor, and what will the move cost? We answer both on a free survey at your door or over a video call. After that you get a written quotation, with GST shown as its own line.",
       "Moves within Delhi NCR usually finish in a day. As a guide, a 1 BHK costs ₹4,000 – ₹8,500 and a 2 BHK costs ₹6,000 – ₹12,000, with GST extra. The floor you live on, whether there is a lift and how far the truck has to stand from your gate all push the figure up or down, which is why we price after seeing the home.",
-      "We don't have an office in Patel Nagar itself. Moves here are planned and crewed by our team at the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7). Ambe Packers and Movers is GST registered, has 430+ Google reviews with a 4.8 average across branches, and answers the phone 24×7 on +91 87969 53888.",
+      "We don't have an office in Patel Nagar itself. Moves here are planned and crewed by our team at the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7). Ambe Packers and Movers is GST registered, has 430+ Google reviews with a 5 average across branches, and answers the phone 24×7 on +91 87969 53888.",
     ],
   },
 
@@ -191,7 +191,7 @@ export const content: LocationContent = {
     },
     {
       q: "What should I check before hiring movers and packers in Patel Nagar?",
-      a: "Ask for a written quote, a GST bill and clear terms on insurance and damage. Read recent Google reviews, and make sure the company sees your home before fixing a price. Ambe Packers and Movers is GST registered and has 430+ Google reviews averaging 4.8 across branches.",
+      a: "Ask for a written quote, a GST bill and clear terms on insurance and damage. Read recent Google reviews, and make sure the company sees your home before fixing a price. Ambe Packers and Movers is GST registered and has 430+ Google reviews averaging 5 across branches.",
     },
   ],
 

@@ -277,8 +277,8 @@ export const content: ServiceContent = {
         text: "Monthly, pickup and delivery charges are shown separately in a written quotation after a free survey. GST registered billing.",
       },
       {
-        title: "Rated 4.8 by our customers",
-        text: "Over 410 Google reviews with a 4.8 average across our branches.",
+        title: "Rated 5 by our customers",
+        text: "Over 410 Google reviews with a 5 average across our branches.",
       },
       {
         title: "Available when you need us",

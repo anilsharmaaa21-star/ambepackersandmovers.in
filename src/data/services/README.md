@@ -6,7 +6,7 @@ Each service page is one file: `src/data/services/<slug>.ts`, exporting `const c
 Source of truth: `src/data/site.ts` and `docs/business-data.md`.
 - Name: Ambe Packers and Movers. GST registered (GSTIN 07FIVPS9395J1ZT).
 - 11 branches: Delhi (Dwarka Sector 19 head office, Dwarka Sector 7, Shahpur Jat), Gurugram (Sectors 7/Babupur, 55, 76, 84, 89A, 99A, 106), Greater Noida (Gaur City, Sector 4).
-- 410+ Google reviews, 4.8 average across branches.
+- 410+ Google reviews, 5 average across branches.
 - Phone +91 87969 53888 / +91 81998 56001, WhatsApp +91 87969 53888, ambepackersandmoversgora@gmail.com. Open 7 days, 7 AM–11 PM; phone support 24×7.
 - Claims carried over from the old site (use sparingly): ISO 9001:2015 certified, IBA approved.
 - Services: household shifting, office relocation, car transport, bike transport, packing & unpacking, storage & warehousing; plus loading/unloading, furniture dismantling & reassembly, transit insurance (optional), local + intercity + interstate moves.

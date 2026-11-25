@@ -168,7 +168,7 @@ export function StatsBand() {
             </a>
           </div>
           <div>
-            <p className="font-display text-4xl leading-none font-semibold text-navy-900 sm:text-5xl"><CountUp to={reviewStats.avg} decimals={1} /></p>
+            <p className="font-display text-4xl leading-none font-semibold text-navy-900 sm:text-5xl"><CountUp to={reviewStats.avg} decimals={0} /></p>
             <Stars value={5} className="mt-2 size-4" />
             <p className="mt-2 text-[0.85rem] text-muted">
               Average rating from {reviewStats.count}+ customers on Google, across all our branches

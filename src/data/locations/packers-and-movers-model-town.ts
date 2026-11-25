@@ -29,7 +29,7 @@ export const content: LocationContent = {
     paragraphs: [
       "Our packers and movers in Model Town usually charge ₹8,000 – ₹16,000 to move a 3 BHK within Delhi NCR, ₹6,000 – ₹12,000 for a 2 BHK and ₹4,000 – ₹8,500 for a 1 BHK, with GST extra. A builder floor with a lift that takes the bigger pieces usually lands nearer the lower end of its range. A large kothi with several rooms of heavy furniture is priced after the survey, since the volume differs so much from one house to the next.",
       "We don't have an office in Model Town. The colony is served by our Delhi team, with bookings handled through the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7). The crew comes from the other side of the city, so we agree the start time with you in advance.",
-      "Every quote comes in writing with no hidden charges. It covers packing, loading, transport, unloading and reassembly, and transit insurance can be added. You can [book a free survey](/contact) at home or by video call. We're GST registered (GSTIN 07FIVPS9395J1ZT) and average 4.8 across 430+ Google reviews.",
+      "Every quote comes in writing with no hidden charges. It covers packing, loading, transport, unloading and reassembly, and transit insurance can be added. You can [book a free survey](/contact) at home or by video call. We're GST registered (GSTIN 07FIVPS9395J1ZT) and average 5 across 430+ Google reviews.",
     ],
   },
 

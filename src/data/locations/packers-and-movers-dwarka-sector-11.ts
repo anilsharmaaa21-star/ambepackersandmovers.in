@@ -28,7 +28,7 @@ export const content: LocationContent = {
     paragraphs: [
       "Ambe's packers and movers in Dwarka Sector 11 are based in the sector itself, so a home survey anywhere in Sectors 11 to 15 is a short trip for us. We also cover Kakrola, Matiala and the Najafgarh Road stretch around Dwarka Mor, for household moves, shop and clinic shifts, vehicles, packing and storage, local or intercity.",
       "Moving a 2 BHK within Delhi NCR usually costs ₹6,000 – ₹12,000. A 1 BHK runs ₹4,000 – ₹8,500 and a 3 BHK ₹8,000 – ₹16,000, with GST on top. A family in Sector 13 sending a 2 BHK to Hisar or Jaipur, both under 500 km, would usually pay ₹14,000 – ₹30,000. The figure in your written quotation is what you pay.",
-      "We are GST registered, with 16 branches across Delhi, Gurugram, Greater Noida and Hisar and more than 430 Google reviews averaging 4.8. This office is open 7 AM to 11 PM, seven days a week, and the phone line runs 24×7. [Book a free survey](/contact) at your flat or over a video call.",
+      "We are GST registered, with 16 branches across Delhi, Gurugram, Greater Noida and Hisar and more than 430 Google reviews averaging 5. This office is open 7 AM to 11 PM, seven days a week, and the phone line runs 24×7. [Book a free survey](/contact) at your flat or over a video call.",
     ],
   },
 

@@ -283,8 +283,8 @@ export const content: ServiceContent = {
         text: "Pickup is handled from our offices in Delhi, Gurugram and Greater Noida, so your car is collected by a team that knows your area.",
       },
       {
-        title: "4.8 rating from 430+ Google reviews",
-        text: "Customers across our branches rate us 4.8 on average on Google, and you can read their reviews before you book.",
+        title: "5 rating from 430+ Google reviews",
+        text: "Customers across our branches rate us 5 on average on Google, and you can read their reviews before you book.",
       },
       {
         title: "Written quote, no hidden charges",

@@ -280,8 +280,8 @@ export const content: ServiceContent = {
         text: "Our crew carries 3, 5 and 7-ply cartons, foam, bubble wrap, corrugated rolls and stretch film, so nothing is wrapped in whatever happens to be at hand.",
       },
       {
-        title: "Rated 4.8 by our customers",
-        text: "Across our branches we have more than 410 Google reviews with an average rating of 4.8.",
+        title: "Rated 5 by our customers",
+        text: "Across our branches we have more than 410 Google reviews with an average rating of 5.",
       },
       {
         title: "Branches across Delhi NCR",

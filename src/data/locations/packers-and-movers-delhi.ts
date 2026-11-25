@@ -29,7 +29,7 @@ export const content: LocationContent = {
       "We are GST-registered packers and movers in Delhi, with three branches inside the city and eight more in Gurugram and Greater Noida. We handle house shifting, office relocation, car and bike transport, packing and storage, locally or to any city in India.",
       "House shifting in Delhi is mostly about access. Goods vehicles face time limits on many roads, most DDA blocks have no lift, builder floors have narrow stairs, and parking outside the gate is often a fight. We check all of this at the survey, so the quote matches your building and your street.",
       "For local shifting in Delhi NCR, a 1 BHK usually costs ₹4,000 to ₹8,500, a 2 BHK ₹6,000 to ₹12,000 and a 3 BHK ₹8,000 to ₹16,000, plus GST. A 2 BHK going up to 500 km, say to Jaipur or Chandigarh, costs ₹14,000 to ₹30,000. [Book a free survey](/contact) at home or by video and you get the price in writing.",
-      "Customers have left more than 410 Google reviews across our branches, averaging 4.8, and we are open 7 days a week from 7 AM to 11 PM.",
+      "Customers have left more than 410 Google reviews across our branches, averaging 5, and we are open 7 days a week from 7 AM to 11 PM.",
     ],
   },
 

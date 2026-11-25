@@ -28,7 +28,7 @@ export const content: LocationContent = {
       "If you need packers and movers in Dwarka Sector 19, our branch is in Sector 19B, a short drive from the head office in Sector 27, Bijwasan, and our crews cover Sectors 17 to 29, Bijwasan, Kapashera and the roads towards IGI Airport. We handle house shifting, office moves, car and bike transport, packing and storage, locally or to any city.",
       "House shifting in Dwarka Sector 19 usually means a flat in a cooperative group housing (CGHS) society, with lifts, a guarded gate and a managing committee that sets the moving rules. We check those rules with your society office before the date is fixed.",
       "A 2 BHK moving within Delhi NCR, say from Sector 22 to a Gurugram society, usually costs ₹6,000 to ₹12,000 plus GST, and a 3 BHK ₹8,000 to ₹16,000. A 2 BHK going 1,000 km or more costs ₹25,000 to ₹50,000. Each figure is confirmed in writing after a [free survey at home or by video](/contact).",
-      "We are GST registered. Our branches have more than 410 Google reviews between them, averaging 4.8, and phone support runs 24×7.",
+      "We are GST registered. Our branches have more than 410 Google reviews between them, averaging 5, and phone support runs 24×7.",
     ],
   },
 

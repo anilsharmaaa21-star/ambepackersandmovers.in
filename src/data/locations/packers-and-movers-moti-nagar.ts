@@ -192,7 +192,7 @@ export const content: LocationContent = {
     },
     {
       q: "Why choose Ambe over other Moti Nagar packers and movers?",
-      a: "We survey before quoting, give a written price with no hidden charges and issue a GST bill. Ambe Packers and Movers has 430+ Google reviews with a 4.8 average across branches. Transit insurance is optional and can be added to any intercity move.",
+      a: "We survey before quoting, give a written price with no hidden charges and issue a GST bill. Ambe Packers and Movers has 430+ Google reviews with a 5 average across branches. Transit insurance is optional and can be added to any intercity move.",
     },
   ],
 

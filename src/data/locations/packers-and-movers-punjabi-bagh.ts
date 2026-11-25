@@ -28,7 +28,7 @@ export const content: LocationContent = {
     paragraphs: [
       "If you are looking for packers and movers in Punjabi Bagh, the size of the house is usually the first thing to plan around. Kothis here commonly stand on plots of 280–550 square yards, some much larger, and one home can hold decades of furniture spread over several floors. That decides how big the crew is and how long the day runs.",
       "We start with a free survey, at the house or over a video call, and go through every room, including the basement, the terrace store and staff quarters. The written quotation follows from that list. As a guide, a 3 BHK within Delhi NCR costs ₹8,000 – ₹16,000 plus GST. A full kothi is priced on the survey, because volumes vary too much for a fixed rate.",
-      "We have no office in Punjabi Bagh. Moves here are handled by our team at the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7). Ambe Packers and Movers is GST registered, has 430+ Google reviews with a 4.8 average across branches, and answers the phone 24×7 on +91 87969 53888.",
+      "We have no office in Punjabi Bagh. Moves here are handled by our team at the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7). Ambe Packers and Movers is GST registered, has 430+ Google reviews with a 5 average across branches, and answers the phone 24×7 on +91 87969 53888.",
     ],
   },
 

@@ -335,8 +335,8 @@ export const content: ServiceContent = {
         text: "You get an itemised quotation after a free survey, in person or on video call, and pay what was agreed.",
       },
       {
-        title: "Rated 4.8 on Google",
-        text: "More than 410 Google reviews across our branches, with an average rating of 4.8.",
+        title: "Rated 5 on Google",
+        text: "More than 410 Google reviews across our branches, with an average rating of 5.",
       },
       {
         title: "Bike and home in one booking",

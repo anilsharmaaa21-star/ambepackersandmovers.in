@@ -29,7 +29,7 @@ export const content: LocationContent = {
       "Our packers and movers in Dwarka Sector 7 work from the branch in the Dada Dev Colony area, covering old Dwarka and the colonies along Palam Dabri Marg. We do house shifting, shop and office moves, car and bike transport, packing and storage, locally or to other cities.",
       "Sectors 1 to 16 have DDA flats, older CGHS societies and some builder floors, and many blocks are walk-ups or have small lifts. In Palam, Dabri, Sagarpur and Mahavir Enclave a full truck often cannot enter the lane, so we plan a small tempo for the last stretch.",
       "Within Delhi NCR, a 1 BHK costs ₹4,000 to ₹8,500 and a 2 BHK ₹6,000 to ₹12,000, plus GST, with extra labour for a tempo shuttle or a fourth-floor walk-up. For 1,000 km or more, Kolkata for example, a 1 BHK costs ₹18,000 to ₹32,000.",
-      "We are GST registered, open 7 days from 7 AM to 11 PM, and have more than 410 Google reviews across our branches, averaging 4.8. [Book a free survey](/contact) at home or by video.",
+      "We are GST registered, open 7 days from 7 AM to 11 PM, and have more than 410 Google reviews across our branches, averaging 5. [Book a free survey](/contact) at home or by video.",
     ],
   },
 

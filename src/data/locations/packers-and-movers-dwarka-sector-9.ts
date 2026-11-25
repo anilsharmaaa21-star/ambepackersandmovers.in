@@ -29,7 +29,7 @@ export const content: LocationContent = {
       "Our packers and movers in Dwarka Sector 9 work from a branch inside the sector, pin code 110077, and cover Sectors 8, 9 and 10 along with Bagdola village. Moves can be as short as Sector 9 to Sector 10 or run to another state.",
       "Sector 9 is mostly DDA flats laid out in pockets, while next door in Sector 10 you find CGHS group housing with parks between the blocks. Builder floors on residential plots make up much of Sector 8, and Bagdola is an older village with tight lanes. Each needs its own crew size and vehicle.",
       "Inside Delhi NCR, budget ₹4,000–₹8,500 when moving a 1 BHK and ₹6,000–₹12,000 when moving a 2 BHK, GST extra. Sending a 3 BHK to Hyderabad or anywhere past 1,000 km costs ₹35,000–₹70,000. [Book the free survey](/contact) in person or on video; every charge is itemised.",
-      "We are registered for GST and have 430+ Google reviews over our 16 branches, at 4.8 on average. This Sector 9 listing is new on Google and has no reviews yet.",
+      "We are registered for GST and have 430+ Google reviews over our 16 branches, at 5 on average. This Sector 9 listing is new on Google and has no reviews yet.",
     ],
   },
 

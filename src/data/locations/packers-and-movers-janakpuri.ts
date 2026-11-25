@@ -28,7 +28,7 @@ export const content: LocationContent = {
     heading: "Hiring packers and movers in Janakpuri",
     paragraphs: [
       "Our packers and movers in Janakpuri usually charge ₹4,000 – ₹8,500 to move a 1 BHK within Delhi NCR, ₹6,000 – ₹12,000 for a 2 BHK and ₹8,000 – ₹16,000 for a 3 BHK, with GST extra. Where your home lands in that range depends on the floor, how much furniture you have and how close the truck can park. Every job starts with a free survey, in person or on a video call, and you get a written quotation with no hidden charges.",
-      "Janakpuri has no Ambe office of its own. Moves here are handled by our team from the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7), one of the 16 branches we run. The crew packs, loads, unloads and reassembles your furniture, and transit insurance is available if you want it. We are GST registered (GSTIN 07FIVPS9395J1ZT) and average 4.8 stars across 430+ Google reviews.",
+      "Janakpuri has no Ambe office of its own. Moves here are handled by our team from the [Dwarka Sector 7 branch](/packers-and-movers-dwarka-sector-7), one of the 16 branches we run. The crew packs, loads, unloads and reassembles your furniture, and transit insurance is available if you want it. We are GST registered (GSTIN 07FIVPS9395J1ZT) and average 5 stars across 430+ Google reviews.",
       "Jobs range from a short hop between blocks, say a C-4 DDA flat to a B-1 builder floor, to moves into Dwarka, Gurugram or a Noida high-rise (for those, see our [packers and movers in Greater Noida West](/packers-and-movers-greater-noida)). Long hauls to Jaipur, Chandigarh, Mumbai or Bengaluru are door to door.",
     ],
   },

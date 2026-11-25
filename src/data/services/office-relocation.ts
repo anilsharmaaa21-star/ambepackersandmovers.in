@@ -276,7 +276,7 @@ export const content: ServiceContent = {
       },
       {
         title: "Rated by our customers",
-        text: "430+ Google reviews with a 4.8 average rating across our branches.",
+        text: "430+ Google reviews with a 5 average rating across our branches.",
       },
       {
         title: "Written, itemised quotes",

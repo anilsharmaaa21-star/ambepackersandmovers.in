@@ -173,7 +173,7 @@ export const content: LocationContent = {
     },
     {
       q: "Is your branch really in Sector 47?",
-      a: "Yes. The branch is in Sector 47 on the Sohna Road side, and its address and Google listing are on this page. The listing is new and has no reviews yet. Across all our branches we have 430+ Google reviews averaging 4.8.",
+      a: "Yes. The branch is in Sector 47 on the Sohna Road side, and its address and Google listing are on this page. The listing is new and has no reviews yet. Across all our branches we have 430+ Google reviews averaging 5.",
     },
     {
       q: "Can you move us out of a Nirvana Country or Malibu Town floor without a lift?",
