@@ -36,9 +36,9 @@ export const metadata: Metadata = {
   category: "Moving and relocation services",
   creator: site.name,
   publisher: site.name,
-  // Search Console / Bing Webmaster verification: set these env vars on the host when the codes are issued.
+  // Search Console / Bing Webmaster verification. The Google code is public by design; an env var can override it.
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "fNmG5Of5agzlA2luyz8k6c_78B4AC0vs9e0H3nNNJrU",
     other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
   },
 };
