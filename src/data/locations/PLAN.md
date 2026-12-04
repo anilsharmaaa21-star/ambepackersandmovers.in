@@ -81,7 +81,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
   - `/packers-and-movers-dwarka-sector-11`
   - `/packers-and-movers-shahpur-jat`
   - `/packers-and-movers-sector-55-gurugram`
-  - `/packers-and-movers-sector-7-gurugram`
+  - `/packers-and-movers-sector-109-gurugram`
   - `/packers-and-movers-sector-89a-gurugram`
   - `/packers-and-movers-sector-106-gurugram`
   - `/packers-and-movers-sector-76-gurugram`
@@ -141,9 +141,9 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 - **Focus:** Sectors 53, 54, 56, 57 and 43, Golf Course Road, Golf Course Extension Road, Sushant Lok, DLF Phase 5, the Huda Market area, Rapid Metro.
 - **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-76-gurugram`, `/packers-and-movers-shahpur-jat`, `/packers-and-movers-chhatarpur`
 
-**`packers-and-movers-sector-7-gurugram`** (branch, Gurugram)
-- **Keyword:** "packers and movers in Sector 7 Gurgaon"
-- **Focus:** old Gurgaon: Sectors 4, 5, 7, 9 and 10, Babupur, Basai Road, Railway Road, Sadar Bazaar, builder floors and HUDA plots.
+**`packers-and-movers-sector-109-gurugram`** (branch, Gurugram; was `packers-and-movers-sector-7-gurugram` until 2026-12-04, which now 301-redirects here. The GMB branch at D7, Babupur Village is beside Sector 109, not in old Gurgaon's Sector 7)
+- **Keyword:** "packers and movers in Sector 109 Gurgaon"
+- **Focus:** north end of the Dwarka Expressway: Sectors 107–113, Babupur, New Palam Vihar, ATS Kocoon, Conscient One, Sobha City / Sobha International City, the Bijwasan border. Do not cover Sectors 102–106 (the Sector 106 page owns them).
 - **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-106-gurugram`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-dwarka-sector-19`
 
 **`packers-and-movers-sector-89a-gurugram`** (branch, Gurugram)
@@ -163,8 +163,8 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 
 **`packers-and-movers-sector-106-gurugram`** (branch, Gurugram)
 - **Keyword:** "packers and movers in Sector 106 Gurgaon"
-- **Focus:** Dwarka Expressway Sectors 102–110, Panwala Khusropur, Daulatabad, Bajghera, the Delhi border side, new societies.
-- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-sector-7-gurugram`, `/packers-and-movers-dwarka-sector-19`
+- **Focus:** Dwarka Expressway Sectors 102–106, Panwala Khusropur, Daulatabad, Bajghera, the Delhi border side, new societies.
+- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-sector-109-gurugram`, `/packers-and-movers-dwarka-sector-19`
 
 **`packers-and-movers-sector-99a-gurugram`** (branch, Gurugram)
 - **Keyword:** "packers and movers in Sector 99A Gurgaon"
@@ -189,7 +189,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 **`packers-and-movers-sector-47-gurugram`** (branch, Gurugram; added 2026-11-25)
 - **Keyword:** "packers and movers in Sector 47 Gurgaon"
 - **Focus:** the Sohna Road stretch from Subhash Chowk to Vatika Chowk, Sectors 38, 39, 46, 47, 48, 49, 50 and 51, Malibu Town, Nirvana Country, South City 2, Mayfield Garden, HUDA plots, builder floors and the older group-housing societies there. Do not cover Golf Course Road / Sector 55 or SPR / Sectors 70–79 (other pages own them).
-- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-55-gurugram`, `/packers-and-movers-sector-76-gurugram`, `/packers-and-movers-sector-7-gurugram`
+- **Related:** `/packers-and-movers-gurgaon`, `/packers-and-movers-sector-55-gurugram`, `/packers-and-movers-sector-76-gurugram`, `/packers-and-movers-sector-109-gurugram`
 
 **`packers-and-movers-sector-91-gurugram`** (branch, Gurugram; added 2026-11-25)
 - **Keyword:** "packers and movers in Sector 91 Gurgaon"
@@ -199,7 +199,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 **`packers-and-movers-hisar`** (branch, Hisar; added 2026-11-25)
 - **Keyword:** "packers and movers in Hisar"
 - **Focus:** Hisar city: HUDA urban estate sectors (Sector 14 and Sirsa Road, Sectors 13, 15, 16–17, Urban Estate I and II), Model Town, Housing Board Colony, the cantonment, CCS HAU and GJU campuses (staff and student moves), Hisar to Delhi NCR moves on NH-9, plus nearby towns (Hansi, Barwala, Fatehabad, Sirsa, Bhiwani, Jind). Hisar is ~165 km from Delhi, so intercity routes matter more here than on NCR pages; the nearby chart lists Haryana towns instead of NCR places.
-- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-7-gurugram`
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-109-gurugram`
 
 ### Area pages (no GMB of their own; the template shows a "nearest branch" link card only)
 **`packers-and-movers-janakpuri`** (area, Delhi; nearest branch dwarka-sector-7)

@@ -156,8 +156,8 @@ export const branches: Branch[] = [
     cid: "0x390d230196671431:0x189eb4cb090af5cf",
   },
   {
-    slug: "packers-and-movers-sector-7-gurugram",
-    name: "Sector 7 (Babupur)",
+    slug: "packers-and-movers-sector-109-gurugram",
+    name: "Sector 109 (Babupur)",
     region: "Gurugram",
     address: "D7, Babupur Village, Gurugram, Haryana 122006",
     street: "D7, Babupur Village",

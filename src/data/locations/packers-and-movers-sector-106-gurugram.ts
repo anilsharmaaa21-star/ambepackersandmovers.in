@@ -23,7 +23,7 @@ export const content: LocationContent = {
 
   /* ---------- Copy ---------- */
   heroLead:
-    "Our Sector 106 branch is in Panwala Khusropur, just off the Dwarka Expressway. We move flats in the new towers of Sectors 102–110, homes in Daulatabad and Bajghera, and families crossing into Delhi. A free survey and a written quote come first.",
+    "Our Sector 106 branch is in Panwala Khusropur, just off the Dwarka Expressway. We move flats in the new towers of Sectors 102–106, homes in Daulatabad and Bajghera, and families crossing into Delhi. A free survey and a written quote come first.",
 
   intro: {
     heading: "Packers and movers in Sector 106 Gurgaon: what a move here costs",
@@ -38,7 +38,7 @@ export const content: LocationContent = {
     heading: "Moving at the Delhi end of the Dwarka Expressway",
     paragraphs: [
       "Sector 106 is near the Delhi end of the Dwarka Expressway, close to the Bijwasan border. Yashobhoomi Dwarka Sector 25 is the nearest metro station and IGI Airport is under 20 km away. A move to Dwarka, Palam or South Delhi crosses a state line, so Delhi's no-entry hours for goods vehicles and the border charges on commercial trucks both go into the plan.",
-      "Housing around here comes in two kinds. Gated high-rises like Godrej Meridien and Paras Dews in Sector 106, Sobha City in Sector 108 and ATS Kocoon in Sector 109 have service lifts, basement parking and a maintenance office that signs off on moves. The older villages of Daulatabad, Panwala Khusropur and Bajghera have builder floors and independent houses on lanes too tight for a full-size truck. Before we quote, our movers and packers in Sector 106 Gurgaon check:",
+      "Housing around here comes in two kinds. Gated high-rises like Godrej Meridien and Paras Dews in Sector 106 and Emaar Gurgaon Greens in Sector 102 have service lifts, basement parking and a maintenance office that signs off on moves. The older villages of Daulatabad, Panwala Khusropur and Bajghera have builder floors and independent houses on lanes too tight for a full-size truck. Before we quote, our movers and packers in Sector 106 Gurgaon check:",
     ],
     bullets: [
       "whether your society needs a move-in or move-out request, and how many days ahead",
@@ -89,15 +89,13 @@ export const content: LocationContent = {
   localities: {
     heading: "Sectors, villages and societies we cover around Sector 106",
     intro:
-      "The Sector 106 team covers the expressway from Sector 102 up to the Delhi border. Homes further south toward Pataudi Road are closer to our [Sector 89A team](/packers-and-movers-sector-89a-gurugram).",
+      "The Sector 106 team covers the expressway from Sector 102 to Sector 106. Homes further south toward Pataudi Road are closer to our [Sector 89A team](/packers-and-movers-sector-89a-gurugram).",
     items: [
       "Sector 102",
       "Sector 103",
       "Sector 104",
+      "Sector 105",
       "Sector 106",
-      "Sector 108",
-      "Sector 109",
-      "Sector 110",
       "Panwala Khusropur",
       "Daulatabad",
       "Bajghera",
@@ -105,9 +103,6 @@ export const content: LocationContent = {
       "Paras Dews (Sector 106)",
       "Emaar Gurgaon Greens (Sector 102)",
       "Satya The Hermitage (Sector 103)",
-      "Sobha City (Sector 108)",
-      "ATS Kocoon (Sector 109)",
-      "Conscient One (Sector 109)",
     ],
   },
 
@@ -146,7 +141,7 @@ export const content: LocationContent = {
     items: [
       {
         title: "Get the society's permission early",
-        text: "Most gated societies in Sectors 102–110 want a move-in or move-out request a few days ahead, with ID and sometimes a no-dues slip. Ask your maintenance office what they need a week before, so the guard does not hold the truck at the gate.",
+        text: "Most gated societies in Sectors 102–106 want a move-in or move-out request a few days ahead, with ID and sometimes a no-dues slip. Ask your maintenance office what they need a week before, so the guard does not hold the truck at the gate.",
       },
       {
         title: "Plan Delhi entry around no-entry hours",
@@ -201,7 +196,7 @@ export const content: LocationContent = {
   related: [
     { href: "/packers-and-movers-gurgaon", anchor: "packers and movers in Gurgaon" },
     { href: "/packers-and-movers-sector-99a-gurugram", anchor: "packers and movers in Sector 99A Gurgaon" },
-    { href: "/packers-and-movers-sector-7-gurugram", anchor: "packers and movers in Sector 7 Gurgaon" },
+    { href: "/packers-and-movers-sector-109-gurugram", anchor: "packers and movers in Sector 109 Gurgaon" },
     { href: "/packers-and-movers-dwarka-sector-19", anchor: "packers and movers in Dwarka Sector 19" },
   ],
 };

@@ -79,8 +79,8 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
     hero: { src: `${L}/gurgaon-tower-light-trails.webp`, width: 1600, height: 1067, alt: "Office tower and traffic light trails on a Gurgaon arterial road at night", credit: unsplash("Alok Sharma", "_aloksharma", "e27tbyMyCJU") },
     inline: { src: `${L}/gurgaon-golf-course-road-metro.webp`, width: 1200, height: 1600, alt: "Elevated Rapid Metro track above a busy Gurgaon road lined with towers", credit: unsplash("Abhishek Tanwar", "tanwar47", "EOVYEZXXUJs") },
   },
-  "packers-and-movers-sector-7-gurugram": {
-    hero: { src: `${L}/gurgaon-cyber-city-skyline.webp`, width: 1280, height: 960, alt: "Gurgaon skyline with low-rise homes in front of office towers", credit: commons("Gurgaon_skyline.jpg", "Dealtroadd", "CC BY-SA 3.0") },
+  "packers-and-movers-sector-109-gurugram": {
+    hero: { src: `${L}/dwarka-expressway.webp`, width: 1600, height: 1200, alt: "The Dwarka Expressway in Gurugram, the main road past Sector 109 and Babupur", credit: commons("Dwarka_Expressway.jpg", "Baba Ovian", "CC BY-SA 3.0") },
     inline: { src: "/images/services/household-unloading-truck.webp", width: 1600, height: 1065, alt: "Mover unloading furniture from the back of a moving truck", credit: unsplash("Egor Ivlev", "ger46", "rEqEQK_DFJE") },
   },
   "packers-and-movers-sector-89a-gurugram": {

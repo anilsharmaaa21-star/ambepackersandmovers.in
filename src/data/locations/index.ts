@@ -16,9 +16,9 @@ import { content as motiNagar } from "./packers-and-movers-moti-nagar";
 import { content as patelNagar } from "./packers-and-movers-patel-nagar";
 import { content as punjabiBagh } from "./packers-and-movers-punjabi-bagh";
 import { content as sector106Gurugram } from "./packers-and-movers-sector-106-gurugram";
+import { content as sector109Gurugram } from "./packers-and-movers-sector-109-gurugram";
 import { content as sector47Gurugram } from "./packers-and-movers-sector-47-gurugram";
 import { content as sector55Gurugram } from "./packers-and-movers-sector-55-gurugram";
-import { content as sector7Gurugram } from "./packers-and-movers-sector-7-gurugram";
 import { content as sector76Gurugram } from "./packers-and-movers-sector-76-gurugram";
 import { content as sector84Gurugram } from "./packers-and-movers-sector-84-gurugram";
 import { content as sector89aGurugram } from "./packers-and-movers-sector-89a-gurugram";
@@ -28,5 +28,5 @@ import { content as shahpurJat } from "./packers-and-movers-shahpur-jat";
 import { content as uttamNagar } from "./packers-and-movers-uttam-nagar";
 
 export const locationContents: Record<string, LocationContent> = Object.fromEntries(
-  [chhatarpur, delhi, dwarkaSector11, dwarkaSector19, dwarkaSector7, dwarkaSector9, greaterNoida, gurgaon, hisar, janakpuri, lajpatNagar, modelTown, motiNagar, patelNagar, punjabiBagh, sector106Gurugram, sector47Gurugram, sector55Gurugram, sector7Gurugram, sector76Gurugram, sector84Gurugram, sector89aGurugram, sector91Gurugram, sector99aGurugram, shahpurJat, uttamNagar].map((c) => [c.slug, c]),
+  [chhatarpur, delhi, dwarkaSector11, dwarkaSector19, dwarkaSector7, dwarkaSector9, greaterNoida, gurgaon, hisar, janakpuri, lajpatNagar, modelTown, motiNagar, patelNagar, punjabiBagh, sector106Gurugram, sector109Gurugram, sector47Gurugram, sector55Gurugram, sector76Gurugram, sector84Gurugram, sector89aGurugram, sector91Gurugram, sector99aGurugram, shahpurJat, uttamNagar].map((c) => [c.slug, c]),
 );

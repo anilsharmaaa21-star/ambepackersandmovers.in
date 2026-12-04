@@ -86,7 +86,7 @@ export const content: LocationContent = {
   localities: {
     heading: "Old Dwarka sectors and colonies we cover",
     intro:
-      "Our Dwarka Sector 7 packers and movers cover the first sixteen sectors and the colonies along Palam Dabri Marg. For Gurugram's sector of the same number, see [packers and movers in Sector 7 Gurgaon](/packers-and-movers-sector-7-gurugram).",
+      "Our Dwarka Sector 7 packers and movers cover the first sixteen sectors and the colonies along Palam Dabri Marg. Across the border on the Dwarka Expressway, our [packers and movers in Sector 109 Gurgaon](/packers-and-movers-sector-109-gurugram) work from Babupur.",
     items: [
       "Sectors 1, 2 and 3",
       "Sectors 4 and 5",

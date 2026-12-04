@@ -86,7 +86,7 @@ export const content: LocationContent = {
   localities: {
     heading: "Where our packers and movers in Sector 84 Gurgaon work",
     intro:
-      "Our movers and packers in Sector 84 cover Sectors 82 to 86 and the NH-48 stretch from Kherki Daula towards Manesar. Moves in old Gurgaon go through our [Sector 7 branch](/packers-and-movers-sector-7-gurugram).",
+      "Our movers and packers in Sector 84 cover Sectors 82 to 86 and the NH-48 stretch from Kherki Daula towards Manesar. Moves to the Delhi end of the Dwarka Expressway go through our [Sector 109 branch](/packers-and-movers-sector-109-gurugram).",
     items: [
       "Sector 84",
       "Sector 82",

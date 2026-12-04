@@ -40,7 +40,7 @@ export const content: LocationContent = {
       "Sector 55 mixes CGHS group housing, such as Pragati, Siddhi Vinayak and Sagavi Apartments, with plotted houses and builder floors around the Huda Market. Across Golf Course Road, Sector 54 has DLF Phase 5 towers like Park Place and The Belaire, along with the Suncity township. Sector 57 and the Golf Course Extension Road side have newer high-rises.",
       "CGHS societies are run by their own management committees, which set shifting hours and decide whether to take a deposit. The DLF Phase 5 towers usually want a booked service lift, a gate pass listing the truck number and crew, and a fixed daytime window. Builder floors bring a different problem: narrow stairs with sharp turns, so big wardrobes come apart upstairs and some sofas leave by rope from a balcony.",
       "Traffic is the daily headache. The road past the Sector 55-56 Rapid Metro station fills with autos and cabs at rush hour, and Sector 54 Chowk backs up along Golf Course Road. We try to load before 9 AM or after the morning peak, and we send the driver a map pin because house numbers in the plotted blocks are hard to follow.",
-      "If your new home is in old Gurgaon, the lanes there call for a different plan, which our [packers and movers in Sector 7 Gurgaon](/packers-and-movers-sector-7-gurugram) page explains.",
+      "If your new home is in one of the new towers at the Delhi end of the Dwarka Expressway, the society rules there are explained on our [packers and movers in Sector 109 Gurgaon](/packers-and-movers-sector-109-gurugram) page.",
     ],
   },
 

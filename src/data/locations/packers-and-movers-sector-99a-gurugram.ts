@@ -30,7 +30,7 @@ export const content: LocationContent = {
     paragraphs: [
       "If you are looking for packers and movers in Sector 99A Gurgaon, our branch in Gopalpur is a short drive from most towers between Sector 95 and Sector 101. We pack, load, move and unload, then put beds and wardrobes back together at the other end. A free survey, at home or on a video call, comes before any quote.",
       "Many homes here are 1 and 2 BHK flats in affordable housing societies, so moves tend to be smaller than in other parts of Gurugram. Within Delhi NCR, a 1 BHK usually costs ₹4,000 – ₹8,500 and a 2 BHK ₹6,000 – ₹12,000, with GST extra. A 3 BHK runs ₹8,000 – ₹16,000. If you only have a bed, a fridge and some cartons, say so at the survey and we will size the truck and crew to match.",
-      "Leases here, as in most of Gurgaon, start and end around month-end, so those dates fill first. Besides local jobs, we move families from Sector 99A to [old Gurgaon around Sector 7](/packers-and-movers-sector-7-gurugram), to Delhi, and to other cities along NH-48.",
+      "Leases here, as in most of Gurgaon, start and end around month-end, so those dates fill first. Besides local jobs, we move families from Sector 99A to [the towers around Sector 109](/packers-and-movers-sector-109-gurugram), to Delhi, and to other cities along NH-48.",
     ],
   },
 

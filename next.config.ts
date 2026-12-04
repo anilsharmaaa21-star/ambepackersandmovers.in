@@ -15,6 +15,8 @@ const legacyRedirects: [string, string][] = [
   ["/storage-service.html", "/services/storage-warehousing"],
   ["/packers-and-movers-delhi.html", "/packers-and-movers-delhi"],
   ["/packers-and-movers-gurgaon.html", "/packers-and-movers-gurgaon"],
+  // The Babupur branch page was titled Sector 7 Gurugram until 2026-12-04; the branch is beside Sector 109.
+  ["/packers-and-movers-sector-7-gurugram", "/packers-and-movers-sector-109-gurugram"],
   // WordPress leftovers
   ["/sample-page.html", "/"],
   ["/hello-world", "/"],

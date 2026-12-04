@@ -205,6 +205,6 @@ export const content: LocationContent = {
     { href: "/packers-and-movers-gurgaon", anchor: "packers and movers in Gurgaon" },
     { href: "/packers-and-movers-sector-55-gurugram", anchor: "packers and movers in Sector 55 Gurgaon" },
     { href: "/packers-and-movers-sector-76-gurugram", anchor: "packers and movers in Sector 76 Gurgaon" },
-    { href: "/packers-and-movers-sector-7-gurugram", anchor: "packers and movers in Sector 7 Gurgaon" },
+    { href: "/packers-and-movers-sector-109-gurugram", anchor: "packers and movers in Sector 109 Gurgaon" },
   ],
 };
