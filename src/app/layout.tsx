@@ -36,10 +36,10 @@ export const metadata: Metadata = {
   category: "Moving and relocation services",
   creator: site.name,
   publisher: site.name,
-  // Search Console / Bing Webmaster verification. The Google code is public by design; an env var can override it.
+  // Search Console / Bing Webmaster verification. The codes are public by design; env vars can override them.
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || "fNmG5Of5agzlA2luyz8k6c_78B4AC0vs9e0H3nNNJrU",
-    other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } : undefined,
+    other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || "46D4E9DC8EA0C0C459510FB6814B9C20" },
   },
 };
 
