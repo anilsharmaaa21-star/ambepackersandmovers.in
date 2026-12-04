@@ -3,9 +3,10 @@
  * Routes, sitemap, llms.txt, lastmod and the 404 proxy all read from this list.
  */
 import { post as grapTruckRules } from "./house-shifting-delhi-grap-truck-rules";
+import { post as modelTownCharges } from "./packers-and-movers-charges-model-town-delhi";
 import type { BlogBlock, BlogPost } from "./types";
 
-export const posts: BlogPost[] = [grapTruckRules].sort((a, b) => b.published.localeCompare(a.published));
+export const posts: BlogPost[] = [grapTruckRules, modelTownCharges].sort((a, b) => b.published.localeCompare(a.published));
 
 export const postBySlug: Record<string, BlogPost> = Object.fromEntries(posts.map((p) => [p.slug, p]));
 
