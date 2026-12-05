@@ -14,18 +14,18 @@ export const content: LocationContent = {
     "packers and movers in Dwarka",
     "car transport from Dwarka Sector 19",
   ],
-  metaTitle: "Packers and Movers in Dwarka Sector 19 | Sectors 17 to 29",
+  metaTitle: "Packers and Movers in Dwarka Sector 19 | Sectors 17 to 25",
   metaDescription:
-    "Packers and movers in Dwarka Sector 19, close to our Bijwasan head office. CGHS flat moves in Sectors 17 to 29 and Kapashera. Free survey: +91 87969 53888.",
-  h1: "Packers and movers in Dwarka Sector 19, for Sectors 17 to 29",
+    "Packers and movers in Dwarka Sector 19, close to our Bijwasan head office. CGHS flat moves in Sectors 17 to 25 and Kapashera. Free survey: +91 87969 53888.",
+  h1: "Packers and movers in Dwarka Sector 19, for Sectors 17 to 25",
 
   heroLead:
-    "Our branch is in Sector 19B, Dwarka, and the head office is close by in Sector 27, Bijwasan. From here we move CGHS flats in Sectors 17 to 29, houses in Bijwasan and Kapashera, and families heading down the Dwarka Expressway, after a free survey and a written quote.",
+    "Our branch is in Sector 19B, Dwarka, and the head office is close by in Sector 27, Bijwasan. From here we move CGHS flats in Sectors 17 to 25, rented homes in Kapashera, and families heading down the Dwarka Expressway, after a free survey and a written quote.",
 
   intro: {
     heading: "Packers and movers in Dwarka Sector 19 for southern Dwarka",
     paragraphs: [
-      "If you need packers and movers in Dwarka Sector 19, our branch is in Sector 19B, a short drive from the head office in Sector 27, Bijwasan, and our crews cover Sectors 17 to 29, Bijwasan, Kapashera and the roads towards IGI Airport. We handle house shifting, office moves, car and bike transport, packing and storage, locally or to any city.",
+      "If you need packers and movers in Dwarka Sector 19, our branch is in Sector 19B, a short drive from the head office in Sector 27, Bijwasan, and our crews cover Sectors 17 to 25, Kapashera and the roads towards IGI Airport. We handle house shifting, office moves, car and bike transport, packing and storage, locally or to any city.",
       "House shifting in Dwarka Sector 19 usually means a flat in a cooperative group housing (CGHS) society, with lifts, a guarded gate and a managing committee that sets the moving rules. We check those rules with your society office before the date is fixed.",
       "A 2 BHK moving within Delhi NCR, say from Sector 22 to a Gurugram society, usually costs ₹6,000 to ₹12,000 plus GST, and a 3 BHK ₹8,000 to ₹16,000. A 2 BHK going 1,000 km or more costs ₹25,000 to ₹50,000. Each figure is confirmed in writing after a [free survey at home or by video](/contact).",
       "We are GST registered. Our branches have more than 410 Google reviews between them, averaging 5, and phone support runs 24×7.",
@@ -38,7 +38,7 @@ export const content: LocationContent = {
       "CGHS societies in Sectors 18 to 23 usually want a written request, the truck number, the crew's names, a gate pass and a lift slot, often 48 hours ahead. Some ask departing tenants for a no-dues slip on maintenance before the guard lets the truck out.",
       "Some towers have basements only about 2.1 to 2.4 metres high, too low for a full-size truck, so goods go from the gate to the lift by trolley, which is slower in the evening when residents' cars fill the internal roads.",
       "The Delhi section of the Dwarka Expressway opened in August 2025, running from Shiv Murti near the airport past Sector 21 to the Haryana border, with access to Yashobhoomi in Sector 25. Gurugram's new societies along it are now a short run; see [packers and movers in Gurgaon](/packers-and-movers-gurgaon) for how move-ins work there.",
-      "Bijwasan has farmhouses and large independent houses with heavy furniture and long carries, so we send more hands. Kapashera, about a mile from the Gurugram border, is a dense urban village of rented rooms on narrow lanes, where a small tempo shuttles goods to the main road.",
+      "Houses and farmhouses in Sectors 26 to 29 and Bijwasan are handled from the head office; see [packers and movers in Dwarka Sector 27](/packers-and-movers-dwarka-sector-27). Kapashera, about a mile from the Gurugram border, is a dense urban village of rented rooms on narrow lanes, where a small tempo shuttles goods to the main road.",
     ],
     bullets: [
       "Dwarka Sector 21 is the end of the Blue Line and the interchange for the Airport Express, which continues to Yashobhoomi Dwarka Sector 25.",
@@ -99,9 +99,7 @@ export const content: LocationContent = {
       "Pochanpur",
       "Sector 24",
       "Sector 25 and Yashobhoomi",
-      "Sector 26 and Bharthal",
-      "Sector 29",
-      "Bijwasan",
+      "Dhulsiras",
       "Kapashera",
       "Shahabad Mohammadpur",
     ],
@@ -176,8 +174,8 @@ export const content: LocationContent = {
       a: "Yes. Since the Delhi section of the expressway opened in 2025, the new Gurugram sectors are a short drive away, and the move is priced as a local Delhi NCR shift. Book the move-in slot with the new society early, as new towers often limit lift time.",
     },
     {
-      q: "Do you cover Bijwasan, Kapashera and the area near the airport?",
-      a: "Yes. We move farmhouses in Bijwasan, rented rooms and flats in Kapashera, and homes along the roads towards Mahipalpur and the airport. Kapashera's lanes need a small tempo shuttle and farmhouses need a bigger crew and vehicle, and both are priced at the survey.",
+      q: "Do you cover Kapashera and the area near the airport?",
+      a: "Yes. We move rented rooms and flats in Kapashera and homes along the roads towards Mahipalpur and the airport. Kapashera's lanes need a small tempo shuttle, which is priced at the survey. Bijwasan and its farmhouses are handled by our head office team in Sector 27.",
     },
     {
       q: "I am moving abroad from Dwarka. Can you store my furniture?",
@@ -196,6 +194,7 @@ export const content: LocationContent = {
   related: [
     { href: "/packers-and-movers-delhi", anchor: "packers and movers in Delhi" },
     { href: "/packers-and-movers-dwarka-sector-7", anchor: "packers and movers in Dwarka Sector 7" },
+    { href: "/packers-and-movers-dwarka-sector-27", anchor: "packers and movers in Dwarka Sector 27" },
     { href: "/packers-and-movers-sector-106-gurugram", anchor: "packers and movers in Sector 106 Gurgaon" },
     { href: "/packers-and-movers-sector-99a-gurugram", anchor: "packers and movers in Sector 99A Gurgaon" },
     { href: "/packers-and-movers-uttam-nagar", anchor: "packers and movers in Uttam Nagar" },

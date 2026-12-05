@@ -8,7 +8,7 @@ import { costFactors, extraServices, serviceDetails, servicesFaqs, values } from
 import { faqs as homeFaqs, steps, whyChoose } from "@/data/home";
 import { locationContents } from "@/data/locations";
 import { serviceContents } from "@/data/services";
-import { areas, branches, cityHubs, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
+import { areas, branches, cityHubs, headOfficePage, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
 import { bandFor, localBand, range } from "@/lib/pricing";
 import { absUrl, lastmodFor, seoRoutes, type SeoRoute } from "@/lib/seo-routes";
 
@@ -67,9 +67,13 @@ ${by("hub")}
 
 ${branches.map(branchLine).join("\n")}
 
+## Head office area page
+
+- [Packers and movers in Dwarka Sector 27, Bijwasan (head office)](${absUrl(`/${headOfficePage.slug}`)}): ${site.headOffice.full}. Phone ${site.phone.display}.
+
 ## Delhi areas served (no office in these areas; served by the nearest branch)
 
-${by("area")}
+${routes.filter((r) => r.group === "area" && r.path !== `/${headOfficePage.slug}`).map(linkLine).join("\n")}
 
 ## Moving guides (blog)
 

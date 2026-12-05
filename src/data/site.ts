@@ -312,6 +312,9 @@ export const branches: Branch[] = [
   },
 ];
 
+/** Location page for the head office's own sector (an "area" page: the head office has no GMB listing). */
+export const headOfficePage = { slug: "packers-and-movers-dwarka-sector-27", name: "Dwarka Sector 27 (Head Office)" } as const;
+
 /** Google Maps search link for the head office (it has no GMB listing of its own). */
 export const headOfficeMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.headOffice.full)}`;
 

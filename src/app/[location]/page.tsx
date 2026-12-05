@@ -13,7 +13,7 @@ import { GoogleG, Stars, WhatsAppIcon } from "@/components/ui/primitives";
 import { locationContents } from "@/data/locations";
 import { fallbackImages, locationImages, type LocImage } from "@/data/locations/images";
 import type { LocationContent } from "@/data/locations/types";
-import { areas, branches, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
+import { areas, branches, headOfficeMapsUrl, headOfficePage, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 import { bandFor, localBand, range } from "@/lib/pricing";
 import { branchSchema, faqSchema, JsonLd, pageSchema } from "@/lib/schema";
@@ -158,6 +158,36 @@ function NearestBranch({ b, place }: { b: Branch; place: string }) {
   );
 }
 
+/** Head office details – only on the page for the head office's own sector (it has no GMB listing). */
+function HeadOfficeCard() {
+  return (
+    <section aria-labelledby="head-office" data-reveal className="card mt-8 overflow-hidden md:mt-10">
+      <div className="grid md:grid-cols-[1fr_1.1fr]">
+        <div className="p-5 sm:p-7">
+          <p className="flex items-center gap-2 text-sm font-medium text-muted"><MapPin className="size-4 text-brand-600" aria-hidden /> Head office</p>
+          <h2 id="head-office" className="mt-2 text-lg leading-tight font-bold sm:text-2xl">{site.name}, Head Office</h2>
+          <ul className="mt-4 space-y-2.5 text-[0.88rem] md:mt-5 md:space-y-3 md:text-[0.95rem]">
+            <li className="flex gap-3"><MapPin className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden /><span>{site.headOffice.full}</span></li>
+            <li className="flex gap-3"><Phone className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden /><a href={telHref(site.phone.tel)} className="font-semibold text-navy-900 hover:text-brand-600">{site.phone.display}</a></li>
+            <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden /><span>{site.hours} · phone support 24×7</span></li>
+          </ul>
+          <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:mt-6">
+            <a href={headOfficeMapsUrl} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm"><Navigation className="size-4" aria-hidden /> Directions</a>
+            <a href={telHref(site.phone.tel)} className="btn btn-primary btn-sm"><Phone className="size-4" aria-hidden /> Call head office</a>
+          </div>
+        </div>
+        <iframe
+          title={`Google Map: ${site.name}, Head Office`}
+          src={`https://www.google.com/maps?q=${encodeURIComponent(site.headOffice.full)}&z=15&output=embed`}
+          className="h-56 w-full border-0 md:h-full md:min-h-[300px]"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+    </section>
+  );
+}
+
 function BranchGrid({ city }: { city: LocationContent["city"] }) {
   const list = branches.filter((b) => b.region === city);
   return (
@@ -200,6 +230,7 @@ async function LocationBody({ params }: { params: Promise<{ location: string }> 
 
   const path = `/${location}`;
   const branch = c.kind === "branch" ? branches.find((b) => b.slug === location) : undefined;
+  const isHeadOffice = location === headOfficePage.slug;
   const nearest = c.kind === "area" ? branches.find((b) => b.slug === NEAREST[location]) : undefined;
   const imgs = locationImages[location];
   const hero = imgs?.hero ?? fallbackImages[c.city];
@@ -212,7 +243,9 @@ async function LocationBody({ params }: { params: Promise<{ location: string }> 
       : { k: "Google rating", v: `${reviewStats.avg} ★ (${reviewStats.count}+ reviews)` },
     branch
       ? { k: "Branch hours", v: HOURS[branch.hours] }
-      : nearest
+      : isHeadOffice
+        ? { k: "Head office", v: "Sector 27, Bijwasan" }
+        : nearest
         ? { k: "Handled by branch", v: nearest.name }
         : { k: "Branches here", v: String(branches.filter((b) => b.region === c.city).length) },
     { k: "Local 2 BHK move", v: range(localBand.bhk2) },
@@ -263,6 +296,7 @@ async function LocationBody({ params }: { params: Promise<{ location: string }> 
           </section>
 
           {branch && <GmbCard b={branch} />}
+          {isHeadOffice && <HeadOfficeCard />}
           {nearest && <NearestBranch b={nearest} place={c.place} />}
 
           {/* Local knowledge */}

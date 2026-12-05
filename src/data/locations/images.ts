@@ -65,6 +65,10 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
     inline: { src: `${L}/shahpur-jat-lane.webp`, width: 1600, height: 739, alt: "A narrow lane in Mahal Wala Mohalla, Shahpur Jat", credit: commons("Mahal_Wala_Mohalla,_Shahpur_Jat.jpg", "KhubsuratInsaan", "CC BY-SA 4.0") },
   },
 
+  "packers-and-movers-dwarka-sector-27": {
+    hero: { src: `${L}/dwarka-aerial-najafgarh-drain.webp`, width: 1600, height: 1067, alt: "Aerial view of south-west Delhi around Dwarka, Bijwasan and the Najafgarh drain", credit: commons("Delhi_aerial_photo_08-2016_img1.jpg", "Sumita Roy Dutta", "CC BY-SA 4.0") },
+    inline: { src: "/images/services/household-unloading-truck.webp", width: 1600, height: 1065, alt: "Mover unloading furniture from the back of a moving truck", credit: unsplash("Egor Ivlev", "ger46", "rEqEQK_DFJE") },
+  },
   "packers-and-movers-dwarka-sector-9": {
     hero: { src: `${L}/dwarka-sector-8-aerial.webp`, width: 1600, height: 1200, alt: "Aerial view of Dwarka Sector 8 metro station and the surrounding housing societies in Dwarka", credit: commons("Dwarka_Sector_8_metro_station_from_the_air_July_2023.jpg", "Nick-D", "CC BY-SA 4.0") },
     inline: { src: `${L}/dwarka-sector-8-metro.webp`, width: 1600, height: 900, alt: "Dwarka Sector 8 metro station with cycle-rickshaws parked outside", credit: commons("Dwarka_Sec.-8_metro_station.jpg", "Ashish itct", "CC BY-SA 4.0") },

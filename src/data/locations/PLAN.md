@@ -1,6 +1,6 @@
 # Location pages: plan and writer rules
 
-26 pages, one file each: `src/data/locations/<slug>.ts` exporting `const content: LocationContent` (see `types.ts`).
+27 pages, one file each: `src/data/locations/<slug>.ts` exporting `const content: LocationContent` (see `types.ts`).
 Location pages are the most important pages on the site. Every page must read as if written by someone who knows that neighbourhood, and must be clearly different from every other location page.
 
 ## Length and keywords
@@ -41,7 +41,7 @@ After drafting, apply the humanizer skill to all prose. Invoke the `humanizer` s
 - **Company:** Ambe Packers and Movers, GST registered (GSTIN 07FIVPS9395J1ZT).
 - **Branches:** 16 (5 in Delhi, 9 in Gurugram, 1 in Greater Noida, 1 in Hisar), listed below. Do not write branch addresses into your copy; the template shows the branch card.
 - **Reviews:** 430+ Google reviews, 5 average across branches.
-- **Head office:** 478, Sector 27 Dwarka, Bijwasan, New Delhi 110077 (mobile +91 81998 56001). It has no GMB listing or page of its own.
+- **Head office:** 478, Sector 27 Dwarka, Bijwasan, New Delhi 110077 (mobile +91 81998 56001). It has no GMB listing; its sector has an area page, `packers-and-movers-dwarka-sector-27`, which shows a head office card instead of a GMB card.
 - **Contact and hours:** head office mobile +91 81998 56001 and bookings +91 87969 53888, open 7 days 7 AM–11 PM, phone support 24×7.
 - **Services:**
   - household shifting, office relocation, car transport, bike transport, packing & unpacking, storage;
@@ -123,8 +123,8 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 ### Branch pages (each has its own Google Business Profile; the template shows that GMB card and map)
 **`packers-and-movers-dwarka-sector-19`** (branch, Delhi; the head office is nearby at 478, Sector 27 Dwarka, Bijwasan)
 - **Keyword:** "packers and movers in Dwarka Sector 19"
-- **Focus:** Dwarka Sectors 17–29, Sector 19B, Bijwasan, Kapashera, Delhi side of the Dwarka Expressway, near IGI Airport, CGHS society apartments.
-- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-dwarka-sector-7`, `/packers-and-movers-sector-106-gurugram`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-uttam-nagar`
+- **Focus:** Dwarka Sectors 17–25, Sector 19B, Dhulsiras, Kapashera, Delhi side of the Dwarka Expressway, near IGI Airport, CGHS society apartments. Sectors 26–29 and Bijwasan belong to the Sector 27 page (since 2026-12-05).
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-dwarka-sector-7`, `/packers-and-movers-dwarka-sector-27`, `/packers-and-movers-sector-106-gurugram`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-uttam-nagar`
 
 **`packers-and-movers-dwarka-sector-7`** (branch, Delhi)
 - **Keyword:** "packers and movers in Dwarka Sector 7"
@@ -202,6 +202,11 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 - **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-109-gurugram`
 
 ### Area pages (no GMB of their own; the template shows a "nearest branch" link card only)
+**`packers-and-movers-dwarka-sector-27`** (area, Delhi; head office page, added 2026-12-05; the template shows a head office card and map instead of a nearest-branch card; fields ~2,000 words at the client's request)
+- **Keyword:** "packers and movers in Dwarka Sector 27" (also "packers and movers in Bijwasan")
+- **Focus:** Dwarka Sectors 26, 27, 28 and 29, Bharthal, Bamnoli, Bijwasan village, Bijwasan Road farmhouses and Pushpanjali Farms, Bijwasan railway station, UER-II, independent houses, builder floors and farmhouse moves. Do not cover Sectors 17–25, Dhulsiras or Kapashera (the Sector 19 page owns them).
+- **Related:** `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-dwarka-sector-9`, `/packers-and-movers-sector-109-gurugram`, `/packers-and-movers-sector-99a-gurugram`, `/packers-and-movers-uttam-nagar`
+
 **`packers-and-movers-janakpuri`** (area, Delhi; nearest branch dwarka-sector-7)
 - **Keyword:** "packers and movers in Janakpuri"
 - **Focus:** A, B and C blocks, District Centre, Janakpuri East and West metro, DDA flats, Vikaspuri edge.
