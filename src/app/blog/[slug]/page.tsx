@@ -68,6 +68,8 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
   const toc = p.blocks.flatMap((b) => (b.type === "h2" ? [{ id: b.id, label: b.text }] : []));
   const c = p.hero.credit;
 
+  const isGrap = slug === "house-shifting-delhi-grap-truck-rules";
+
   const articleLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -86,7 +88,9 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
     mainEntityOfPage: { "@id": `${url}#webpage` },
     isPartOf: { "@type": "Blog", "@id": `${site.url}/blog#blog`, name: `${site.name} blog`, url: absUrl("/blog") },
     citation: p.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url, publisher: s.publisher })),
-    about: [{ "@type": "Thing", name: "Graded Response Action Plan (GRAP)" }, { "@type": "Thing", name: "House shifting in Delhi NCR" }],
+    about: isGrap
+      ? [{ "@type": "Thing", name: "Graded Response Action Plan (GRAP)" }, { "@type": "Thing", name: "House shifting in Delhi NCR" }]
+      : [{ "@type": "Thing", name: p.primaryKeyword }, { "@type": "Thing", name: "House shifting in Delhi NCR" }],
   };
 
   return (
@@ -162,7 +166,9 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
           <section aria-labelledby="sources" className="mt-12 md:mt-14">
             <h2 id="sources" className="t-h2-sm scroll-mt-28">Sources and method</h2>
             <p className="mt-4 text-[0.9rem] md:text-[0.96rem]">
-              The AQI counts and hourly figures in this guide are our own analysis of modelled data, described under each table. Rules are taken from the orders and reports below; we checked them on {longDate(updated)}. GRAP orders change at short notice, so confirm the stage in force before your moving day.
+              {isGrap
+                ? `The AQI counts and hourly figures in this guide are our own analysis of modelled data, described under each table. Rules are taken from the orders and reports below; we checked them on ${longDate(updated)}. GRAP orders change at short notice, so confirm the stage in force before your moving day.`
+                : `Indicative price ranges match our published Delhi NCR moving rates, and the official portals and references below were checked on ${longDate(updated)}. Final charges are confirmed in writing after a free pre-move survey.`}
             </p>
             <ol className="mt-4 space-y-2 text-[0.84rem] text-muted md:text-[0.9rem]">
               {p.sources.map((s, i) => (
@@ -201,8 +207,12 @@ async function PostBody({ params }: { params: Promise<{ slug: string }> }) {
       </div>
 
       <CtaBand
-        title={<>Moving this winter? <span className="accent">We plan around GRAP.</span></>}
-        text={mdToText("Tell us your route and date. We arrange a free survey, pick a vehicle that is allowed on your route and send a written quotation with no hidden charges.")}
+        title={isGrap ? <>Moving this winter? <span className="accent">We plan around GRAP.</span></> : <>Planning a move in <span className="accent">Delhi NCR?</span></>}
+        text={mdToText(
+          isGrap
+            ? "Tell us your route and date. We arrange a free survey, pick a vehicle that is allowed on your route and send a written quotation with no hidden charges."
+            : "Tell us your move size, floor access and destination. We arrange a free survey and send a written quotation with no hidden charges.",
+        )}
       />
     </>
   );

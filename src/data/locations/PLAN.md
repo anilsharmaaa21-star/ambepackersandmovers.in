@@ -100,7 +100,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
   - `/packers-and-movers-chhatarpur`
   - `/packers-and-movers-model-town`
   - `/packers-and-movers-punjabi-bagh`
-- **Other:** `/contact`
+- **Other:** `/contact`, `/blog/hire-packers-and-movers-delhi-room-1bhk-2bhk-cost`
 
 **Link rules for md fields:** 3–5 in-body links, at most one per paragraph, no URL repeated. The services blurbs and the `related` list are linked by the template, so don't repeat those in the body. `related` must contain exactly the slugs given for your page below, with keyword anchors such as "packers and movers in Uttam Nagar".
 
