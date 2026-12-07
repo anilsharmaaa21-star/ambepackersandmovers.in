@@ -128,6 +128,10 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
     hero: { src: `${L}/hisar-firoz-shah-palace-gate.webp`, width: 1600, height: 1200, alt: "Gateway and stone walls of the Firoz Shah Palace complex in Hisar", credit: commons("Firoz_Shah_Palace_And_Tehkhana_01.jpg", "Madhaverma", "CC BY-SA 4.0") },
     inline: { src: `${L}/hisar-gujri-mahal-view.webp`, width: 1280, height: 960, alt: "View over Hisar town from the stone-paved terrace of Gujri Mahal", credit: commons("Gujri_Mahal_5.jpg", "FlankerH1", "CC BY-SA 4.0") },
   },
+  "packers-and-movers-sirsa": {
+    hero: { src: `${L}/sirsa-welcome-road.webp`, width: 800, height: 600, alt: "Welcome to Sirsa overhead sign on the highway entering Sirsa, Haryana", credit: commons("Welcome_to_Sirsa_sign_over_road.jpg", "RoyalJatt.Com", "CC BY-SA 3.0") },
+    inline: own("/images/hero-truck-rural-road.webp", "Moving truck on a Haryana highway heading for household shifting"),
+  },
 
   /* ---------- Delhi areas ---------- */
   "packers-and-movers-janakpuri": {
@@ -164,9 +168,10 @@ export const locationImages: Record<string, { hero: LocImage; inline?: LocImage 
   },
 };
 
-export const fallbackImages: Record<"Delhi" | "Gurugram" | "Greater Noida" | "Hisar", LocImage> = {
+export const fallbackImages: Record<"Delhi" | "Gurugram" | "Greater Noida" | "Hisar" | "Sirsa", LocImage> = {
   Delhi: own("/images/delhi-india-gate.webp", "India Gate, New Delhi, at sunset"),
   Gurugram: own("/images/gurugram-skyline.webp", "Gurugram skyline with office towers and highways"),
   "Greater Noida": own("/images/hero-movers-loading.webp", "Movers loading packed cartons into a truck"),
   Hisar: { src: `${L}/hisar-firoz-shah-palace-gate.webp`, width: 1600, height: 1200, alt: "Gateway and stone walls of the Firoz Shah Palace complex in Hisar", credit: commons("Firoz_Shah_Palace_And_Tehkhana_01.jpg", "Madhaverma", "CC BY-SA 4.0") },
+  Sirsa: { src: `${L}/sirsa-welcome-road.webp`, width: 800, height: 600, alt: "Welcome to Sirsa overhead sign on the highway entering Sirsa, Haryana", credit: commons("Welcome_to_Sirsa_sign_over_road.jpg", "RoyalJatt.Com", "CC BY-SA 3.0") },
 };

@@ -18,7 +18,7 @@ export type LocationContent = {
   slug: string;
   kind: "hub" | "branch" | "area";
   place: string; // short display name, e.g. "Janakpuri", "Sector 55, Gurugram", "Delhi"
-  city: "Delhi" | "Gurugram" | "Greater Noida" | "Hisar";
+  city: "Delhi" | "Gurugram" | "Greater Noida" | "Hisar" | "Sirsa";
 
   /* ---------- SEO ---------- */
   primaryKeyword: string; // e.g. "packers and movers in Janakpuri"

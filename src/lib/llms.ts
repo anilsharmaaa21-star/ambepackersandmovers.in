@@ -8,7 +8,7 @@ import { costFactors, extraServices, serviceDetails, servicesFaqs, values } from
 import { faqs as homeFaqs, steps, whyChoose } from "@/data/home";
 import { locationContents } from "@/data/locations";
 import { serviceContents } from "@/data/services";
-import { areas, branches, cityHubs, headOfficePage, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
+import { areas, branches, cityHubs, haryanaAreas, headOfficePage, mapsUrl, reviewStats, serviceHref, services, site, type Branch } from "@/data/site";
 import { bandFor, localBand, range } from "@/lib/pricing";
 import { absUrl, lastmodFor, seoRoutes, type SeoRoute } from "@/lib/seo-routes";
 
@@ -71,7 +71,7 @@ ${branches.map(branchLine).join("\n")}
 
 - [Packers and movers in Dwarka Sector 27, Bijwasan (head office)](${absUrl(`/${headOfficePage.slug}`)}): ${site.headOffice.full}. Phone ${site.phone.display}.
 
-## Delhi areas served (no office in these areas; served by the nearest branch)
+## Areas served (no office in these areas; served by the nearest branch)
 
 ${routes.filter((r) => r.group === "area" && r.path !== `/${headOfficePage.slug}`).map(linkLine).join("\n")}
 
@@ -219,7 +219,7 @@ function contactMd() {
     pageHead("/contact", `Contact ${site.name}`, "Call, WhatsApp or send the form for a free survey and a written quotation."),
     `## Contact\n\n- Phone (24×7): ${site.phone.display}\n- Alternate: ${site.phoneAlt.display}\n- WhatsApp: ${site.whatsappDisplay} (https://wa.me/${site.whatsapp})\n- Email: ${site.email}\n- Working hours: 7 AM – 11 PM, all 7 days; phone support 24×7`,
     `## All branches\n\n${branches.map(branchLine).join("\n")}`,
-    `## Areas without an office, served by nearby branches\n\n${areas.map((a) => `- [Packers and movers in ${a.name}](${absUrl(`/${a.slug}`)})`).join("\n")}`,
+    `## Areas without an office, served by nearby branches\n\n${[...areas, ...haryanaAreas].map((a) => `- [Packers and movers in ${a.name}](${absUrl(`/${a.slug}`)})`).join("\n")}`,
   ].join("\n\n");
 }
 

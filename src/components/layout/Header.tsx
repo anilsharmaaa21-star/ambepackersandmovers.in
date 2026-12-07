@@ -3,7 +3,7 @@ import { ChevronDown, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Logo } from "@/components/ui/primitives";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { ScrollFlag } from "@/components/layout/ScrollFlag";
-import { areas, branches, headOfficePage, serviceHref, services, site } from "@/data/site";
+import { areas, branches, haryanaAreas, headOfficePage, serviceHref, services, site } from "@/data/site";
 import { telHref } from "@/lib/contact";
 
 const dropPanel =
@@ -81,6 +81,14 @@ export function Header() {
                               )}
                               {r === "Delhi" &&
                                 areas.map((a) => (
+                                  <li key={a.slug}>
+                                    <Link href={`/${a.slug}`} className="block rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-soft hover:text-navy-900">
+                                      {a.name}
+                                    </Link>
+                                  </li>
+                                ))}
+                              {r === "Hisar" &&
+                                haryanaAreas.map((a) => (
                                   <li key={a.slug}>
                                     <Link href={`/${a.slug}`} className="block rounded-lg px-2 py-1.5 text-sm text-muted hover:bg-soft hover:text-navy-900">
                                       {a.name}

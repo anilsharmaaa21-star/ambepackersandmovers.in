@@ -100,6 +100,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
   - `/packers-and-movers-chhatarpur`
   - `/packers-and-movers-model-town`
   - `/packers-and-movers-punjabi-bagh`
+  - `/packers-and-movers-sirsa`
 - **Other:** `/contact`, `/blog/hire-packers-and-movers-delhi-room-1bhk-2bhk-cost`
 
 **Link rules for md fields:** 3–5 in-body links, at most one per paragraph, no URL repeated. The services blurbs and the `related` list are linked by the template, so don't repeat those in the body. `related` must contain exactly the slugs given for your page below, with keyword anchors such as "packers and movers in Uttam Nagar".
@@ -199,7 +200,7 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 **`packers-and-movers-hisar`** (branch, Hisar; added 2026-11-25)
 - **Keyword:** "packers and movers in Hisar"
 - **Focus:** Hisar city: HUDA urban estate sectors (Sector 14 and Sirsa Road, Sectors 13, 15, 16–17, Urban Estate I and II), Model Town, Housing Board Colony, the cantonment, CCS HAU and GJU campuses (staff and student moves), Hisar to Delhi NCR moves on NH-9, plus nearby towns (Hansi, Barwala, Fatehabad, Sirsa, Bhiwani, Jind). Hisar is ~165 km from Delhi, so intercity routes matter more here than on NCR pages; the nearby chart lists Haryana towns instead of NCR places.
-- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-109-gurugram`
+- **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`, `/packers-and-movers-sector-109-gurugram`, `/packers-and-movers-sirsa`
 
 ### Area pages (no GMB of their own; the template shows a "nearest branch" link card only)
 **`packers-and-movers-dwarka-sector-27`** (area, Delhi; head office page, added 2026-12-05; the template shows a head office card and map instead of a nearest-branch card; fields ~2,000 words at the client's request)
@@ -246,6 +247,11 @@ You may quote these in the copy or FAQs, for example "a 2 BHK within Delhi NCR u
 - **Keyword:** "packers and movers in Chhatarpur"
 - **Focus:** Chhatarpur Enclave, Chhatarpur Extension, the farmhouse belt, Satbari, Sultanpur, MG Road, Yellow Line metro, the Gurugram border.
 - **Related:** `/packers-and-movers-delhi`, `/packers-and-movers-shahpur-jat`, `/packers-and-movers-lajpat-nagar`, `/packers-and-movers-sector-55-gurugram`
+
+**`packers-and-movers-sirsa`** (area, Sirsa; nearest branch hisar)
+- **Keyword:** "packers and movers in Sirsa"
+- **Focus:** HSVP (HUDA) Sectors 19 and 20, Housing Board Colony, Barnala Road, Begu Road, Dabwali Road, Guru Nanak Nagar, Kalyan Nagar, Kirti Nagar, Auto Market, Sadar Bazaar / Rori Bazaar, CDLU campus, Air Force Station Sirsa, NH-9 & Sirsa Bypass, plus nearby towns (Rania, Ellenabad, Fatehabad, Mandi Dabwali). Handled by the Hisar branch (~95 km east on NH-9).
+- **Related:** `/packers-and-movers-hisar`, `/packers-and-movers-delhi`, `/packers-and-movers-gurgaon`, `/packers-and-movers-dwarka-sector-19`
 
 ## Output
 - **File header:** `import type { LocationContent } from "./types";` then `export const content: LocationContent = {...}`.

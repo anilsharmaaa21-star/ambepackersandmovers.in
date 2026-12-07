@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { CallbackForm } from "@/components/forms/QuoteForm";
 import { WhatsAppIcon } from "@/components/ui/primitives";
-import { areas, branches, cityHubs, nav, serviceHref, services, site, headOfficeMapsUrl, headOfficePage } from "@/data/site";
+import { areas, branches, cityHubs, haryanaAreas, nav, serviceHref, services, site, headOfficeMapsUrl, headOfficePage } from "@/data/site";
 import { telHref, whatsappHref } from "@/lib/contact";
 
 const head = "mb-3 font-display text-xs font-medium tracking-[0.14em] text-gold-400 uppercase md:mb-5 md:text-sm";
@@ -110,6 +110,9 @@ export function Footer() {
                 ))}
                 {r === "Delhi" && <li><Link href={`/${headOfficePage.slug}`} className={fl}>{headOfficePage.name}</Link></li>}
                 {r === "Delhi" && areas.map((a) => (
+                  <li key={a.slug}><Link href={`/${a.slug}`} className={fl}>{a.name}</Link></li>
+                ))}
+                {r === "Hisar" && haryanaAreas.map((a) => (
                   <li key={a.slug}><Link href={`/${a.slug}`} className={fl}>{a.name}</Link></li>
                 ))}
               </ul>

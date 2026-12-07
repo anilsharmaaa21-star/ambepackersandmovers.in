@@ -53,6 +53,8 @@ export type Branch = {
   hours: "7-23" | "24h" | "7-22";
   geo: { lat: number; lng: number };
   cid: string;
+  /** Optional Google Maps share link for this listing. */
+  mapShareUrl?: string;
 };
 
 /* Branch phones are pinned to what each Google Business Profile shows (NAP consistency),
@@ -309,6 +311,7 @@ export const branches: Branch[] = [
     hours: "7-23",
     geo: { lat: 29.1772119, lng: 75.7127997 },
     cid: "0x2d422b878cb498bf:0x7e6d5616c83c982e",
+    mapShareUrl: "https://maps.app.goo.gl/7FvuMhMcs8SFU8jP9",
   },
 ];
 
@@ -339,6 +342,11 @@ export const areas = [
   { slug: "packers-and-movers-chhatarpur", name: "Chhatarpur" },
   { slug: "packers-and-movers-model-town", name: "Model Town" },
   { slug: "packers-and-movers-punjabi-bagh", name: "Punjabi Bagh" },
+] as const;
+
+/** Haryana area pages outside Delhi NCR (no GMB listing of their own; handled by Hisar branch). */
+export const haryanaAreas = [
+  { slug: "packers-and-movers-sirsa", name: "Sirsa" },
 ] as const;
 
 export const cityHubs = [

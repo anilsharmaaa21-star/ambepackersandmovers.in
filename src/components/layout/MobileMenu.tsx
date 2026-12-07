@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 
 const noopSubscribe = () => () => {};
 import { ChevronDown, Menu, Phone, X } from "lucide-react";
-import { areas, branches, headOfficePage, serviceHref, services, site } from "@/data/site";
+import { areas, branches, haryanaAreas, headOfficePage, serviceHref, services, site } from "@/data/site";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -79,6 +79,9 @@ export function MobileMenu() {
               ))}
               {r === "Delhi" && <Link href={`/${headOfficePage.slug}`} onClick={close} className={link}>{headOfficePage.name}</Link>}
               {r === "Delhi" && areas.map((a) => (
+                <Link key={a.slug} href={`/${a.slug}`} onClick={close} className={link}>{a.name}</Link>
+              ))}
+              {r === "Hisar" && haryanaAreas.map((a) => (
                 <Link key={a.slug} href={`/${a.slug}`} onClick={close} className={link}>{a.name}</Link>
               ))}
             </details>

@@ -29,6 +29,7 @@ const NEAREST: Record<string, string> = {
   "packers-and-movers-model-town": "packers-and-movers-dwarka-sector-7",
   "packers-and-movers-lajpat-nagar": "packers-and-movers-shahpur-jat",
   "packers-and-movers-chhatarpur": "packers-and-movers-shahpur-jat",
+  "packers-and-movers-sirsa": "packers-and-movers-hisar",
 };
 
 const HUB_FOR: Record<LocationContent["city"], { name: string; href: string } | null> = {
@@ -36,6 +37,7 @@ const HUB_FOR: Record<LocationContent["city"], { name: string; href: string } | 
   Gurugram: { name: "Packers and Movers Gurgaon", href: "/packers-and-movers-gurgaon" },
   "Greater Noida": null,
   Hisar: null,
+  Sirsa: null,
 };
 
 const HOURS: Record<Branch["hours"], string> = { "24h": "Open 24 hours", "7-23": "7 AM – 11 PM, all days", "7-22": "Open till 10 PM, all days" };
@@ -126,7 +128,7 @@ function GmbCard({ b }: { b: Branch }) {
             <li className="flex gap-3"><Clock className="mt-0.5 size-5 shrink-0 text-brand-600" aria-hidden /><span>{HOURS[b.hours]}</span></li>
           </ul>
           <div className="mt-5 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:mt-6">
-            <a href={mapsUrl(b.cid)} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm"><Navigation className="size-4" aria-hidden /> Directions</a>
+            <a href={b.mapShareUrl ?? mapsUrl(b.cid)} target="_blank" rel="noopener noreferrer" className="btn btn-dark btn-sm"><Navigation className="size-4" aria-hidden /> Directions</a>
             <a href={telHref(b.phone.tel)} className="btn btn-primary btn-sm"><Phone className="size-4" aria-hidden /> Call branch</a>
             <a href={mapsUrl(b.cid)} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm"><Star className="size-4" aria-hidden /> Review us</a>
           </div>
@@ -153,7 +155,14 @@ function NearestBranch({ b, place }: { b: Branch; place: string }) {
           <p className="font-heading text-lg font-semibold text-navy-900">{b.name}{b.region !== "Delhi" ? `, ${b.region}` : ""}</p>
         </div>
       </div>
-      <Link href={`/${b.slug}`} className="btn btn-dark btn-sm shrink-0">View branch <ArrowRight className="size-4" aria-hidden /></Link>
+      <div className="flex flex-wrap gap-2 shrink-0">
+        {b.mapShareUrl && (
+          <a href={b.mapShareUrl} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm">
+            <Navigation className="size-4" aria-hidden /> Google listing
+          </a>
+        )}
+        <Link href={`/${b.slug}`} className="btn btn-dark btn-sm">View branch <ArrowRight className="size-4" aria-hidden /></Link>
+      </div>
     </aside>
   );
 }

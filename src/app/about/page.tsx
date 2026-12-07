@@ -7,7 +7,7 @@ import { Process, WhyChoose } from "@/components/home/Sections";
 import { Testimonials } from "@/components/home/Sections2";
 import { delay, SectionHeading } from "@/components/ui/primitives";
 import { values } from "@/data/company";
-import { areas, branches, reviewStats, serviceHref, services, site, type Region } from "@/data/site";
+import { areas, branches, haryanaAreas, reviewStats, serviceHref, services, site, type Region } from "@/data/site";
 import { telHref } from "@/lib/contact";
 import { JsonLd, pageSchema } from "@/lib/schema";
 import { social } from "@/lib/social";
@@ -170,6 +170,17 @@ export default function AboutPage() {
                         <span key={a.slug}>
                           <Link href={`/${a.slug}`} className="text-navy-900 underline-offset-4 hover:underline">{a.name}</Link>
                           {i < areas.length - 1 ? ", " : "."}
+                        </span>
+                      ))}
+                    </p>
+                  )}
+                  {r === "Hisar" && (
+                    <p className="mt-4 border-t border-line pt-4 text-sm text-muted">
+                      Also serving{" "}
+                      {haryanaAreas.map((a, i) => (
+                        <span key={a.slug}>
+                          <Link href={`/${a.slug}`} className="text-navy-900 underline-offset-4 hover:underline">{a.name}</Link>
+                          {i < haryanaAreas.length - 1 ? ", " : "."}
                         </span>
                       ))}
                     </p>

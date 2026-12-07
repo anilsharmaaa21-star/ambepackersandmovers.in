@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { posts } from "@/data/blog";
-import { areas, branches, cityHubs, headOfficePage, services } from "@/data/site";
+import { areas, branches, cityHubs, haryanaAreas, headOfficePage, services } from "@/data/site";
 
 /**
  * Real 404s for unknown URLs.
@@ -19,6 +19,7 @@ const TOP_LEVEL = new Set<string>([
   ...cityHubs.map((h) => h.slug),
   ...branches.map((b) => b.slug),
   ...areas.map((a) => a.slug),
+  ...haryanaAreas.map((a) => a.slug),
   headOfficePage.slug,
 ]);
 const SERVICE_SLUGS = new Set<string>(services.map((s) => s.slug));
