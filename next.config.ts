@@ -56,14 +56,7 @@ const nextConfig: NextConfig = {
       { source: "/(llms.txt|llms-full.txt|sitemap.xml|robots.txt)", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
     ];
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  // Tailwind runs through postcss.config.mjs, which both bundlers read: Turbopack for `next dev`, Webpack for `next build`.
 };
 
 export default nextConfig;
