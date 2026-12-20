@@ -122,8 +122,19 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-x flex flex-col gap-1 py-5 text-xs text-white/55 md:gap-2 md:py-6 md:text-[13px] md:flex-row md:items-center md:justify-between">
+        <div className="container-x flex flex-col gap-1.5 py-5 text-xs text-white/55 md:flex-row md:flex-wrap md:items-center md:justify-between md:gap-4 md:py-6 md:text-[13px]">
           <p>© {year} {site.name}. All rights reserved.</p>
+          <p>
+            Designed and Developed by{" "}
+            <a
+              href="https://www.marketingpulse.in/web-design-development"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-white/80 underline-offset-4 transition hover:text-white hover:underline"
+            >
+              Marketing Pulse
+            </a>
+          </p>
           <p>GSTIN: {site.gstin}</p>
         </div>
       </div>
